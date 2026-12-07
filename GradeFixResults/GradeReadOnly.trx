@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8cb86ad6-a12d-4690-bd82-76ca2e349d95" name="User@LAPTOP-OG6UGGC5 2026-11-29 12:33:43" runUser="LAPTOP-OG6UGGC5\User" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T12:33:43.5991729+07:00" queuing="2026-11-29T12:33:43.5991733+07:00" start="2026-11-29T12:33:40.9825287+07:00" finish="2026-11-29T12:33:43.6794015+07:00" />
+  <TestSettings name="default" id="91feaa3f-850f-4a5e-b01b-7f2fe9fd13d1">
+    <Deployment runDeploymentRoot="User_LAPTOP-OG6UGGC5_2026-11-29_12_33_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="673d5b7e-a763-46b3-b991-6e7fb06932c0" testId="8af820ce-4a5f-59ff-0a30-03992a80c46f" testName="SIMS.Tests.GradeRepositoryTests.ValidateRelations_AndUserAccount" computerName="LAPTOP-OG6UGGC5" duration="00:00:01.3451667" startTime="2026-11-29T12:33:43.2992669+07:00" endTime="2026-11-29T12:33:43.2992791+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="673d5b7e-a763-46b3-b991-6e7fb06932c0" />
+    <UnitTestResult executionId="63f10688-cdf3-4e71-83cf-b5025cde94cc" testId="803e7155-f6aa-356c-4407-bcaad368d135" testName="SIMS.Tests.GradeRepositoryTests.GetEntriesBySheet_ReturnsCorrectEntries" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0251138" startTime="2026-11-29T12:33:43.5900821+07:00" endTime="2026-11-29T12:33:43.5900826+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63f10688-cdf3-4e71-83cf-b5025cde94cc" />
+    <UnitTestResult executionId="11de6bab-f8ed-4157-bc30-1a6966da7bde" testId="d5126423-99a4-b503-aca4-9d986a6a07d5" testName="SIMS.Tests.GradeRepositoryTests.GetSheetById_ReturnsCorrectSheet" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0103880" startTime="2026-11-29T12:33:43.5645847+07:00" endTime="2026-11-29T12:33:43.5645850+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11de6bab-f8ed-4157-bc30-1a6966da7bde" />
+    <UnitTestResult executionId="6ef6fd59-3834-420a-92cb-276c4e848918" testId="ab15c288-860e-be77-924b-d95c661f0de1" testName="SIMS.Tests.GradeRepositoryTests.GetApprovalRecords_ReturnsMatchingSheets" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0172075" startTime="2026-11-29T12:33:43.4856361+07:00" endTime="2026-11-29T12:33:43.4856366+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ef6fd59-3834-420a-92cb-276c4e848918" />
+    <UnitTestResult executionId="6f8e0913-e65d-4070-a9ab-9889fbebccb2" testId="1439559c-55d5-a47d-be44-24a0dfd05789" testName="SIMS.Tests.GradeRepositoryTests.GetChangeHistory_ReturnsMatchingEntries" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0743863" startTime="2026-11-29T12:33:43.3741245+07:00" endTime="2026-11-29T12:33:43.3741250+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f8e0913-e65d-4070-a9ab-9889fbebccb2" />
+    <UnitTestResult executionId="8db3247e-75b1-4a87-be67-cc5a4fae42c5" testId="301bf0b7-cf69-71d4-1a1e-faec1bae3c12" testName="SIMS.Tests.GradeRepositoryTests.GetSheetBySectionId_ReturnsCorrectSheet" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0877930" startTime="2026-11-29T12:33:43.4623473+07:00" endTime="2026-11-29T12:33:43.4623477+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8db3247e-75b1-4a87-be67-cc5a4fae42c5" />
+    <UnitTestResult executionId="e92a34e5-cf63-427d-b84a-c344f592e7f2" testId="9b621226-abb2-ca09-a764-361bd974ab9a" testName="SIMS.Tests.GradeRepositoryTests.GetComponentById_ReturnsCorrectComponent" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0167429" startTime="2026-11-29T12:33:43.5536082+07:00" endTime="2026-11-29T12:33:43.5536084+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e92a34e5-cf63-427d-b84a-c344f592e7f2" />
+    <UnitTestResult executionId="888b5806-22cd-4f65-ba0d-05e027fd1aab" testId="283473f1-422a-a330-6ab5-bbbfda7425a2" testName="SIMS.Tests.GradeRepositoryTests.GetEntryById_ReturnsCorrectEntry" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0190366" startTime="2026-11-29T12:33:43.5050902+07:00" endTime="2026-11-29T12:33:43.5050905+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="888b5806-22cd-4f65-ba0d-05e027fd1aab" />
+    <UnitTestResult executionId="4f69f781-92ff-41d2-9d91-a1c5f4c7a1ea" testId="01700701-b3f5-1a09-36b7-93318ffb6a18" testName="SIMS.Tests.GradeRepositoryTests.GetComponentsByCourse_ReturnsCorrectCourse" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0307389" startTime="2026-11-29T12:33:43.5363777+07:00" endTime="2026-11-29T12:33:43.5363783+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f69f781-92ff-41d2-9d91-a1c5f4c7a1ea" />
+    <UnitTestResult executionId="6538d28d-f45f-4147-b6db-2e9cf41fa4db" testId="e2d00a5d-8a0f-8bab-287f-c3ec924db15a" testName="SIMS.Tests.GradeRepositoryTests.GetAllSheets_ReturnsExistingSheets" computerName="LAPTOP-OG6UGGC5" duration="00:00:00.0050632" startTime="2026-11-29T12:33:43.4677699+07:00" endTime="2026-11-29T12:33:43.4677701+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6538d28d-f45f-4147-b6db-2e9cf41fa4db" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetSheetBySectionId_ReturnsCorrectSheet" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="301bf0b7-cf69-71d4-1a1e-faec1bae3c12">
+      <Execution id="8db3247e-75b1-4a87-be67-cc5a4fae42c5" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetSheetBySectionId_ReturnsCorrectSheet" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetAllSheets_ReturnsExistingSheets" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="e2d00a5d-8a0f-8bab-287f-c3ec924db15a">
+      <Execution id="6538d28d-f45f-4147-b6db-2e9cf41fa4db" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetAllSheets_ReturnsExistingSheets" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetEntryById_ReturnsCorrectEntry" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="283473f1-422a-a330-6ab5-bbbfda7425a2">
+      <Execution id="888b5806-22cd-4f65-ba0d-05e027fd1aab" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetEntryById_ReturnsCorrectEntry" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetApprovalRecords_ReturnsMatchingSheets" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="ab15c288-860e-be77-924b-d95c661f0de1">
+      <Execution id="6ef6fd59-3834-420a-92cb-276c4e848918" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetApprovalRecords_ReturnsMatchingSheets" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetSheetById_ReturnsCorrectSheet" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="d5126423-99a4-b503-aca4-9d986a6a07d5">
+      <Execution id="11de6bab-f8ed-4157-bc30-1a6966da7bde" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetSheetById_ReturnsCorrectSheet" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetComponentsByCourse_ReturnsCorrectCourse" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="01700701-b3f5-1a09-36b7-93318ffb6a18">
+      <Execution id="4f69f781-92ff-41d2-9d91-a1c5f4c7a1ea" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetComponentsByCourse_ReturnsCorrectCourse" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetEntriesBySheet_ReturnsCorrectEntries" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="803e7155-f6aa-356c-4407-bcaad368d135">
+      <Execution id="63f10688-cdf3-4e71-83cf-b5025cde94cc" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetEntriesBySheet_ReturnsCorrectEntries" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetComponentById_ReturnsCorrectComponent" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="9b621226-abb2-ca09-a764-361bd974ab9a">
+      <Execution id="e92a34e5-cf63-427d-b84a-c344f592e7f2" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetComponentById_ReturnsCorrectComponent" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.GetChangeHistory_ReturnsMatchingEntries" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="1439559c-55d5-a47d-be44-24a0dfd05789">
+      <Execution id="6f8e0913-e65d-4070-a9ab-9889fbebccb2" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="GetChangeHistory_ReturnsMatchingEntries" />
+    </UnitTest>
+    <UnitTest name="SIMS.Tests.GradeRepositoryTests.ValidateRelations_AndUserAccount" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="8af820ce-4a5f-59ff-0a30-03992a80c46f">
+      <Execution id="673d5b7e-a763-46b3-b991-6e7fb06932c0" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeRepositoryTests" name="ValidateRelations_AndUserAccount" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8af820ce-4a5f-59ff-0a30-03992a80c46f" executionId="673d5b7e-a763-46b3-b991-6e7fb06932c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="803e7155-f6aa-356c-4407-bcaad368d135" executionId="63f10688-cdf3-4e71-83cf-b5025cde94cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d5126423-99a4-b503-aca4-9d986a6a07d5" executionId="11de6bab-f8ed-4157-bc30-1a6966da7bde" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab15c288-860e-be77-924b-d95c661f0de1" executionId="6ef6fd59-3834-420a-92cb-276c4e848918" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1439559c-55d5-a47d-be44-24a0dfd05789" executionId="6f8e0913-e65d-4070-a9ab-9889fbebccb2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="301bf0b7-cf69-71d4-1a1e-faec1bae3c12" executionId="8db3247e-75b1-4a87-be67-cc5a4fae42c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b621226-abb2-ca09-a764-361bd974ab9a" executionId="e92a34e5-cf63-427d-b84a-c344f592e7f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="283473f1-422a-a330-6ab5-bbbfda7425a2" executionId="888b5806-22cd-4f65-ba0d-05e027fd1aab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01700701-b3f5-1a09-36b7-93318ffb6a18" executionId="4f69f781-92ff-41d2-9d91-a1c5f4c7a1ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2d00a5d-8a0f-8bab-287f-c3ec924db15a" executionId="6538d28d-f45f-4147-b6db-2e9cf41fa4db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 9.0.22)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: SIMS.Tests&#xD;
+[xUnit.net 00:00:00.30]   Discovered:  SIMS.Tests&#xD;
+[xUnit.net 00:00:00.31]   Starting:    SIMS.Tests&#xD;
+[xUnit.net 00:00:02.01]   Finished:    SIMS.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

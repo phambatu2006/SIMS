@@ -1,0 +1,168 @@
+﻿@model SIMS.Application.Contracts.Faculties.UpdateFacultyRequest
+
+@{
+    ViewData["Title"] = "Edit Faculty";
+}
+
+<link rel="stylesheet" href="~/css/academic-management.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-academic-page sims-faculty-page sims-academic-edit">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-heading d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                @Ui.T("Edit Faculty")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Update information for an existing faculty.")
+            </p>
+        </div>
+
+        <a asp-controller="Faculty"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to List")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Edit Faculty Form -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-panel card shadow-sm">
+
+        <div class="sims-academic-panel-header card-header bg-white">
+
+            <h5 class="mb-0">
+                @Ui.T("Faculty Information")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Faculty"
+                  asp-action="Edit"
+                  asp-route-id="@Model.FacultyId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- ================================= -->
+                <!-- Hidden Faculty ID -->
+                <!-- ================================= -->
+
+                <input asp-for="FacultyId"
+                       type="hidden" />
+
+                <!-- ================================= -->
+                <!-- Validation Summary -->
+                <!-- ================================= -->
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <!-- ================================= -->
+                <!-- Faculty ID (Read Only) -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        @Ui.T("Faculty ID")
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="@Model.FacultyId"
+                           readonly />
+
+                    <div class="form-text">
+                        @Ui.T("Faculty ID cannot be changed.")
+                    </div>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- Faculty Name -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="FacultyName"
+                           class="form-label">
+                        @Ui.T("Faculty Name")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="FacultyName"
+                           class="form-control"
+                           maxlength="150"
+                           autocomplete="off"
+                           placeholder="@(Ui.T("Enter faculty name"))" />
+
+                    <div class="form-text">
+                        @Ui.T("Faculty name must be unique and cannot exceed 150 characters.")
+                    </div>
+
+                    <span asp-validation-for="FacultyName"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- Form Actions -->
+                <!-- ================================= -->
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="sims-academic-primary btn btn-primary">
+                        @Ui.T("Save Changes")
+                    </button>
+
+                    <a asp-controller="Faculty"
+                       asp-action="Details"
+                       asp-route-id="@Model.FacultyId"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ====================================== -->
+        <!-- Card Footer -->
+        <!-- ====================================== -->
+
+        <div class="sims-academic-panel-footer card-footer bg-white">
+
+            <small class="text-muted">
+                @Ui.T("Fields marked with")
+                <span class="text-danger">*</span>
+                @Ui.T("are required.")
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

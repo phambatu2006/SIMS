@@ -1,0 +1,213 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Lecturers
+
+@model LecturerDto
+
+@{
+    ViewData["Title"] = "Lecturer Details";
+
+    var facultyName =
+        ViewBag.FacultyName as string ?? Ui.T("Unknown");
+
+    var canManage = User.HasClaim(
+        "Permission",
+        LecturerPermissions.Manage);
+}
+
+<link rel="stylesheet" href="~/css/academic-management.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-academic-page sims-lecturer-page sims-academic-details">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-heading d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                @Ui.T("Lecturer Details")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("View detailed information about the selected lecturer.")
+            </p>
+        </div>
+
+        <a asp-controller="Lecturer"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to List")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Lecturer Information -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-panel card shadow-sm">
+
+        <div class="sims-academic-panel-header card-header bg-white">
+
+            <h5 class="mb-0">
+                @Ui.T("Lecturer Information")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- Lecturer ID -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Lecturer ID")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.LecturerId
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Lecturer Code -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Lecturer Code")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.LecturerCode
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Full Name -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Full Name")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.FullName
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Email -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Email")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.Email
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Faculty -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Faculty")
+                </div>
+
+                <div class="col-md-8">
+
+                    @facultyName
+
+                    <span class="text-muted small">
+                        (ID: @Model.FacultyId)
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Status -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Status")
+                </div>
+
+                <div class="col-md-8">
+
+                    @if (Model.Status == "Active")
+                    {
+                        <span class="badge bg-success">
+                            @Ui.T("Active")
+                        </span>
+                    }
+                    else if (Model.Status == "Inactive")
+                    {
+                        <span class="badge bg-secondary">
+                            @Ui.T("Inactive")
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">
+                            @Ui.T(Model.Status)
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================== -->
+        <!-- 3. Card Footer -->
+        <!-- ================================== -->
+
+        <div class="sims-academic-panel-footer card-footer bg-white">
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-controller="Lecturer"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    @Ui.T("Back to Lecturer List")
+                </a>
+
+                @if (canManage)
+                {
+                    <a asp-controller="Lecturer"
+                       asp-action="Edit"
+                       asp-route-id="@Model.LecturerId"
+                       class="sims-academic-primary btn btn-primary">
+                        @Ui.T("Edit Lecturer")
+                    </a>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

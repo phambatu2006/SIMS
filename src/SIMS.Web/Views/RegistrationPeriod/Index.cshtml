@@ -1,0 +1,423 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.RegistrationPeriods
+
+@model IReadOnlyList<RegistrationPeriodDto>
+
+@{
+    ViewData["Title"] = "Registration Period Management";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        RegistrationPeriodPermissions.Manage);
+
+    var semesters =
+        ((IEnumerable<SelectListItem>?)ViewBag.Semesters
+            ?? Enumerable.Empty<SelectListItem>())
+        .ToList();
+
+    var selectedSemesterId =
+        Convert.ToString(ViewBag.SelectedSemesterId);
+
+    var selectedStatus =
+        ViewBag.SelectedStatus as string ?? "";
+
+    var keyword =
+        ViewBag.Keyword as string ?? "";
+
+    var total = Model?.Count ?? 0;
+
+    var planned = Model?.Count(x =>
+        x.Status == "Planned") ?? 0;
+
+    var open = Model?.Count(x =>
+        x.Status == "Open") ?? 0;
+
+    var closed = Model?.Count(x =>
+        x.Status == "Closed") ?? 0;
+}
+
+<div class="container py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap
+                gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                @Ui.T("Registration Period Management")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Manage registration schedules, semesters and enrollment periods.")
+            </p>
+        </div>
+
+        @if (canManage)
+        {
+            <a asp-controller="RegistrationPeriod"
+               asp-action="Create"
+               class="btn btn-primary">
+                @Ui.T("+ New Registration Period")
+            </a>
+        }
+
+    </div>
+
+    <!-- Success and Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success
+                        alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-warning"
+             role="alert">
+
+            @Ui.T(TempData["ErrorMessage"]?.ToString())
+
+        </div>
+    }
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Total Periods")
+                    </div>
+                    <h3 class="fw-bold mb-0">@total</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Planned")
+                    </div>
+                    <h3 class="fw-bold text-secondary mb-0">
+                        @planned
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Open")
+                    </div>
+                    <h3 class="fw-bold text-success mb-0">
+                        @open
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Closed")
+                    </div>
+                    <h3 class="fw-bold text-danger mb-0">
+                        @closed
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-3">
+                @Ui.T("Search & Filter")
+            </h5>
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <form asp-controller="RegistrationPeriod"
+                  asp-action="Search"
+                  method="get">
+
+                <div class="row g-3">
+
+                    <!-- Semester -->
+                    <div class="col-md-4">
+
+                        <label for="semesterId"
+                               class="form-label">
+                            @Ui.T("Semester")
+                        </label>
+
+                        <select id="semesterId"
+                                name="semesterId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Semesters")
+                            </option>
+
+                            @foreach (var item in semesters)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(item.Value == selectedSemesterId)">
+                                    @item.Text
+                                </option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-3">
+
+                        <label for="status"
+                               class="form-label">
+                            @Ui.T("Status")
+                        </label>
+
+                        <select id="status"
+                                name="status"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Statuses")
+                            </option>
+
+                            <option value="Planned"
+                                    selected="@(selectedStatus == "Planned")">
+                                @Ui.T("Planned")
+                            </option>
+
+                            <option value="Open"
+                                    selected="@(selectedStatus == "Open")">
+                                @Ui.T("Open")
+                            </option>
+
+                            <option value="Closed"
+                                    selected="@(selectedStatus == "Closed")">
+                                @Ui.T("Closed")
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- Keyword -->
+                    <div class="col-md-5">
+
+                        <label for="keyword"
+                               class="form-label">
+                            @Ui.T("Period Name")
+                        </label>
+
+                        <input id="keyword"
+                               name="keyword"
+                               type="text"
+                               value="@keyword"
+                               class="form-control"
+                               maxlength="100"
+                               placeholder="@(Ui.T("Search period name..."))" />
+
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Search")
+                    </button>
+
+                    <a asp-controller="RegistrationPeriod"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Reset")
+                    </a>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Period List -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+
+            <div class="d-flex justify-content-between
+                        align-items-center">
+
+                <h5 class="mb-0">
+                    @Ui.T("Registration Periods")
+                </h5>
+
+                <span class="badge bg-primary">
+                    @total Records
+                </span>
+
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>@Ui.T("Period Name")</th>
+                            <th>@Ui.T("Semester")</th>
+                            <th>@Ui.T("Start Date")</th>
+                            <th>@Ui.T("End Date")</th>
+                            <th>@Ui.T("Status")</th>
+                            <th class="text-end">@Ui.T("Actions")</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model == null || Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center
+                                               text-muted py-5">
+                                    @Ui.T("No registration periods found.")
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model)
+                            {
+                                var semesterName = semesters
+                                .FirstOrDefault(x =>
+                                x.Value == item.SemesterId.ToString())
+                                ?.Text
+                                ?? $"{Ui.T("Semester")} #{item.SemesterId}";
+
+                                <tr>
+                                    <td class="fw-semibold">
+                                        @item.RegistrationPeriodId
+                                    </td>
+
+                                    <td>@item.PeriodName</td>
+
+                                    <td>@semesterName</td>
+
+                                    <td>
+                                        @item.StartAt.ToString(
+                                        "dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @item.EndAt.ToString(
+                                                                "dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @switch (item.Status)
+                                        {
+                                            case "Planned":
+                                                <span class="badge bg-secondary">
+                                                    @Ui.T("Planned")
+                                                </span>
+                                                break;
+
+                                            case "Open":
+                                                <span class="badge bg-success">
+                                                    @Ui.T("Open")
+                                                </span>
+                                                break;
+
+                                            case "Closed":
+                                                <span class="badge bg-danger">
+                                                    @Ui.T("Closed")
+                                                </span>
+                                                break;
+
+                                            default:
+                                                <span class="badge bg-light text-dark">
+                                                    @Ui.T(item.Status)
+                                                </span>
+                                                break;
+                                        }
+                                    </td>
+
+                                    <td class="text-end">
+                                        <div class="d-inline-flex
+                                                            gap-2 flex-wrap">
+
+                                            <a asp-controller="RegistrationPeriod"
+                                               asp-action="Details"
+                                               asp-route-id="@item.RegistrationPeriodId"
+                                               class="btn btn-sm
+                                                              btn-outline-primary">
+                                                @Ui.T("Details")
+                                            </a>
+
+                                            @if (canManage &&
+                                                                                item.Status == "Planned")
+                                            {
+                                                <a asp-controller="RegistrationPeriod"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@item.RegistrationPeriodId"
+                                                   class="btn btn-sm
+                                                                      btn-outline-secondary">
+                                                    @Ui.T("Edit")
+                                                </a>
+                                            }
+
+                                            @if (canManage &&
+                                                                                item.Status != "Closed")
+                                            {
+                                                <a asp-controller="RegistrationPeriod"
+                                                   asp-action="ChangeStatus"
+                                                   asp-route-id="@item.RegistrationPeriodId"
+                                                   class="btn btn-sm
+                                                                      btn-outline-success">
+                                                    @Ui.T("Change Status")
+                                                </a>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

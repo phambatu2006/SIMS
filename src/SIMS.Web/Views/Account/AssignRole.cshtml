@@ -1,0 +1,196 @@
+﻿@model SIMS.Application.Contracts.Accounts.AssignUserRoleRequest
+
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Assign Role";
+
+    var username = ViewData["AccountUsername"]?.ToString()
+        ?? Ui.T("Unknown Account");
+
+    var roleOptions =
+        (ViewData["RoleOptions"] as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>())
+        .Select(role => new SelectListItem(Ui.T(role.Text), role.Value, role.Selected, role.Disabled)
+        {
+            Group = role.Group
+        });
+}
+
+<div class="container py-4">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="d-flex justify-content-between
+                align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                @Ui.T("Assign Role")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Assign a system role to a user account.")
+            </p>
+        </div>
+
+        <a asp-controller="Account"
+           asp-action="Details"
+           asp-route-id="@Model.UserId"
+           class="btn btn-outline-secondary">
+
+            @Ui.T("Back to Details")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Main Form Card -->
+    <!-- ====================================== -->
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 col-xl-7">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white
+                            border-bottom py-3">
+
+                    <h5 class="fw-semibold mb-0">
+                        @Ui.T("Role Assignment Information")
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- ============================== -->
+                    <!-- 3. Account Information -->
+                    <!-- ============================== -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label
+                                      fw-semibold">
+                            @Ui.T("Selected Account")
+                        </label>
+
+                        <div class="bg-light border rounded p-3">
+
+                            <div class="fw-semibold">
+                                @username
+                            </div>
+
+                            <small class="text-muted">
+                                Account ID: @Model.UserId
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ============================== -->
+                    <!-- 4. Assign Role Form -->
+                    <!-- ============================== -->
+
+                    <form asp-controller="Account"
+                          asp-action="AssignRole"
+                          asp-route-id="@Model.UserId"
+                          method="post"
+                          asp-antiforgery="true">
+
+                        <!-- Hidden Account ID -->
+
+                        <input asp-for="UserId"
+                               type="hidden" />
+
+                        <!-- Validation Summary -->
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Role Dropdown -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="RoleId"
+                                   class="form-label fw-semibold">
+                                @Ui.T("Select Role")
+                            </label>
+
+                            <select asp-for="RoleId"
+                                    asp-items="roleOptions"
+                                    class="form-select">
+
+                                <option value="0">
+                                    @Ui.T("-- Select a role --")
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="RoleId"
+                                  class="text-danger small">
+                            </span>
+
+                            <div class="form-text mt-2">
+                                @Ui.T("Select the role that should be assigned to this account.")
+                            </div>
+
+                        </div>
+
+                        <!-- ============================== -->
+                        <!-- 5. Security Notice -->
+                        <!-- ============================== -->
+
+                        <div class="alert alert-warning"
+                             role="alert">
+
+                            <strong>
+                                @Ui.T("Important:")
+                            </strong>
+
+                            @Ui.T("Assigning a role may change the account's system access permissions. Please verify the selected role before continuing.")
+
+                        </div>
+
+                        <!-- ============================== -->
+                        <!-- 6. Action Buttons -->
+                        <!-- ============================== -->
+
+                        <div class="d-flex justify-content-end
+                                    gap-2 mt-4">
+
+                            <a asp-controller="Account"
+                               asp-action="Details"
+                               asp-route-id="@Model.UserId"
+                               class="btn btn-outline-secondary">
+
+                                @Ui.T("Cancel")
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4">
+
+                                @Ui.T("Assign Role")
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="@Ui.Language" data-bs-theme="@Ui.Theme(Context)">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Ui.T(ViewData["Title"]?.ToString()) - SIMS</title>
+    <link rel="stylesheet" href="~/css/typography.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/construction-login.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ui-preferences.css" asp-append-version="true" />
+</head>
+<body>
+    @RenderBody()
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/construction-login.js" asp-append-version="true"></script>
+</body>
+</html>

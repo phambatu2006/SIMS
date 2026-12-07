@@ -1,0 +1,116 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Faculties
+
+@model FacultyDto
+
+@{
+    ViewData["Title"] = "Faculty Details";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        FacultyPermissions.Manage);
+}
+
+<link rel="stylesheet" href="~/css/academic-management.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-academic-page sims-faculty-page sims-academic-details">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-heading d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                @Ui.T("Faculty Details")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("View detailed information about the selected faculty.")
+            </p>
+        </div>
+
+        <a asp-controller="Faculty"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to List")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Faculty Information Card -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-panel card shadow-sm">
+
+        <div class="sims-academic-panel-header card-header bg-white">
+
+            <h5 class="mb-0">
+                @Ui.T("Faculty Information")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row py-3 border-bottom">
+
+                <div class="col-md-4">
+                    <strong>@Ui.T("Faculty ID")</strong>
+                </div>
+
+                <div class="col-md-8">
+                    @Model.FacultyId
+                </div>
+
+            </div>
+
+            <div class="row py-3">
+
+                <div class="col-md-4">
+                    <strong>@Ui.T("Faculty Name")</strong>
+                </div>
+
+                <div class="col-md-8">
+                    @Model.FacultyName
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================== -->
+        <!-- 3. Action Buttons -->
+        <!-- ================================== -->
+
+        <div class="sims-academic-panel-footer card-footer bg-white">
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-controller="Faculty"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    @Ui.T("Back to Faculty List")
+                </a>
+
+                @if (canManage)
+                {
+                    <a asp-controller="Faculty"
+                       asp-action="Edit"
+                       asp-route-id="@Model.FacultyId"
+                       class="sims-academic-primary btn btn-primary">
+                        @Ui.T("Edit Faculty")
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

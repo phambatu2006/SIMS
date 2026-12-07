@@ -1,0 +1,2469 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="+ ADD COURSE SECTION" xml:space="preserve">
+    <value>+ Thêm lớp học phần</value>
+  </data>
+  <data name="+ ADD SCHEDULE" xml:space="preserve">
+    <value>+ Thêm lịch học</value>
+  </data>
+  <data name="+ CREATE ACCOUNT" xml:space="preserve">
+    <value>+ Tạo tài khoản</value>
+  </data>
+  <data name="+ NEW ENROLLMENT" xml:space="preserve">
+    <value>+ Ghi danh mới</value>
+  </data>
+  <data name="+ NEW REGISTRATION PERIOD" xml:space="preserve">
+    <value>+ Đợt đăng ký mới</value>
+  </data>
+  <data name="-- SELECT A LECTURER --" xml:space="preserve">
+    <value>-- Chọn giảng viên --</value>
+  </data>
+  <data name="-- SELECT A ROLE --" xml:space="preserve">
+    <value>-- Chọn vai trò --</value>
+  </data>
+  <data name="-- SELECT A STUDENT --" xml:space="preserve">
+    <value>-- Chọn sinh viên --</value>
+  </data>
+  <data name="-- SELECT ADMINISTRATIVE CLASS --" xml:space="preserve">
+    <value>-- Chọn lớp hành chính --</value>
+  </data>
+  <data name="-- SELECT COURSE --" xml:space="preserve">
+    <value>-- Chọn học phần --</value>
+  </data>
+  <data name="-- SELECT COURSE SECTION --" xml:space="preserve">
+    <value>-- Chọn lớp học phần --</value>
+  </data>
+  <data name="-- SELECT FACULTY --" xml:space="preserve">
+    <value>-- Chọn khoa --</value>
+  </data>
+  <data name="-- SELECT LECTURER --" xml:space="preserve">
+    <value>-- Chọn giảng viên --</value>
+  </data>
+  <data name="-- SELECT SEMESTER --" xml:space="preserve">
+    <value>-- Chọn học kỳ --</value>
+  </data>
+  <data name="-- SELECT STUDENT --" xml:space="preserve">
+    <value>-- Chọn sinh viên --</value>
+  </data>
+  <data name="A REGISTRATION PERIOD MUST HAVE STATUS OPEN AND BE WITHIN ITS SCHEDULED TIME WINDOW BEFORE STUDENTS CAN REGISTER." xml:space="preserve">
+    <value>Sinh viên chỉ có thể đăng ký khi đợt đăng ký đang mở và còn trong khung thời gian quy định.</value>
+  </data>
+  <data name="A VALID SCORE AND A REASON ARE REQUIRED." xml:space="preserve">
+    <value>Cần nhập điểm hợp lệ và lý do.</value>
+  </data>
+  <data name="ACADEMIC" xml:space="preserve">
+    <value>Học vụ</value>
+  </data>
+  <data name="ACADEMIC APPROVER" xml:space="preserve">
+    <value>Người duyệt học vụ</value>
+  </data>
+  <data name="ACADEMIC DEPARTMENTS" xml:space="preserve">
+    <value>Các khoa</value>
+  </data>
+  <data name="ACADEMIC INFORMATION" xml:space="preserve">
+    <value>Thông tin học vụ</value>
+  </data>
+  <data name="ACADEMIC OPERATIONS" xml:space="preserve">
+    <value>Vận hành học vụ</value>
+  </data>
+  <data name="ACADEMIC PROFILE LINKING" xml:space="preserve">
+    <value>Liên kết hồ sơ học vụ</value>
+  </data>
+  <data name="ACADEMIC RECORDS" xml:space="preserve">
+    <value>Hồ sơ học vụ</value>
+  </data>
+  <data name="ACADEMIC REGISTRATION WINDOWS" xml:space="preserve">
+    <value>Các đợt đăng ký học phần</value>
+  </data>
+  <data name="ACADEMIC STAFF" xml:space="preserve">
+    <value>Nhân viên học vụ</value>
+  </data>
+  <data name="ACADEMIC STATUS" xml:space="preserve">
+    <value>Trạng thái học vụ</value>
+  </data>
+  <data name="ACADEMICAPPROVER" xml:space="preserve">
+    <value>Người duyệt học vụ</value>
+  </data>
+  <data name="ACADEMICSTAFF" xml:space="preserve">
+    <value>Nhân viên học vụ</value>
+  </data>
+  <data name="ACCESS" xml:space="preserve">
+    <value>Truy cập</value>
+  </data>
+  <data name="ACCESS AND PROFILE LINKING" xml:space="preserve">
+    <value>Truy cập và liên kết hồ sơ</value>
+  </data>
+  <data name="ACCESS DENIED" xml:space="preserve">
+    <value>Truy cập bị từ chối</value>
+  </data>
+  <data name="ACCOUNT" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="ACCOUNT ACCESS REQUIRES AN ACTIVE STATUS AND AN UNLOCKED ACCOUNT. PERMISSIONS ARE MANAGED THROUGH ASSIGNED ROLES." xml:space="preserve">
+    <value>Tài khoản phải đang hoạt động và không bị khóa để truy cập. Các vai trò được gán quyết định quyền của tài khoản.</value>
+  </data>
+  <data name="ACCOUNT ACTIVATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã kích hoạt tài khoản.</value>
+  </data>
+  <data name="ACCOUNT ACTIVATION" xml:space="preserve">
+    <value>Kích hoạt tài khoản</value>
+  </data>
+  <data name="ACCOUNT ADMINISTRATION" xml:space="preserve">
+    <value>Quản trị tài khoản</value>
+  </data>
+  <data name="ACCOUNT DEACTIVATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã hủy kích hoạt tài khoản.</value>
+  </data>
+  <data name="ACCOUNT DETAILS" xml:space="preserve">
+    <value>Chi tiết tài khoản</value>
+  </data>
+  <data name="ACCOUNT INFORMATION" xml:space="preserve">
+    <value>Thông tin tài khoản</value>
+  </data>
+  <data name="ACCOUNT LOCKED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã khóa tài khoản.</value>
+  </data>
+  <data name="ACCOUNT MANAGEMENT" xml:space="preserve">
+    <value>Quản lý tài khoản</value>
+  </data>
+  <data name="ACCOUNT PASSWORD RESET" xml:space="preserve">
+    <value>Đặt lại mật khẩu tài khoản</value>
+  </data>
+  <data name="ACCOUNT PASSWORD RESET SUCCESSFULLY." xml:space="preserve">
+    <value>Đã đặt lại mật khẩu.</value>
+  </data>
+  <data name="ACCOUNT PERMISSIONS" xml:space="preserve">
+    <value>Quyền tài khoản</value>
+  </data>
+  <data name="ACCOUNT ROLES AND DATE" xml:space="preserve">
+    <value>Vai trò tài khoản và ngày hiện tại</value>
+  </data>
+  <data name="ACCOUNT SECURITY" xml:space="preserve">
+    <value>Bảo mật tài khoản</value>
+  </data>
+  <data name="ACCOUNT STATUS" xml:space="preserve">
+    <value>Trạng thái tài khoản</value>
+  </data>
+  <data name="ACCOUNT UNLOCKED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã mở khóa tài khoản.</value>
+  </data>
+  <data name="ACCOUNT USERNAME UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật tên đăng nhập.</value>
+  </data>
+  <data name="ACCOUNTS &amp; ROLES" xml:space="preserve">
+    <value>Tài khoản và vai trò</value>
+  </data>
+  <data name="ACTION" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="ACTIONS" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="ACTIVATE ACCOUNT" xml:space="preserve">
+    <value>Kích hoạt tài khoản</value>
+  </data>
+  <data name="ACTIVE" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="ACTIVE ACCOUNTS" xml:space="preserve">
+    <value>Tài khoản đang hoạt động</value>
+  </data>
+  <data name="ACTIVE FILTERS:" xml:space="preserve">
+    <value>Bộ lọc đã áp dụng:</value>
+  </data>
+  <data name="ACTIVE LECTURERS ARE CURRENTLY WORKING IN THE INSTITUTION." xml:space="preserve">
+    <value>Giảng viên đang hoạt động là người hiện công tác tại trường.</value>
+  </data>
+  <data name="ADD CLASS SCHEDULE" xml:space="preserve">
+    <value>Thêm lịch học</value>
+  </data>
+  <data name="ADD COURSE" xml:space="preserve">
+    <value>Thêm học phần</value>
+  </data>
+  <data name="ADD COURSE SECTION" xml:space="preserve">
+    <value>Thêm lớp học phần</value>
+  </data>
+  <data name="ADD FACULTY" xml:space="preserve">
+    <value>Thêm khoa</value>
+  </data>
+  <data name="ADD LECTURER" xml:space="preserve">
+    <value>Thêm giảng viên</value>
+  </data>
+  <data name="ADD STUDENT" xml:space="preserve">
+    <value>Thêm sinh viên</value>
+  </data>
+  <data name="ADMIN DASHBOARD" xml:space="preserve">
+    <value>Bảng điều khiển quản trị</value>
+  </data>
+  <data name="ADMINISTRATIVE CLASS" xml:space="preserve">
+    <value>Lớp hành chính</value>
+  </data>
+  <data name="ADMINISTRATIVE CLASS ID" xml:space="preserve">
+    <value>ID lớp hành chính</value>
+  </data>
+  <data name="ADMINISTRATOR" xml:space="preserve">
+    <value>Quản trị viên</value>
+  </data>
+  <data name="ADMINISTRATOR PROTECTION:" xml:space="preserve">
+    <value>Bảo vệ quản trị viên:</value>
+  </data>
+  <data name="ADMINISTRATORS CAN SET A NEW PASSWORD FOR A USER ACCOUNT. THE PASSWORD IS STORED AS A HASH." xml:space="preserve">
+    <value>Quản trị viên có thể đặt mật khẩu mới cho người dùng. Hệ thống lưu mật khẩu dưới dạng mã băm.</value>
+  </data>
+  <data name="ALL ACCOUNTS" xml:space="preserve">
+    <value>Tất cả tài khoản</value>
+  </data>
+  <data name="ALL CLASSES" xml:space="preserve">
+    <value>Tất cả lớp</value>
+  </data>
+  <data name="ALL COURSE SECTIONS" xml:space="preserve">
+    <value>Tất cả lớp học phần</value>
+  </data>
+  <data name="ALL COURSE SECTIONS ALREADY HAVE A GRADE SHEET." xml:space="preserve">
+    <value>Tất cả lớp học phần đều đã có bảng điểm.</value>
+  </data>
+  <data name="ALL COURSES" xml:space="preserve">
+    <value>Tất cả học phần</value>
+  </data>
+  <data name="ALL FACULTIES" xml:space="preserve">
+    <value>Tất cả khoa</value>
+  </data>
+  <data name="ALL LECTURERS" xml:space="preserve">
+    <value>Tất cả giảng viên</value>
+  </data>
+  <data name="ALL SEMESTERS" xml:space="preserve">
+    <value>Tất cả học kỳ</value>
+  </data>
+  <data name="ALL STATUS" xml:space="preserve">
+    <value>Tất cả trạng thái</value>
+  </data>
+  <data name="ALL STATUSES" xml:space="preserve">
+    <value>Tất cả trạng thái</value>
+  </data>
+  <data name="ALL STUDENTS" xml:space="preserve">
+    <value>Tất cả sinh viên</value>
+  </data>
+  <data name="ALREADY ENROLLED" xml:space="preserve">
+    <value>Đã đăng ký</value>
+  </data>
+  <data name="AN ERROR OCCURRED WHILE PROCESSING YOUR REQUEST." xml:space="preserve">
+    <value>Đã xảy ra lỗi khi xử lý yêu cầu.</value>
+  </data>
+  <data name="AND RESTARTING THE APP." xml:space="preserve">
+    <value>rồi khởi động lại ứng dụng.</value>
+  </data>
+  <data name="APPEARANCE" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="APPROVE" xml:space="preserve">
+    <value>Duyệt</value>
+  </data>
+  <data name="APPROVE GRADE SHEET" xml:space="preserve">
+    <value>Duyệt bảng điểm</value>
+  </data>
+  <data name="APPROVED" xml:space="preserve">
+    <value>Đã duyệt</value>
+  </data>
+  <data name="APPROVED AT" xml:space="preserve">
+    <value>Thời điểm duyệt</value>
+  </data>
+  <data name="ARE REQUIRED." xml:space="preserve">
+    <value>là bắt buộc.</value>
+  </data>
+  <data name="ASSIGN A SYSTEM ROLE TO A USER ACCOUNT." xml:space="preserve">
+    <value>Gán vai trò hệ thống cho tài khoản người dùng.</value>
+  </data>
+  <data name="ASSIGN ROLE" xml:space="preserve">
+    <value>Gán vai trò</value>
+  </data>
+  <data name="ASSIGNED AT (UTC)" xml:space="preserve">
+    <value>Thời điểm gán (UTC)</value>
+  </data>
+  <data name="ASSIGNED ROLES" xml:space="preserve">
+    <value>Vai trò đã gán</value>
+  </data>
+  <data name="ASSIGNED SECTIONS" xml:space="preserve">
+    <value>Lớp học phần được phân công</value>
+  </data>
+  <data name="ASSIGNING A ROLE MAY CHANGE THE ACCOUNT'S SYSTEM ACCESS PERMISSIONS. PLEASE VERIFY THE SELECTED ROLE BEFORE CONTINUING." xml:space="preserve">
+    <value>Việc gán vai trò có thể thay đổi quyền truy cập. Hãy kiểm tra vai trò đã chọn trước khi tiếp tục.</value>
+  </data>
+  <data name="AUTHORIZED USERS ONLY." xml:space="preserve">
+    <value>Chỉ dành cho người dùng được cấp quyền.</value>
+  </data>
+  <data name="AUTOMATIC ENROLLMENT INFORMATION" xml:space="preserve">
+    <value>Thông tin ghi danh tự động</value>
+  </data>
+  <data name="AVAILABLE COURSE SECTIONS" xml:space="preserve">
+    <value>Lớp học phần có thể đăng ký</value>
+  </data>
+  <data name="AWAITING PUBLICATION" xml:space="preserve">
+    <value>Chờ công bố</value>
+  </data>
+  <data name="AWAITING REVIEW" xml:space="preserve">
+    <value>Chờ duyệt</value>
+  </data>
+  <data name="BACK TO ACCOUNTS" xml:space="preserve">
+    <value>Về danh sách tài khoản</value>
+  </data>
+  <data name="BACK TO COURSE LIST" xml:space="preserve">
+    <value>Về danh sách học phần</value>
+  </data>
+  <data name="BACK TO COURSE SECTIONS" xml:space="preserve">
+    <value>Về danh sách lớp học phần</value>
+  </data>
+  <data name="BACK TO DASHBOARD" xml:space="preserve">
+    <value>Về bảng điều khiển</value>
+  </data>
+  <data name="BACK TO DETAILS" xml:space="preserve">
+    <value>Về trang chi tiết</value>
+  </data>
+  <data name="BACK TO FACULTY LIST" xml:space="preserve">
+    <value>Về danh sách khoa</value>
+  </data>
+  <data name="BACK TO GRADE MANAGEMENT" xml:space="preserve">
+    <value>Về quản lý điểm</value>
+  </data>
+  <data name="BACK TO GRADE SHEET" xml:space="preserve">
+    <value>Về bảng điểm</value>
+  </data>
+  <data name="BACK TO GRADE SHEETS" xml:space="preserve">
+    <value>Về danh sách bảng điểm</value>
+  </data>
+  <data name="BACK TO HOME" xml:space="preserve">
+    <value>Về trang chủ</value>
+  </data>
+  <data name="BACK TO LECTURER LIST" xml:space="preserve">
+    <value>Về danh sách giảng viên</value>
+  </data>
+  <data name="BACK TO LIST" xml:space="preserve">
+    <value>Về danh sách</value>
+  </data>
+  <data name="BACK TO LOGIN" xml:space="preserve">
+    <value>Về trang đăng nhập</value>
+  </data>
+  <data name="BACK TO SCHEDULES" xml:space="preserve">
+    <value>Về lịch học</value>
+  </data>
+  <data name="BACK TO STUDENT LIST" xml:space="preserve">
+    <value>Về danh sách sinh viên</value>
+  </data>
+  <data name="BROWSE AND MANAGE YOUR REGISTRATIONS" xml:space="preserve">
+    <value>Xem và quản lý đăng ký của bạn</value>
+  </data>
+  <data name="BROWSE AVAILABLE SECTIONS AND MANAGE YOUR OWN REGISTRATIONS." xml:space="preserve">
+    <value>Xem các lớp học phần đang nhận đăng ký và quản lý đăng ký của bạn.</value>
+  </data>
+  <data name="CAMPUS TIME (VIETNAM)" xml:space="preserve">
+    <value>Giờ Việt Nam</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="CANCEL REGISTRATION FOR {0}" xml:space="preserve">
+    <value>Hủy đăng ký lớp {0}</value>
+  </data>
+  <data name="CANCEL THIS COURSE REGISTRATION?" xml:space="preserve">
+    <value>Hủy đăng ký lớp học phần này?</value>
+  </data>
+  <data name="CANCELLATION IS NOT ALLOWED OUTSIDE AN OPEN REGISTRATION PERIOD." xml:space="preserve">
+    <value>Chỉ có thể hủy trong đợt đăng ký đang mở.</value>
+  </data>
+  <data name="CANCELLED" xml:space="preserve">
+    <value>Đã hủy</value>
+  </data>
+  <data name="CAPACITY" xml:space="preserve">
+    <value>Sức chứa</value>
+  </data>
+  <data name="CHANGE REGISTRATION PERIOD STATUS" xml:space="preserve">
+    <value>Đổi trạng thái đợt đăng ký</value>
+  </data>
+  <data name="CHANGE STATUS" xml:space="preserve">
+    <value>Đổi trạng thái</value>
+  </data>
+  <data name="CHANGING AN ENROLLMENT TO COMPLETED OR CANCELLED IS A BUSINESS OPERATION. VERIFY THE SELECTED STUDENT AND SECTION BEFORE SAVING." xml:space="preserve">
+    <value>Hãy kiểm tra sinh viên và lớp học phần trước khi lưu trạng thái Đã hoàn thành hoặc Đã hủy.</value>
+  </data>
+  <data name="CHECK YOUR WEEKLY SCHEDULE FOR REGISTERED CLASSES." xml:space="preserve">
+    <value>Xem lịch hằng tuần của các lớp đã đăng ký.</value>
+  </data>
+  <data name="CLASS" xml:space="preserve">
+    <value>Lớp</value>
+  </data>
+  <data name="CLASS ID" xml:space="preserve">
+    <value>ID lớp</value>
+  </data>
+  <data name="CLASS LIST" xml:space="preserve">
+    <value>Danh sách buổi học</value>
+  </data>
+  <data name="CLASS SCHEDULE CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo lịch học.</value>
+  </data>
+  <data name="CLASS SCHEDULE DELETED." xml:space="preserve">
+    <value>Đã xóa lịch học.</value>
+  </data>
+  <data name="CLASS SCHEDULE MANAGEMENT" xml:space="preserve">
+    <value>Quản lý lịch học</value>
+  </data>
+  <data name="CLASS SCHEDULE UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật lịch học.</value>
+  </data>
+  <data name="CLASS SCHEDULES" xml:space="preserve">
+    <value>Lịch học</value>
+  </data>
+  <data name="CLEAR FILTERS" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="CLOSE" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="CLOSE NAVIGATION" xml:space="preserve">
+    <value>Đóng menu</value>
+  </data>
+  <data name="CLOSED" xml:space="preserve">
+    <value>Đã đóng</value>
+  </data>
+  <data name="CLOSED (FINAL STATUS)" xml:space="preserve">
+    <value>Đã đóng (trạng thái cuối)</value>
+  </data>
+  <data name="CLOSES" xml:space="preserve">
+    <value>Đóng lúc</value>
+  </data>
+  <data name="CLOSING REGISTRATION" xml:space="preserve">
+    <value>Đóng đợt đăng ký</value>
+  </data>
+  <data name="COMPLETED" xml:space="preserve">
+    <value>Đã hoàn thành</value>
+  </data>
+  <data name="COMPONENT" xml:space="preserve">
+    <value>Thành phần điểm</value>
+  </data>
+  <data name="COMPONENT ID" xml:space="preserve">
+    <value>ID thành phần điểm</value>
+  </data>
+  <data name="COMPONENTS" xml:space="preserve">
+    <value>Thành phần điểm</value>
+  </data>
+  <data name="CONFIGURE A NEW STUDENT REGISTRATION SCHEDULE." xml:space="preserve">
+    <value>Thiết lập đợt đăng ký học phần mới cho sinh viên.</value>
+  </data>
+  <data name="CONFIRM NEW PASSWORD" xml:space="preserve">
+    <value>Xác nhận mật khẩu mới</value>
+  </data>
+  <data name="CONFIRM PASSWORD" xml:space="preserve">
+    <value>Xác nhận mật khẩu</value>
+  </data>
+  <data name="CONFIRM PUBLISH" xml:space="preserve">
+    <value>Xác nhận công bố</value>
+  </data>
+  <data name="CONFIRM REVOKE" xml:space="preserve">
+    <value>Xác nhận thu hồi</value>
+  </data>
+  <data name="CONFIRM ROLE REVOCATION" xml:space="preserve">
+    <value>Xác nhận thu hồi vai trò</value>
+  </data>
+  <data name="CONFIRM THE PUBLICATION OF AN APPROVED GRADE SHEET." xml:space="preserve">
+    <value>Xác nhận công bố bảng điểm đã được duyệt.</value>
+  </data>
+  <data name="CONNECT A USER ACCOUNT TO AN EXISTING LECTURER ACADEMIC PROFILE." xml:space="preserve">
+    <value>Liên kết tài khoản người dùng với hồ sơ giảng viên hiện có.</value>
+  </data>
+  <data name="CONNECT A USER ACCOUNT TO AN EXISTING STUDENT ACADEMIC PROFILE." xml:space="preserve">
+    <value>Liên kết tài khoản người dùng với hồ sơ sinh viên hiện có.</value>
+  </data>
+  <data name="COURSE" xml:space="preserve">
+    <value>Học phần</value>
+  </data>
+  <data name="COURSE CODE" xml:space="preserve">
+    <value>Mã học phần</value>
+  </data>
+  <data name="COURSE CODE MUST BE UNIQUE. MAXIMUM 32 CHARACTERS." xml:space="preserve">
+    <value>Mã học phần không được trùng và dài tối đa 32 ký tự.</value>
+  </data>
+  <data name="COURSE CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo học phần.</value>
+  </data>
+  <data name="COURSE DETAILS" xml:space="preserve">
+    <value>Chi tiết học phần</value>
+  </data>
+  <data name="COURSE ID" xml:space="preserve">
+    <value>ID học phần</value>
+  </data>
+  <data name="COURSE ID CANNOT BE CHANGED." xml:space="preserve">
+    <value>ID học phần không thể thay đổi.</value>
+  </data>
+  <data name="COURSE INFORMATION" xml:space="preserve">
+    <value>Thông tin học phần</value>
+  </data>
+  <data name="COURSE LIST" xml:space="preserve">
+    <value>Danh sách học phần</value>
+  </data>
+  <data name="COURSE MANAGEMENT" xml:space="preserve">
+    <value>Quản lý học phần</value>
+  </data>
+  <data name="COURSE NAME" xml:space="preserve">
+    <value>Tên học phần</value>
+  </data>
+  <data name="COURSE REGISTRATION" xml:space="preserve">
+    <value>Đăng ký học phần</value>
+  </data>
+  <data name="COURSE REGISTRATION CANCELLED SUCCESSFULLY." xml:space="preserve">
+    <value>Hủy đăng ký học phần thành công.</value>
+  </data>
+  <data name="COURSE SECTION" xml:space="preserve">
+    <value>Lớp học phần</value>
+  </data>
+  <data name="COURSE SECTION CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo lớp học phần.</value>
+  </data>
+  <data name="COURSE SECTION DETAILS" xml:space="preserve">
+    <value>Chi tiết lớp học phần</value>
+  </data>
+  <data name="COURSE SECTION DOES NOT EXIST." xml:space="preserve">
+    <value>Lớp học phần không tồn tại.</value>
+  </data>
+  <data name="COURSE SECTION INFORMATION" xml:space="preserve">
+    <value>Thông tin lớp học phần</value>
+  </data>
+  <data name="COURSE SECTION IS FULL." xml:space="preserve">
+    <value>Lớp học phần đã hết chỗ.</value>
+  </data>
+  <data name="COURSE SECTION IS NOT OPEN FOR REGISTRATION." xml:space="preserve">
+    <value>Lớp học phần chưa mở đăng ký.</value>
+  </data>
+  <data name="COURSE SECTION LIST" xml:space="preserve">
+    <value>Danh sách lớp học phần</value>
+  </data>
+  <data name="COURSE SECTION MANAGEMENT" xml:space="preserve">
+    <value>Quản lý lớp học phần</value>
+  </data>
+  <data name="COURSE SECTION NO LONGER EXISTS." xml:space="preserve">
+    <value>Lớp học phần không còn tồn tại.</value>
+  </data>
+  <data name="COURSE SECTION REGISTERED SUCCESSFULLY." xml:space="preserve">
+    <value>Đăng ký lớp học phần thành công.</value>
+  </data>
+  <data name="COURSE SECTION UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật lớp học phần.</value>
+  </data>
+  <data name="COURSE SECTIONS" xml:space="preserve">
+    <value>Lớp học phần</value>
+  </data>
+  <data name="COURSE UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật học phần.</value>
+  </data>
+  <data name="COURSES" xml:space="preserve">
+    <value>Học phần</value>
+  </data>
+  <data name="COURSES AND CURRICULA" xml:space="preserve">
+    <value>Học phần và chương trình đào tạo</value>
+  </data>
+  <data name="CREATE A DRAFT GRADE SHEET FOR A COURSE SECTION WITHOUT ONE. EXISTING GRADE SHEETS AND HISTORICAL ENTRIES ARE NEVER MODIFIED." xml:space="preserve">
+    <value>Tạo bản nháp bảng điểm cho lớp chưa có bảng điểm. Bảng điểm hiện có và lịch sử điểm được giữ nguyên.</value>
+  </data>
+  <data name="CREATE A NEW SYSTEM USER ACCOUNT." xml:space="preserve">
+    <value>Tạo tài khoản người dùng mới.</value>
+  </data>
+  <data name="CREATE ACCOUNT" xml:space="preserve">
+    <value>Tạo tài khoản</value>
+  </data>
+  <data name="CREATE COURSE" xml:space="preserve">
+    <value>Tạo học phần</value>
+  </data>
+  <data name="CREATE COURSE SECTION" xml:space="preserve">
+    <value>Tạo lớp học phần</value>
+  </data>
+  <data name="CREATE DRAFT" xml:space="preserve">
+    <value>Tạo bản nháp</value>
+  </data>
+  <data name="CREATE DRAFT SHEETS FOR ELIGIBLE COURSE SECTIONS" xml:space="preserve">
+    <value>Tạo bản nháp bảng điểm cho các lớp đủ điều kiện</value>
+  </data>
+  <data name="CREATE ENROLLMENT" xml:space="preserve">
+    <value>Tạo ghi danh</value>
+  </data>
+  <data name="CREATE FACULTY" xml:space="preserve">
+    <value>Tạo khoa</value>
+  </data>
+  <data name="CREATE GRADE SHEET" xml:space="preserve">
+    <value>Tạo bảng điểm</value>
+  </data>
+  <data name="CREATE LECTURER" xml:space="preserve">
+    <value>Tạo giảng viên</value>
+  </data>
+  <data name="CREATE REGISTRATION PERIOD" xml:space="preserve">
+    <value>Tạo đợt đăng ký</value>
+  </data>
+  <data name="CREATE STUDENT" xml:space="preserve">
+    <value>Tạo sinh viên</value>
+  </data>
+  <data name="CREDITS" xml:space="preserve">
+    <value>Số tín chỉ</value>
+  </data>
+  <data name="CREDITS MUST BE A POSITIVE INTEGER." xml:space="preserve">
+    <value>Số tín chỉ phải là số nguyên dương.</value>
+  </data>
+  <data name="CURRENT SCORE" xml:space="preserve">
+    <value>Điểm hiện tại</value>
+  </data>
+  <data name="CURRENT STATUS" xml:space="preserve">
+    <value>Trạng thái hiện tại</value>
+  </data>
+  <data name="CURRENT TIME WINDOW" xml:space="preserve">
+    <value>Khung thời gian hiện tại</value>
+  </data>
+  <data name="CUSTOM" xml:space="preserve">
+    <value>Tùy chỉnh</value>
+  </data>
+  <data name="DARK MODE" xml:space="preserve">
+    <value>Chế độ tối</value>
+  </data>
+  <data name="DASHBOARD" xml:space="preserve">
+    <value>Bảng điều khiển</value>
+  </data>
+  <data name="DAY" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="DAY OF WEEK" xml:space="preserve">
+    <value>Thứ trong tuần</value>
+  </data>
+  <data name="DEACTIVATE ACCOUNT" xml:space="preserve">
+    <value>Hủy kích hoạt tài khoản</value>
+  </data>
+  <data name="DEACTIVATING AN ACCOUNT DISABLES ACCESS WITHOUT DELETING THE ACCOUNT OR ITS ASSIGNED ROLES. ACTIVATION DOES NOT REMOVE AN EXISTING LOCK." xml:space="preserve">
+    <value>Hủy kích hoạt sẽ ngăn truy cập và vẫn giữ tài khoản cùng các vai trò. Tài khoản bị khóa cần được mở khóa riêng.</value>
+  </data>
+  <data name="DELETE" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="DELETE THIS WEEKLY SCHEDULE?" xml:space="preserve">
+    <value>Xóa lịch học hằng tuần này?</value>
+  </data>
+  <data name="DETAILS" xml:space="preserve">
+    <value>Chi tiết</value>
+  </data>
+  <data name="DEVELOPMENT" xml:space="preserve">
+    <value>Phát triển</value>
+  </data>
+  <data name="DEVELOPMENT MODE" xml:space="preserve">
+    <value>Chế độ phát triển</value>
+  </data>
+  <data name="DRAFT" xml:space="preserve">
+    <value>Bản nháp</value>
+  </data>
+  <data name="E.G. A101" xml:space="preserve">
+    <value>Ví dụ: A101</value>
+  </data>
+  <data name="E.G. CS101-01" xml:space="preserve">
+    <value>Ví dụ: CS101-01</value>
+  </data>
+  <data name="E.G. CS301" xml:space="preserve">
+    <value>Ví dụ: CS301</value>
+  </data>
+  <data name="E.G. CS301-01" xml:space="preserve">
+    <value>Ví dụ: CS301-01</value>
+  </data>
+  <data name="E.G. GV004" xml:space="preserve">
+    <value>Ví dụ: GV004</value>
+  </data>
+  <data name="E.G. OPEN" xml:space="preserve">
+    <value>Ví dụ: Open</value>
+  </data>
+  <data name="E.G. SV26009" xml:space="preserve">
+    <value>Ví dụ: SV26009</value>
+  </data>
+  <data name="EDIT" xml:space="preserve">
+    <value>Chỉnh sửa</value>
+  </data>
+  <data name="EDIT ACCOUNT" xml:space="preserve">
+    <value>Sửa tài khoản</value>
+  </data>
+  <data name="EDIT CLASS SCHEDULE" xml:space="preserve">
+    <value>Sửa lịch học</value>
+  </data>
+  <data name="EDIT COURSE" xml:space="preserve">
+    <value>Sửa học phần</value>
+  </data>
+  <data name="EDIT COURSE SECTION" xml:space="preserve">
+    <value>Sửa lớp học phần</value>
+  </data>
+  <data name="EDIT FACULTY" xml:space="preserve">
+    <value>Sửa khoa</value>
+  </data>
+  <data name="EDIT LECTURER" xml:space="preserve">
+    <value>Sửa giảng viên</value>
+  </data>
+  <data name="EDIT PERIOD" xml:space="preserve">
+    <value>Sửa đợt đăng ký</value>
+  </data>
+  <data name="EDIT REGISTRATION PERIOD" xml:space="preserve">
+    <value>Sửa đợt đăng ký</value>
+  </data>
+  <data name="EDIT SCORE" xml:space="preserve">
+    <value>Sửa điểm</value>
+  </data>
+  <data name="EDIT SCORE FOR {0}, {1}" xml:space="preserve">
+    <value>Sửa điểm của {0}, {1}</value>
+  </data>
+  <data name="EDIT STUDENT" xml:space="preserve">
+    <value>Sửa sinh viên</value>
+  </data>
+  <data name="EDITING RULES" xml:space="preserve">
+    <value>Quy tắc chỉnh sửa</value>
+  </data>
+  <data name="EDITING THE USERNAME DOES NOT CHANGE THE PASSWORD, ACCOUNT STATUS, LOCK STATUS, OR ASSIGNED ROLES." xml:space="preserve">
+    <value>Chỉnh sửa tên đăng nhập chỉ cập nhật tên đăng nhập.</value>
+  </data>
+  <data name="ELIGIBLE ENROLLMENTS" xml:space="preserve">
+    <value>Ghi danh đủ điều kiện</value>
+  </data>
+  <data name="EMAIL" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EMAIL ADDRESS" xml:space="preserve">
+    <value>Địa chỉ email</value>
+  </data>
+  <data name="END DATE" xml:space="preserve">
+    <value>Ngày kết thúc</value>
+  </data>
+  <data name="END DATE &amp; TIME" xml:space="preserve">
+    <value>Ngày giờ kết thúc</value>
+  </data>
+  <data name="END TIME" xml:space="preserve">
+    <value>Giờ kết thúc</value>
+  </data>
+  <data name="ENROLLMENT" xml:space="preserve">
+    <value>Ghi danh</value>
+  </data>
+  <data name="ENROLLMENT CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã ghi danh.</value>
+  </data>
+  <data name="ENROLLMENT DETAILS" xml:space="preserve">
+    <value>Chi tiết ghi danh</value>
+  </data>
+  <data name="ENROLLMENT ID" xml:space="preserve">
+    <value>ID ghi danh</value>
+  </data>
+  <data name="ENROLLMENT MANAGEMENT" xml:space="preserve">
+    <value>Quản lý ghi danh</value>
+  </data>
+  <data name="ENROLLMENT NOT FOUND." xml:space="preserve">
+    <value>Không tìm thấy ghi danh.</value>
+  </data>
+  <data name="ENROLLMENT RECORDS" xml:space="preserve">
+    <value>Hồ sơ ghi danh</value>
+  </data>
+  <data name="ENROLLMENT STATUS UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật trạng thái ghi danh.</value>
+  </data>
+  <data name="ENROLLMENTS" xml:space="preserve">
+    <value>Ghi danh</value>
+  </data>
+  <data name="ENTER / UPDATE GRADE SCORE" xml:space="preserve">
+    <value>Nhập hoặc cập nhật điểm số</value>
+  </data>
+  <data name="ENTER / UPDATE SCORE" xml:space="preserve">
+    <value>Nhập hoặc cập nhật điểm</value>
+  </data>
+  <data name="ENTER A UNIQUE COURSE CODE. MAXIMUM 32 CHARACTERS." xml:space="preserve">
+    <value>Nhập mã học phần không trùng, tối đa 32 ký tự.</value>
+  </data>
+  <data name="ENTER A UNIQUE LECTURER CODE." xml:space="preserve">
+    <value>Nhập mã giảng viên không trùng.</value>
+  </data>
+  <data name="ENTER COURSE CODE" xml:space="preserve">
+    <value>Nhập mã học phần</value>
+  </data>
+  <data name="ENTER COURSE CREDITS" xml:space="preserve">
+    <value>Nhập số tín chỉ</value>
+  </data>
+  <data name="ENTER COURSE NAME" xml:space="preserve">
+    <value>Nhập tên học phần</value>
+  </data>
+  <data name="ENTER EMAIL ADDRESS" xml:space="preserve">
+    <value>Nhập địa chỉ email</value>
+  </data>
+  <data name="ENTER FACULTY NAME" xml:space="preserve">
+    <value>Nhập tên khoa</value>
+  </data>
+  <data name="ENTER FULL NAME" xml:space="preserve">
+    <value>Nhập họ và tên</value>
+  </data>
+  <data name="ENTER INFORMATION TO CREATE A NEW COURSE SECTION." xml:space="preserve">
+    <value>Nhập thông tin lớp học phần mới.</value>
+  </data>
+  <data name="ENTER INFORMATION TO REGISTER A NEW COURSE." xml:space="preserve">
+    <value>Nhập thông tin học phần mới.</value>
+  </data>
+  <data name="ENTER INFORMATION TO REGISTER A NEW FACULTY." xml:space="preserve">
+    <value>Nhập thông tin khoa mới.</value>
+  </data>
+  <data name="ENTER INFORMATION TO REGISTER A NEW LECTURER." xml:space="preserve">
+    <value>Nhập thông tin giảng viên mới.</value>
+  </data>
+  <data name="ENTER INFORMATION TO REGISTER A NEW STUDENT." xml:space="preserve">
+    <value>Nhập thông tin sinh viên mới.</value>
+  </data>
+  <data name="ENTER LECTURER CODE" xml:space="preserve">
+    <value>Nhập mã giảng viên</value>
+  </data>
+  <data name="ENTER LECTURER EMAIL ADDRESS" xml:space="preserve">
+    <value>Nhập email giảng viên</value>
+  </data>
+  <data name="ENTER LECTURER FULL NAME" xml:space="preserve">
+    <value>Nhập họ và tên giảng viên</value>
+  </data>
+  <data name="ENTER NEW PASSWORD" xml:space="preserve">
+    <value>Nhập mật khẩu mới</value>
+  </data>
+  <data name="ENTER OR UPDATE STUDENT SCORES FOR THIS GRADE SHEET." xml:space="preserve">
+    <value>Nhập hoặc cập nhật điểm sinh viên trong bảng điểm này.</value>
+  </data>
+  <data name="ENTER PHONE NUMBER (OPTIONAL)" xml:space="preserve">
+    <value>Nhập số điện thoại (không bắt buộc)</value>
+  </data>
+  <data name="ENTER REGISTRATION PERIOD NAME" xml:space="preserve">
+    <value>Nhập tên đợt đăng ký</value>
+  </data>
+  <data name="ENTER SCORE" xml:space="preserve">
+    <value>Nhập điểm</value>
+  </data>
+  <data name="ENTER SCORE FOR {0}, {1}" xml:space="preserve">
+    <value>Nhập điểm cho {0}, {1}</value>
+  </data>
+  <data name="ENTER SCORES" xml:space="preserve">
+    <value>Nhập điểm</value>
+  </data>
+  <data name="ENTER SCORES FOR GRADE SHEET {0}" xml:space="preserve">
+    <value>Nhập điểm cho bảng điểm {0}</value>
+  </data>
+  <data name="ENTER STUDENT CODE" xml:space="preserve">
+    <value>Nhập mã sinh viên</value>
+  </data>
+  <data name="ENTER USERNAME" xml:space="preserve">
+    <value>Nhập tên đăng nhập</value>
+  </data>
+  <data name="ENTER YOUR PASSWORD" xml:space="preserve">
+    <value>Nhập mật khẩu</value>
+  </data>
+  <data name="ENTER YOUR USERNAME" xml:space="preserve">
+    <value>Nhập tên đăng nhập</value>
+  </data>
+  <data name="ENTRY ID" xml:space="preserve">
+    <value>ID dòng điểm</value>
+  </data>
+  <data name="ENVIRONMENT BY SETTING THE" xml:space="preserve">
+    <value>bằng cách đặt biến</value>
+  </data>
+  <data name="ENVIRONMENT VARIABLE TO" xml:space="preserve">
+    <value>thành</value>
+  </data>
+  <data name="ENVIRONMENT WILL DISPLAY MORE DETAILED INFORMATION ABOUT THE ERROR THAT OCCURRED." xml:space="preserve">
+    <value>sẽ hiển thị thông tin chi tiết hơn về lỗi đã xảy ra.</value>
+  </data>
+  <data name="ERROR" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="ERROR." xml:space="preserve">
+    <value>Đã xảy ra lỗi.</value>
+  </data>
+  <data name="EXPLAIN WHY THIS SCORE IS BEING ENTERED OR UPDATED" xml:space="preserve">
+    <value>Giải thích lý do nhập hoặc cập nhật điểm</value>
+  </data>
+  <data name="FACULTIES" xml:space="preserve">
+    <value>Khoa</value>
+  </data>
+  <data name="FACULTY" xml:space="preserve">
+    <value>Khoa</value>
+  </data>
+  <data name="FACULTY CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo khoa.</value>
+  </data>
+  <data name="FACULTY DETAILS" xml:space="preserve">
+    <value>Chi tiết khoa</value>
+  </data>
+  <data name="FACULTY ID" xml:space="preserve">
+    <value>ID khoa</value>
+  </data>
+  <data name="FACULTY ID CANNOT BE CHANGED." xml:space="preserve">
+    <value>ID khoa không thể thay đổi.</value>
+  </data>
+  <data name="FACULTY INFORMATION" xml:space="preserve">
+    <value>Thông tin khoa</value>
+  </data>
+  <data name="FACULTY LIST" xml:space="preserve">
+    <value>Danh sách khoa</value>
+  </data>
+  <data name="FACULTY MANAGEMENT" xml:space="preserve">
+    <value>Quản lý khoa</value>
+  </data>
+  <data name="FACULTY NAME" xml:space="preserve">
+    <value>Tên khoa</value>
+  </data>
+  <data name="FACULTY NAME MUST BE UNIQUE AND CANNOT EXCEED 150 CHARACTERS." xml:space="preserve">
+    <value>Tên khoa không được trùng và dài tối đa 150 ký tự.</value>
+  </data>
+  <data name="FACULTY TEACHING PROFILES" xml:space="preserve">
+    <value>Hồ sơ giảng viên</value>
+  </data>
+  <data name="FACULTY UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật khoa.</value>
+  </data>
+  <data name="FIELDS MARKED WITH" xml:space="preserve">
+    <value>Các trường có dấu</value>
+  </data>
+  <data name="FIND AND UPDATE STUDENT PROFILES." xml:space="preserve">
+    <value>Tìm và cập nhật hồ sơ sinh viên.</value>
+  </data>
+  <data name="FIND YOUR TOOLS" xml:space="preserve">
+    <value>Tìm chức năng của bạn</value>
+  </data>
+  <data name="FOR SECURITY REASONS, TOO MANY LOGIN REQUESTS HAVE BEEN DETECTED." xml:space="preserve">
+    <value>Hệ thống phát hiện quá nhiều yêu cầu đăng nhập.</value>
+  </data>
+  <data name="FRI" xml:space="preserve">
+    <value>T6</value>
+  </data>
+  <data name="FRIDAY" xml:space="preserve">
+    <value>Thứ Sáu</value>
+  </data>
+  <data name="FULL NAME" xml:space="preserve">
+    <value>Họ và tên</value>
+  </data>
+  <data name="GOOD AFTERNOON" xml:space="preserve">
+    <value>Chào buổi chiều</value>
+  </data>
+  <data name="GOOD EVENING" xml:space="preserve">
+    <value>Chào buổi tối</value>
+  </data>
+  <data name="GOOD MORNING" xml:space="preserve">
+    <value>Chào buổi sáng</value>
+  </data>
+  <data name="GRADE COMPONENT" xml:space="preserve">
+    <value>Thành phần điểm</value>
+  </data>
+  <data name="GRADE ENTRIES" xml:space="preserve">
+    <value>Các dòng điểm</value>
+  </data>
+  <data name="GRADE MANAGEMENT" xml:space="preserve">
+    <value>Quản lý điểm</value>
+  </data>
+  <data name="GRADE SCORE MANAGEMENT" xml:space="preserve">
+    <value>Quản lý điểm số</value>
+  </data>
+  <data name="GRADE SCORE SAVED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã lưu điểm.</value>
+  </data>
+  <data name="GRADE SHEET" xml:space="preserve">
+    <value>Bảng điểm</value>
+  </data>
+  <data name="GRADE SHEET APPROVED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã duyệt bảng điểm.</value>
+  </data>
+  <data name="GRADE SHEET CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo bảng điểm.</value>
+  </data>
+  <data name="GRADE SHEET DETAILS" xml:space="preserve">
+    <value>Chi tiết bảng điểm</value>
+  </data>
+  <data name="GRADE SHEET ID" xml:space="preserve">
+    <value>ID bảng điểm</value>
+  </data>
+  <data name="GRADE SHEET PUBLISHED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã công bố bảng điểm.</value>
+  </data>
+  <data name="GRADE SHEET RETURNED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã trả lại bảng điểm.</value>
+  </data>
+  <data name="GRADE SHEET REVIEW" xml:space="preserve">
+    <value>Duyệt bảng điểm</value>
+  </data>
+  <data name="GRADE SHEET SUBMITTED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã nộp bảng điểm.</value>
+  </data>
+  <data name="GRADE SHEETS AVAILABLE TO YOUR ACCOUNT." xml:space="preserve">
+    <value>Các bảng điểm mà tài khoản của bạn có quyền xem.</value>
+  </data>
+  <data name="GRADE SHEETS AWAITING PUBLICATION" xml:space="preserve">
+    <value>Bảng điểm chờ công bố</value>
+  </data>
+  <data name="GRADE SHEETS AWAITING REVIEW" xml:space="preserve">
+    <value>Bảng điểm chờ duyệt</value>
+  </data>
+  <data name="GRADE SHEETS TO UPDATE" xml:space="preserve">
+    <value>Bảng điểm cần cập nhật</value>
+  </data>
+  <data name="GRADES" xml:space="preserve">
+    <value>Điểm</value>
+  </data>
+  <data name="GRADUATED" xml:space="preserve">
+    <value>Đã tốt nghiệp</value>
+  </data>
+  <data name="HIDE" xml:space="preserve">
+    <value>Ẩn</value>
+  </data>
+  <data name="HIDE PASSWORD" xml:space="preserve">
+    <value>Ẩn mật khẩu</value>
+  </data>
+  <data name="HTTP 429 – TOO MANY REQUESTS" xml:space="preserve">
+    <value>HTTP 429 – Quá nhiều yêu cầu</value>
+  </data>
+  <data name="IF ANOTHER USER CHANGES THIS SCORE BEFORE YOU SAVE, THE SYSTEM WILL REJECT THE UPDATE. RELOAD THE PAGE TO GET THE LATEST VALUES." xml:space="preserve">
+    <value>Nếu có người cập nhật điểm này trước khi bạn lưu, hệ thống sẽ từ chối thay đổi. Hãy tải lại trang để xem điểm mới nhất.</value>
+  </data>
+  <data name="IF YOU BELIEVE YOU SHOULD HAVE ACCESS, PLEASE CONTACT YOUR SYSTEM ADMINISTRATOR." xml:space="preserve">
+    <value>Nếu bạn cho rằng mình có quyền truy cập, hãy liên hệ quản trị viên hệ thống.</value>
+  </data>
+  <data name="IMPORTANT" xml:space="preserve">
+    <value>Quan trọng</value>
+  </data>
+  <data name="IMPORTANT SECURITY NOTICE" xml:space="preserve">
+    <value>Thông báo bảo mật quan trọng</value>
+  </data>
+  <data name="IMPORTANT:" xml:space="preserve">
+    <value>Quan trọng:</value>
+  </data>
+  <data name="INACTIVE" xml:space="preserve">
+    <value>Không hoạt động</value>
+  </data>
+  <data name="INACTIVE ACCOUNTS" xml:space="preserve">
+    <value>Tài khoản ngừng hoạt động</value>
+  </data>
+  <data name="INITIAL REGISTRATION STATUS" xml:space="preserve">
+    <value>Trạng thái đăng ký ban đầu</value>
+  </data>
+  <data name="INTERFACE PREFERENCES" xml:space="preserve">
+    <value>Tùy chọn giao diện</value>
+  </data>
+  <data name="INVALID COURSE SECTION." xml:space="preserve">
+    <value>Lớp học phần không hợp lệ.</value>
+  </data>
+  <data name="INVALID REGISTRATION." xml:space="preserve">
+    <value>Đăng ký không hợp lệ.</value>
+  </data>
+  <data name="INVALID USERNAME OR PASSWORD." xml:space="preserve">
+    <value>Tên đăng nhập hoặc mật khẩu không đúng.</value>
+  </data>
+  <data name="IT CAN RESULT IN DISPLAYING SENSITIVE INFORMATION FROM EXCEPTIONS TO END USERS. FOR LOCAL DEBUGGING, ENABLE THE" xml:space="preserve">
+    <value>Thông tin lỗi nhạy cảm có thể bị hiển thị. Để gỡ lỗi trên máy cục bộ, hãy bật chế độ</value>
+  </data>
+  <data name="LANGUAGE" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="LAST UPDATED" xml:space="preserve">
+    <value>Cập nhật lần cuối</value>
+  </data>
+  <data name="LATEST PUBLISHED GRADE" xml:space="preserve">
+    <value>Điểm công bố gần nhất</value>
+  </data>
+  <data name="LECTURER" xml:space="preserve">
+    <value>Giảng viên</value>
+  </data>
+  <data name="LECTURER CODE" xml:space="preserve">
+    <value>Mã giảng viên</value>
+  </data>
+  <data name="LECTURER CODE MUST BE UNIQUE." xml:space="preserve">
+    <value>Mã giảng viên không được trùng.</value>
+  </data>
+  <data name="LECTURER CODE, NAME OR EMAIL" xml:space="preserve">
+    <value>Mã giảng viên, họ tên hoặc email</value>
+  </data>
+  <data name="LECTURER CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo hồ sơ giảng viên.</value>
+  </data>
+  <data name="LECTURER DETAILS" xml:space="preserve">
+    <value>Chi tiết giảng viên</value>
+  </data>
+  <data name="LECTURER ID" xml:space="preserve">
+    <value>ID giảng viên</value>
+  </data>
+  <data name="LECTURER INFORMATION" xml:space="preserve">
+    <value>Thông tin giảng viên</value>
+  </data>
+  <data name="LECTURER LIST" xml:space="preserve">
+    <value>Danh sách giảng viên</value>
+  </data>
+  <data name="LECTURER MANAGEMENT" xml:space="preserve">
+    <value>Quản lý giảng viên</value>
+  </data>
+  <data name="LECTURER PROFILE" xml:space="preserve">
+    <value>Hồ sơ giảng viên</value>
+  </data>
+  <data name="LECTURER PROFILE LINKED" xml:space="preserve">
+    <value>Đã liên kết hồ sơ giảng viên</value>
+  </data>
+  <data name="LECTURER PROFILE LINKED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã liên kết hồ sơ giảng viên.</value>
+  </data>
+  <data name="LECTURER PROFILE NOT LINKED" xml:space="preserve">
+    <value>Chưa liên kết hồ sơ giảng viên</value>
+  </data>
+  <data name="LECTURER RECORDS WILL APPEAR HERE." xml:space="preserve">
+    <value>Hồ sơ giảng viên sẽ hiển thị ở đây.</value>
+  </data>
+  <data name="LECTURER STATUS" xml:space="preserve">
+    <value>Trạng thái giảng viên</value>
+  </data>
+  <data name="LECTURER UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật hồ sơ giảng viên.</value>
+  </data>
+  <data name="LECTURERS" xml:space="preserve">
+    <value>Giảng viên</value>
+  </data>
+  <data name="LIGHT MODE" xml:space="preserve">
+    <value>Chế độ sáng</value>
+  </data>
+  <data name="LINK LECTURER PROFILE" xml:space="preserve">
+    <value>Liên kết hồ sơ giảng viên</value>
+  </data>
+  <data name="LINK STUDENT PROFILE" xml:space="preserve">
+    <value>Liên kết hồ sơ sinh viên</value>
+  </data>
+  <data name="LINK THIS ACCOUNT TO AN EXISTING LECTURER PROFILE TO ENABLE ACCESS TO LECTURER ACADEMIC INFORMATION." xml:space="preserve">
+    <value>Liên kết tài khoản với hồ sơ giảng viên hiện có để truy cập thông tin giảng dạy.</value>
+  </data>
+  <data name="LINK YOUR PROFILE TO SEE YOUR REGISTRATIONS AND PUBLISHED GRADES." xml:space="preserve">
+    <value>Liên kết hồ sơ để xem đăng ký và điểm đã công bố.</value>
+  </data>
+  <data name="LOCK ACCOUNT" xml:space="preserve">
+    <value>Khóa tài khoản</value>
+  </data>
+  <data name="LOCK MANAGEMENT" xml:space="preserve">
+    <value>Quản lý khóa tài khoản</value>
+  </data>
+  <data name="LOCK STATUS" xml:space="preserve">
+    <value>Trạng thái khóa</value>
+  </data>
+  <data name="LOCKED" xml:space="preserve">
+    <value>Đã khóa</value>
+  </data>
+  <data name="LOCKED ACCOUNTS" xml:space="preserve">
+    <value>Tài khoản bị khóa</value>
+  </data>
+  <data name="LOCKING AN ACCOUNT PREVENTS AUTHENTICATION. UNLOCKING DOES NOT AUTOMATICALLY ACTIVATE AN INACTIVE ACCOUNT." xml:space="preserve">
+    <value>Tài khoản bị khóa không thể đăng nhập. Tài khoản đã hủy kích hoạt cần được kích hoạt riêng.</value>
+  </data>
+  <data name="LOGIN" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="LOGIN ACCOUNT" xml:space="preserve">
+    <value>Tài khoản đăng nhập</value>
+  </data>
+  <data name="LOGIN REQUESTS ARE TEMPORARILY LIMITED. PLEASE WAIT ABOUT ONE MINUTE BEFORE TRYING AGAIN." xml:space="preserve">
+    <value>Yêu cầu đăng nhập đang tạm thời bị giới hạn. Vui lòng chờ khoảng một phút rồi thử lại.</value>
+  </data>
+  <data name="LOGOUT" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="MAIN NAVIGATION" xml:space="preserve">
+    <value>Menu chính</value>
+  </data>
+  <data name="MAKE SURE THIS ACCOUNT BELONGS TO THE SELECTED LECTURER BEFORE CREATING THE LINK." xml:space="preserve">
+    <value>Hãy kiểm tra tài khoản thuộc đúng giảng viên đã chọn trước khi liên kết.</value>
+  </data>
+  <data name="MANAGE ACADEMIC COURSES IN SIMS." xml:space="preserve">
+    <value>Quản lý học phần trong SIMS.</value>
+  </data>
+  <data name="MANAGE ACADEMIC FACULTIES IN SIMS." xml:space="preserve">
+    <value>Quản lý khoa trong SIMS.</value>
+  </data>
+  <data name="MANAGE ACCOUNT INFORMATION, SECURITY, ACADEMIC PROFILE AND ASSIGNED ROLES." xml:space="preserve">
+    <value>Quản lý thông tin, bảo mật, hồ sơ học vụ và vai trò của tài khoản.</value>
+  </data>
+  <data name="MANAGE ACCOUNTS AND ROLES" xml:space="preserve">
+    <value>Quản lý tài khoản và vai trò</value>
+  </data>
+  <data name="MANAGE COURSE SECTIONS, LECTURERS, SEMESTERS AND CAPACITIES." xml:space="preserve">
+    <value>Quản lý lớp học phần, giảng viên, học kỳ và sức chứa.</value>
+  </data>
+  <data name="MANAGE REGISTRATION SCHEDULES, SEMESTERS AND ENROLLMENT PERIODS." xml:space="preserve">
+    <value>Quản lý lịch đăng ký, học kỳ và các đợt ghi danh.</value>
+  </data>
+  <data name="MANAGE SCORES" xml:space="preserve">
+    <value>Quản lý điểm số</value>
+  </data>
+  <data name="MANAGE STUDENT COURSE REGISTRATIONS AND ENROLLMENT STATUSES." xml:space="preserve">
+    <value>Quản lý đăng ký học phần và trạng thái ghi danh của sinh viên.</value>
+  </data>
+  <data name="MANAGE STUDENT RECORDS" xml:space="preserve">
+    <value>Quản lý hồ sơ sinh viên</value>
+  </data>
+  <data name="MANAGE SYSTEM ACCOUNTS, ROLE ASSIGNMENTS AND PROFILE LINKS." xml:space="preserve">
+    <value>Quản lý tài khoản hệ thống, phân vai và liên kết hồ sơ.</value>
+  </data>
+  <data name="MANAGE THE LIFECYCLE OF A REGISTRATION PERIOD." xml:space="preserve">
+    <value>Quản lý các trạng thái của đợt đăng ký.</value>
+  </data>
+  <data name="MANAGE USER ACCOUNTS, ACCESS STATUS AND ACCOUNT SECURITY." xml:space="preserve">
+    <value>Quản lý tài khoản, trạng thái truy cập và bảo mật.</value>
+  </data>
+  <data name="MANAGE WEEKLY SESSIONS, CLASSROOMS AND TEACHING TIME." xml:space="preserve">
+    <value>Quản lý buổi học theo tuần, phòng học và giờ giảng dạy.</value>
+  </data>
+  <data name="MANAGEMENT SYSTEM" xml:space="preserve">
+    <value>Hệ thống quản lý</value>
+  </data>
+  <data name="MAXIMUM 160 CHARACTERS." xml:space="preserve">
+    <value>Tối đa 160 ký tự.</value>
+  </data>
+  <data name="MON" xml:space="preserve">
+    <value>T2</value>
+  </data>
+  <data name="MONDAY" xml:space="preserve">
+    <value>Thứ Hai</value>
+  </data>
+  <data name="MONDAY – SUNDAY" xml:space="preserve">
+    <value>Thứ Hai – Chủ nhật</value>
+  </data>
+  <data name="MY ACADEMIC SUMMARY" xml:space="preserve">
+    <value>Tổng quan học tập</value>
+  </data>
+  <data name="MY GRADES" xml:space="preserve">
+    <value>Điểm của tôi</value>
+  </data>
+  <data name="MY GRADING SUMMARY" xml:space="preserve">
+    <value>Tổng quan chấm điểm</value>
+  </data>
+  <data name="MY LECTURER PROFILE" xml:space="preserve">
+    <value>Hồ sơ giảng viên của tôi</value>
+  </data>
+  <data name="MY PROFILE" xml:space="preserve">
+    <value>Hồ sơ của tôi</value>
+  </data>
+  <data name="MY REGISTRATIONS" xml:space="preserve">
+    <value>Đăng ký của tôi</value>
+  </data>
+  <data name="MY REVIEW QUEUE" xml:space="preserve">
+    <value>Danh sách chờ duyệt của tôi</value>
+  </data>
+  <data name="MY SPACE" xml:space="preserve">
+    <value>Không gian cá nhân</value>
+  </data>
+  <data name="MY TEACHING SCHEDULE" xml:space="preserve">
+    <value>Lịch dạy của tôi</value>
+  </data>
+  <data name="MY TIMETABLE" xml:space="preserve">
+    <value>Thời khóa biểu của tôi</value>
+  </data>
+  <data name="NEEDS REVIEW" xml:space="preserve">
+    <value>Cần kiểm tra</value>
+  </data>
+  <data name="NEW ENROLLMENT" xml:space="preserve">
+    <value>Ghi danh mới</value>
+  </data>
+  <data name="NEW PASSWORD" xml:space="preserve">
+    <value>Mật khẩu mới</value>
+  </data>
+  <data name="NEW REGISTRATION PERIOD" xml:space="preserve">
+    <value>Đợt đăng ký mới</value>
+  </data>
+  <data name="NEW REGISTRATION PERIODS START WITH STATUS PLANNED. YOU CAN OPEN THE PERIOD LATER WHEN ITS SCHEDULED REGISTRATION TIME BEGINS. OVERLAPPING PERIODS WITHIN THE SAME SEMESTER ARE NOT PERMITTED." xml:space="preserve">
+    <value>Đợt đăng ký mới có trạng thái Dự kiến. Bạn có thể mở đợt khi đến giờ bắt đầu. Các đợt trong cùng học kỳ không được trùng thời gian.</value>
+  </data>
+  <data name="NEW REGISTRATION STATUS" xml:space="preserve">
+    <value>Trạng thái đăng ký mới</value>
+  </data>
+  <data name="NEW STATUS" xml:space="preserve">
+    <value>Trạng thái mới</value>
+  </data>
+  <data name="NEXT CLASS" xml:space="preserve">
+    <value>Buổi tiếp theo</value>
+  </data>
+  <data name="NO ACCOUNTS MATCH THE CURRENT SEARCH AND FILTERS." xml:space="preserve">
+    <value>Không có tài khoản khớp với từ khóa và bộ lọc.</value>
+  </data>
+  <data name="NO ACTIVE ROLES ASSIGNED TO THIS ACCOUNT." xml:space="preserve">
+    <value>Tài khoản này chưa có vai trò đang hoạt động.</value>
+  </data>
+  <data name="NO APPROVED GRADE SHEETS ARE AWAITING PUBLICATION." xml:space="preserve">
+    <value>Hiện không có bảng điểm đã duyệt chờ công bố.</value>
+  </data>
+  <data name="NO CLASS SCHEDULES FOUND." xml:space="preserve">
+    <value>Không tìm thấy lịch học.</value>
+  </data>
+  <data name="NO COURSE SECTIONS ARE AVAILABLE AT THE MOMENT." xml:space="preserve">
+    <value>Hiện chưa có lớp học phần để đăng ký.</value>
+  </data>
+  <data name="NO COURSE SECTIONS FOUND." xml:space="preserve">
+    <value>Không tìm thấy lớp học phần.</value>
+  </data>
+  <data name="NO COURSES FOUND." xml:space="preserve">
+    <value>Không tìm thấy học phần.</value>
+  </data>
+  <data name="NO ENROLLMENT RECORDS FOUND." xml:space="preserve">
+    <value>Không tìm thấy bản ghi ghi danh.</value>
+  </data>
+  <data name="NO FACULTIES FOUND." xml:space="preserve">
+    <value>Không tìm thấy khoa.</value>
+  </data>
+  <data name="NO GRADE ENTRIES FOUND." xml:space="preserve">
+    <value>Không tìm thấy dòng điểm.</value>
+  </data>
+  <data name="NO GRADE SHEETS ARE AVAILABLE TO YOUR ACCOUNT." xml:space="preserve">
+    <value>Tài khoản của bạn chưa có bảng điểm để xem.</value>
+  </data>
+  <data name="NO GRADE SHEETS AWAITING REVIEW IN YOUR ASSIGNED FACULTIES." xml:space="preserve">
+    <value>Các khoa bạn phụ trách hiện không có bảng điểm chờ duyệt.</value>
+  </data>
+  <data name="NO LECTURERS AVAILABLE." xml:space="preserve">
+    <value>Chưa có giảng viên khả dụng.</value>
+  </data>
+  <data name="NO MATCHING LECTURERS FOUND." xml:space="preserve">
+    <value>Không tìm thấy giảng viên phù hợp.</value>
+  </data>
+  <data name="NO MATCHING STUDENTS FOUND." xml:space="preserve">
+    <value>Không tìm thấy sinh viên phù hợp.</value>
+  </data>
+  <data name="NO OVERLAPS" xml:space="preserve">
+    <value>Không trùng lịch</value>
+  </data>
+  <data name="NO PUBLISHED GRADES AVAILABLE" xml:space="preserve">
+    <value>Chưa có điểm công bố</value>
+  </data>
+  <data name="NO PUBLISHED GRADES YET." xml:space="preserve">
+    <value>Chưa có điểm nào được công bố.</value>
+  </data>
+  <data name="NO REGISTRATION PERIODS ARE OPEN RIGHT NOW." xml:space="preserve">
+    <value>Hiện không có đợt đăng ký nào đang mở.</value>
+  </data>
+  <data name="NO REGISTRATION PERIODS FOUND." xml:space="preserve">
+    <value>Không tìm thấy đợt đăng ký.</value>
+  </data>
+  <data name="NO STUDENTS FOUND." xml:space="preserve">
+    <value>Không tìm thấy sinh viên.</value>
+  </data>
+  <data name="NO STUDENTS MATCH THE SELECTED SEARCH AND FILTER CONDITIONS." xml:space="preserve">
+    <value>Không có sinh viên khớp với từ khóa và bộ lọc.</value>
+  </data>
+  <data name="NO UNLINKED LECTURER PROFILES ARE AVAILABLE." xml:space="preserve">
+    <value>Không có hồ sơ giảng viên nào chưa liên kết để chọn.</value>
+  </data>
+  <data name="NO UNLINKED STUDENT PROFILES ARE AVAILABLE." xml:space="preserve">
+    <value>Không có hồ sơ sinh viên nào chưa liên kết để chọn.</value>
+  </data>
+  <data name="NO USER ACCOUNTS FOUND." xml:space="preserve">
+    <value>Không tìm thấy tài khoản người dùng.</value>
+  </data>
+  <data name="NOT AVAILABLE" xml:space="preserve">
+    <value>Không khả dụng</value>
+  </data>
+  <data name="NOT ENTERED" xml:space="preserve">
+    <value>Chưa nhập</value>
+  </data>
+  <data name="NOT PROVIDED" xml:space="preserve">
+    <value>Chưa cung cấp</value>
+  </data>
+  <data name="NOT READY" xml:space="preserve">
+    <value>Chưa sẵn sàng</value>
+  </data>
+  <data name="OFFICIAL PUBLISHED RESULTS" xml:space="preserve">
+    <value>Kết quả đã công bố chính thức</value>
+  </data>
+  <data name="ONCE THIS PERIOD IS CLOSED, THE CURRENT WORKFLOW DOES NOT PERMIT REOPENING IT. STUDENTS WILL NO LONGER BE ABLE TO REGISTER THROUGH THIS PERIOD." xml:space="preserve">
+    <value>Sau khi đóng, đợt này không thể mở lại và sinh viên sẽ không thể đăng ký qua đợt này.</value>
+  </data>
+  <data name="ONLY LECTURER PROFILES NOT LINKED TO ANOTHER ACCOUNT ARE DISPLAYED." xml:space="preserve">
+    <value>Danh sách chỉ gồm hồ sơ giảng viên chưa được liên kết với tài khoản khác.</value>
+  </data>
+  <data name="ONLY PLANNED REGISTRATION PERIODS CAN BE EDITED." xml:space="preserve">
+    <value>Chỉ chỉnh sửa được đợt đăng ký ở trạng thái Dự kiến.</value>
+  </data>
+  <data name="ONLY PLANNED REGISTRATION PERIODS CAN BE EDITED. START DATE MUST BE EARLIER THAN END DATE, AND REGISTRATION PERIODS IN THE SAME SEMESTER MUST NOT OVERLAP." xml:space="preserve">
+    <value>Chỉ sửa được đợt Dự kiến. Thời điểm bắt đầu phải trước thời điểm kết thúc và các đợt trong cùng học kỳ không được trùng thời gian.</value>
+  </data>
+  <data name="ONLY REGISTERED COURSE SECTIONS CAN BE CANCELLED." xml:space="preserve">
+    <value>Chỉ có thể hủy lớp đã đăng ký.</value>
+  </data>
+  <data name="ONLY REGISTERED ENROLLMENTS CAN BE CHANGED TO COMPLETED OR CANCELLED." xml:space="preserve">
+    <value>Chỉ bản ghi Đã đăng ký mới có thể chuyển sang Đã hoàn thành hoặc Đã hủy.</value>
+  </data>
+  <data name="ONLY SECTIONS WITH AN OPEN REGISTRATION PERIOD CAN BE REGISTERED." xml:space="preserve">
+    <value>Chỉ có thể đăng ký lớp có đợt đăng ký đang mở.</value>
+  </data>
+  <data name="ONLY STUDENT PROFILES NOT LINKED TO ANOTHER ACCOUNT ARE DISPLAYED." xml:space="preserve">
+    <value>Danh sách chỉ gồm hồ sơ sinh viên chưa được liên kết với tài khoản khác.</value>
+  </data>
+  <data name="OPEN" xml:space="preserve">
+    <value>Đang mở</value>
+  </data>
+  <data name="OPEN (NO CHANGE)" xml:space="preserve">
+    <value>Đang mở (giữ nguyên)</value>
+  </data>
+  <data name="OPEN ACCOUNTS &amp; ROLES" xml:space="preserve">
+    <value>Mở Tài khoản và vai trò</value>
+  </data>
+  <data name="OPEN GRADE MANAGEMENT" xml:space="preserve">
+    <value>Mở Quản lý điểm</value>
+  </data>
+  <data name="OPEN GRADE MANAGEMENT AND CHOOSE A SUBMITTED SHEET IN YOUR ASSIGNED FACULTY." xml:space="preserve">
+    <value>Mở Quản lý điểm và chọn bảng điểm đã nộp thuộc khoa bạn phụ trách.</value>
+  </data>
+  <data name="OPEN GRADE MANAGEMENT AND SELECT AN APPROVED SHEET TO REVIEW AND PUBLISH." xml:space="preserve">
+    <value>Mở Quản lý điểm và chọn bảng điểm đã duyệt để xem lại và công bố.</value>
+  </data>
+  <data name="OPEN GRADE SHEETS FOR YOUR ASSIGNED SECTIONS." xml:space="preserve">
+    <value>Mở bảng điểm các lớp bạn phụ trách.</value>
+  </data>
+  <data name="OPEN MY TIMETABLE" xml:space="preserve">
+    <value>Mở thời khóa biểu của tôi</value>
+  </data>
+  <data name="OPEN NAVIGATION" xml:space="preserve">
+    <value>Mở menu</value>
+  </data>
+  <data name="OPEN REGISTRATION PERIODS" xml:space="preserve">
+    <value>Đợt đăng ký đang mở</value>
+  </data>
+  <data name="OPEN STUDENTS" xml:space="preserve">
+    <value>Mở danh sách sinh viên</value>
+  </data>
+  <data name="OPEN THE MODULES AVAILABLE TO YOUR ACCOUNT FROM QUICK ACCESS BELOW." xml:space="preserve">
+    <value>Dùng Truy cập nhanh bên dưới để mở các chức năng được cấp quyền.</value>
+  </data>
+  <data name="OVERLAP" xml:space="preserve">
+    <value>Trùng lịch</value>
+  </data>
+  <data name="OVERLAPPING CLASS" xml:space="preserve">
+    <value>buổi học trùng giờ</value>
+  </data>
+  <data name="OVERVIEW" xml:space="preserve">
+    <value>Tổng quan</value>
+  </data>
+  <data name="PASSWORD" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="PASSWORD MANAGEMENT" xml:space="preserve">
+    <value>Quản lý mật khẩu</value>
+  </data>
+  <data name="PASSWORD MUST CONTAIN BETWEEN 8 AND 128 CHARACTERS." xml:space="preserve">
+    <value>Mật khẩu phải dài từ 8 đến 128 ký tự.</value>
+  </data>
+  <data name="PASSWORD RESET SECURITY" xml:space="preserve">
+    <value>Bảo mật khi đặt lại mật khẩu</value>
+  </data>
+  <data name="PERIOD" xml:space="preserve">
+    <value>Đợt đăng ký</value>
+  </data>
+  <data name="PERIOD NAME" xml:space="preserve">
+    <value>Tên đợt đăng ký</value>
+  </data>
+  <data name="PERSONAL INFORMATION" xml:space="preserve">
+    <value>Thông tin cá nhân</value>
+  </data>
+  <data name="PHONE" xml:space="preserve">
+    <value>Điện thoại</value>
+  </data>
+  <data name="PHONE NUMBER" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="PLANNED" xml:space="preserve">
+    <value>Dự kiến</value>
+  </data>
+  <data name="PLANNED (NO CHANGE)" xml:space="preserve">
+    <value>Dự kiến (giữ nguyên)</value>
+  </data>
+  <data name="PLEASE CONTACT AN ADMINISTRATOR TO COMPLETE YOUR PROFILE LINKING." xml:space="preserve">
+    <value>Hãy liên hệ quản trị viên để hoàn tất liên kết hồ sơ.</value>
+  </data>
+  <data name="PLEASE WAIT BEFORE TRYING AGAIN" xml:space="preserve">
+    <value>Vui lòng chờ trước khi thử lại</value>
+  </data>
+  <data name="POTENTIAL TIMETABLE OVERLAP" xml:space="preserve">
+    <value>Có khả năng trùng thời khóa biểu</value>
+  </data>
+  <data name="PUBLISH" xml:space="preserve">
+    <value>Công bố</value>
+  </data>
+  <data name="PUBLISH APPROVED GRADE SHEETS" xml:space="preserve">
+    <value>Công bố bảng điểm đã duyệt</value>
+  </data>
+  <data name="PUBLISH GRADE SHEET" xml:space="preserve">
+    <value>Công bố bảng điểm</value>
+  </data>
+  <data name="PUBLISHED" xml:space="preserve">
+    <value>Đã công bố</value>
+  </data>
+  <data name="PUBLISHED GRADE SHEETS" xml:space="preserve">
+    <value>Bảng điểm đã công bố</value>
+  </data>
+  <data name="PUBLISHING THIS GRADE SHEET MAKES ITS RESULTS AVAILABLE TO AUTHORIZED STUDENTS. VERIFY THE SCORES BEFORE CONFIRMING THIS ACTION." xml:space="preserve">
+    <value>Sau khi công bố, sinh viên có quyền sẽ thấy điểm. Hãy kiểm tra điểm trước khi xác nhận.</value>
+  </data>
+  <data name="QUICK ACCESS" xml:space="preserve">
+    <value>Truy cập nhanh</value>
+  </data>
+  <data name="READABLE DETAILS FOR EVERY WEEKLY MEETING." xml:space="preserve">
+    <value>Chi tiết từng buổi học trong tuần.</value>
+  </data>
+  <data name="READY" xml:space="preserve">
+    <value>sẵn sàng</value>
+  </data>
+  <data name="REASON FOR UPDATE" xml:space="preserve">
+    <value>Lý do cập nhật</value>
+  </data>
+  <data name="RECURRING CLASS MEETINGS · TIMES SHOWN AS STORED IN SIMS" xml:space="preserve">
+    <value>Lịch học lặp hằng tuần · Giờ theo dữ liệu SIMS</value>
+  </data>
+  <data name="REGISTER" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="REGISTER A STUDENT FOR A COURSE SECTION." xml:space="preserve">
+    <value>Ghi danh sinh viên vào một lớp học phần.</value>
+  </data>
+  <data name="REGISTER FOR {0}" xml:space="preserve">
+    <value>Đăng ký lớp {0}</value>
+  </data>
+  <data name="REGISTERED" xml:space="preserve">
+    <value>Đã đăng ký</value>
+  </data>
+  <data name="REGISTERED (NO CHANGE)" xml:space="preserve">
+    <value>Đã đăng ký (giữ nguyên)</value>
+  </data>
+  <data name="REGISTERED AT" xml:space="preserve">
+    <value>Thời điểm đăng ký</value>
+  </data>
+  <data name="REGISTERED SECTIONS" xml:space="preserve">
+    <value>Lớp học phần đã đăng ký</value>
+  </data>
+  <data name="REGISTRATION" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="REGISTRATION DATE" xml:space="preserve">
+    <value>Ngày đăng ký</value>
+  </data>
+  <data name="REGISTRATION DATE AND INITIAL STATUS ARE GENERATED AUTOMATICALLY BY THE SYSTEM AFTER SUCCESSFUL VALIDATION." xml:space="preserve">
+    <value>Hệ thống tự tạo ngày đăng ký và trạng thái ban đầu sau khi thông tin được xác thực.</value>
+  </data>
+  <data name="REGISTRATION IS NOT WITHIN ITS SCHEDULED TIME WINDOW." xml:space="preserve">
+    <value>Hiện ngoài khung thời gian đăng ký đã thiết lập.</value>
+  </data>
+  <data name="REGISTRATION IS RECHECKED ON SUBMISSION. A SECTION MAY BECOME FULL OR CLOSE BEFORE YOU REGISTER." xml:space="preserve">
+    <value>Hệ thống kiểm tra lại khi bạn gửi. Lớp có thể hết chỗ hoặc đóng trước khi bạn đăng ký.</value>
+  </data>
+  <data name="REGISTRATION NO LONGER EXISTS." xml:space="preserve">
+    <value>Đăng ký không còn tồn tại.</value>
+  </data>
+  <data name="REGISTRATION PERIOD" xml:space="preserve">
+    <value>Đợt đăng ký</value>
+  </data>
+  <data name="REGISTRATION PERIOD CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo đợt đăng ký.</value>
+  </data>
+  <data name="REGISTRATION PERIOD DETAILS" xml:space="preserve">
+    <value>Chi tiết đợt đăng ký</value>
+  </data>
+  <data name="REGISTRATION PERIOD ID" xml:space="preserve">
+    <value>ID đợt đăng ký</value>
+  </data>
+  <data name="REGISTRATION PERIOD IS NOT OPEN." xml:space="preserve">
+    <value>Đợt đăng ký chưa mở.</value>
+  </data>
+  <data name="REGISTRATION PERIOD MANAGEMENT" xml:space="preserve">
+    <value>Quản lý đợt đăng ký</value>
+  </data>
+  <data name="REGISTRATION PERIOD STATUS UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật trạng thái đợt đăng ký.</value>
+  </data>
+  <data name="REGISTRATION PERIOD UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật đợt đăng ký.</value>
+  </data>
+  <data name="REGISTRATION PERIODS" xml:space="preserve">
+    <value>Đợt đăng ký</value>
+  </data>
+  <data name="REGISTRATION REQUIREMENTS" xml:space="preserve">
+    <value>Điều kiện đăng ký</value>
+  </data>
+  <data name="REGISTRATION RULES" xml:space="preserve">
+    <value>Quy tắc đăng ký</value>
+  </data>
+  <data name="REGISTRATION STATUS" xml:space="preserve">
+    <value>Trạng thái đăng ký</value>
+  </data>
+  <data name="REQUEST ID:" xml:space="preserve">
+    <value>ID yêu cầu:</value>
+  </data>
+  <data name="RESET" xml:space="preserve">
+    <value>Đặt lại</value>
+  </data>
+  <data name="RESET FILTERS" xml:space="preserve">
+    <value>Đặt lại bộ lọc</value>
+  </data>
+  <data name="RESET PASSWORD" xml:space="preserve">
+    <value>Đặt lại mật khẩu</value>
+  </data>
+  <data name="RESETTING AN ACCOUNT PASSWORD GENERATES A NEW SECURITY STAMP AND INVALIDATES EXISTING AUTHENTICATION SESSIONS. THE USER MUST SIGN IN AGAIN USING THE NEW PASSWORD." xml:space="preserve">
+    <value>Đặt lại mật khẩu sẽ tạo dấu bảo mật mới, vô hiệu hóa phiên cũ và yêu cầu đăng nhập lại bằng mật khẩu mới.</value>
+  </data>
+  <data name="RESETTING THIS PASSWORD WILL UPDATE THE ACCOUNT'S PASSWORD HASH AND SECURITY STAMP. EXISTING AUTHENTICATION SESSIONS WILL BE INVALIDATED WHEN THEIR COOKIES ARE NEXT VALIDATED. THE USER WILL NEED TO SIGN IN AGAIN WITH THE NEW PASSWORD." xml:space="preserve">
+    <value>Đặt lại mật khẩu sẽ cập nhật mã băm và dấu bảo mật. Phiên cũ sẽ mất hiệu lực khi cookie được kiểm tra. Người dùng cần đăng nhập lại bằng mật khẩu mới.</value>
+  </data>
+  <data name="RETURN FOR CORRECTION" xml:space="preserve">
+    <value>Trả lại để chỉnh sửa</value>
+  </data>
+  <data name="RETURN GRADE SHEET" xml:space="preserve">
+    <value>Trả lại bảng điểm</value>
+  </data>
+  <data name="RETURN REASON" xml:space="preserve">
+    <value>Lý do trả lại</value>
+  </data>
+  <data name="RETURNED" xml:space="preserve">
+    <value>Đã trả lại</value>
+  </data>
+  <data name="REVIEW" xml:space="preserve">
+    <value>Duyệt</value>
+  </data>
+  <data name="REVIEW AND CONFIRM ROLE REVOCATION." xml:space="preserve">
+    <value>Xem lại và xác nhận thu hồi vai trò.</value>
+  </data>
+  <data name="REVIEW AND PUBLISH" xml:space="preserve">
+    <value>Xem lại và công bố</value>
+  </data>
+  <data name="REVIEW GRADE SHEET {0}" xml:space="preserve">
+    <value>Duyệt bảng điểm {0}</value>
+  </data>
+  <data name="REVIEW NOTE" xml:space="preserve">
+    <value>Ghi chú duyệt</value>
+  </data>
+  <data name="REVIEW PUBLICATION FOR GRADE SHEET {0}" xml:space="preserve">
+    <value>Xem lại việc công bố bảng điểm {0}</value>
+  </data>
+  <data name="REVIEW SUBMITTED GRADE SHEETS" xml:space="preserve">
+    <value>Duyệt bảng điểm đã nộp</value>
+  </data>
+  <data name="REVIEW SUBMITTED SHEET" xml:space="preserve">
+    <value>Duyệt bảng điểm đã nộp</value>
+  </data>
+  <data name="REVIEW THE GRADE ENTRIES BEFORE APPROVING OR RETURNING THIS GRADE SHEET." xml:space="preserve">
+    <value>Kiểm tra các dòng điểm trước khi duyệt hoặc trả lại bảng điểm.</value>
+  </data>
+  <data name="REVIEW THE SUBMITTED SCORES BEFORE APPROVING OR RETURNING A GRADE SHEET. THE QUEUE COVERS YOUR ASSIGNED FACULTIES." xml:space="preserve">
+    <value>Kiểm tra điểm đã nộp trước khi duyệt hoặc trả lại. Danh sách gồm các khoa bạn phụ trách.</value>
+  </data>
+  <data name="REVIEW USER ACCESS AND PROFILE LINKS." xml:space="preserve">
+    <value>Kiểm tra quyền truy cập và các hồ sơ đã liên kết.</value>
+  </data>
+  <data name="REVOKE" xml:space="preserve">
+    <value>Thu hồi</value>
+  </data>
+  <data name="REVOKE ROLE" xml:space="preserve">
+    <value>Thu hồi vai trò</value>
+  </data>
+  <data name="REVOKING THIS ROLE MAY REMOVE PERMISSIONS CURRENTLY AVAILABLE TO THE SELECTED ACCOUNT." xml:space="preserve">
+    <value>Thu hồi vai trò này có thể làm mất một số quyền truy cập của tài khoản.</value>
+  </data>
+  <data name="ROLE ASSIGNMENT INFORMATION" xml:space="preserve">
+    <value>Thông tin phân vai</value>
+  </data>
+  <data name="ROLE ID" xml:space="preserve">
+    <value>ID vai trò</value>
+  </data>
+  <data name="ROLE NAME" xml:space="preserve">
+    <value>Tên vai trò</value>
+  </data>
+  <data name="ROLE TO REVOKE" xml:space="preserve">
+    <value>Vai trò cần thu hồi</value>
+  </data>
+  <data name="ROOM" xml:space="preserve">
+    <value>Phòng</value>
+  </data>
+  <data name="ROOM PENDING" xml:space="preserve">
+    <value>Chưa xếp phòng</value>
+  </data>
+  <data name="ROOM TO BE ANNOUNCED" xml:space="preserve">
+    <value>Phòng sẽ được thông báo</value>
+  </data>
+  <data name="SAT" xml:space="preserve">
+    <value>T7</value>
+  </data>
+  <data name="SATURDAY" xml:space="preserve">
+    <value>Thứ Bảy</value>
+  </data>
+  <data name="SAVE CHANGES" xml:space="preserve">
+    <value>Lưu thay đổi</value>
+  </data>
+  <data name="SAVE SCHEDULE" xml:space="preserve">
+    <value>Lưu lịch học</value>
+  </data>
+  <data name="SAVE SCORE" xml:space="preserve">
+    <value>Lưu điểm</value>
+  </data>
+  <data name="SAVE STATUS" xml:space="preserve">
+    <value>Lưu trạng thái</value>
+  </data>
+  <data name="SCHEDULE CONFLICT WITH {0}. CHOOSE ANOTHER COURSE SECTION." xml:space="preserve">
+    <value>Trùng lịch với lớp {0}. Hãy chọn lớp khác.</value>
+  </data>
+  <data name="SCHEDULE OVERLAP" xml:space="preserve">
+    <value>Trùng lịch</value>
+  </data>
+  <data name="SCHEDULE STATUS" xml:space="preserve">
+    <value>Trạng thái lịch</value>
+  </data>
+  <data name="SCORE" xml:space="preserve">
+    <value>Điểm</value>
+  </data>
+  <data name="SCORE (0 - 10)" xml:space="preserve">
+    <value>Điểm (0 – 10)</value>
+  </data>
+  <data name="SCORE MANAGEMENT" xml:space="preserve">
+    <value>Quản lý điểm số</value>
+  </data>
+  <data name="SCORE NOT RECORDED" xml:space="preserve">
+    <value>Chưa ghi nhận điểm</value>
+  </data>
+  <data name="SCORES CAN ONLY BE EDITED WHEN THE GRADE SHEET IS DRAFT OR RETURNED." xml:space="preserve">
+    <value>Chỉ sửa điểm khi bảng điểm ở trạng thái Bản nháp hoặc Đã trả lại.</value>
+  </data>
+  <data name="SCROLLABLE WEEKLY TIMETABLE" xml:space="preserve">
+    <value>Thời khóa biểu tuần có thể cuộn</value>
+  </data>
+  <data name="SEARCH" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
+  <data name="SEARCH &amp; FILTER" xml:space="preserve">
+    <value>Tìm kiếm và lọc</value>
+  </data>
+  <data name="SEARCH &amp; FILTER LECTURERS" xml:space="preserve">
+    <value>Tìm kiếm và lọc giảng viên</value>
+  </data>
+  <data name="SEARCH &amp; FILTER STUDENTS" xml:space="preserve">
+    <value>Tìm kiếm và lọc sinh viên</value>
+  </data>
+  <data name="SEARCH ACCOUNT" xml:space="preserve">
+    <value>Tìm tài khoản</value>
+  </data>
+  <data name="SEARCH BY COURSE CODE OR NAME" xml:space="preserve">
+    <value>Tìm theo mã hoặc tên học phần</value>
+  </data>
+  <data name="SEARCH BY FACULTY NAME" xml:space="preserve">
+    <value>Tìm theo tên khoa</value>
+  </data>
+  <data name="SEARCH BY LECTURER CODE, FULL NAME OR EMAIL." xml:space="preserve">
+    <value>Tìm theo mã giảng viên, họ tên hoặc email.</value>
+  </data>
+  <data name="SEARCH BY STUDENT CODE, FULL NAME OR EMAIL." xml:space="preserve">
+    <value>Tìm theo mã sinh viên, họ tên hoặc email.</value>
+  </data>
+  <data name="SEARCH COURSE" xml:space="preserve">
+    <value>Tìm học phần</value>
+  </data>
+  <data name="SEARCH FACULTY" xml:space="preserve">
+    <value>Tìm khoa</value>
+  </data>
+  <data name="SEARCH KEYWORD" xml:space="preserve">
+    <value>Từ khóa tìm kiếm</value>
+  </data>
+  <data name="SEARCH PERIOD NAME..." xml:space="preserve">
+    <value>Tìm theo tên đợt đăng ký...</value>
+  </data>
+  <data name="SEARCH USERNAME OR USER ID..." xml:space="preserve">
+    <value>Tìm tên đăng nhập hoặc ID người dùng...</value>
+  </data>
+  <data name="SECTION" xml:space="preserve">
+    <value>Lớp học phần</value>
+  </data>
+  <data name="SECTION CODE" xml:space="preserve">
+    <value>Mã lớp học phần</value>
+  </data>
+  <data name="SECTION ID" xml:space="preserve">
+    <value>ID lớp học phần</value>
+  </data>
+  <data name="SECTION(S)" xml:space="preserve">
+    <value>lớp học phần</value>
+  </data>
+  <data name="SECURITY INFORMATION" xml:space="preserve">
+    <value>Thông tin bảo mật</value>
+  </data>
+  <data name="SELECT A SECTION" xml:space="preserve">
+    <value>Chọn lớp học phần</value>
+  </data>
+  <data name="SELECT AN ADMINISTRATIVE CLASS FROM THE DATABASE." xml:space="preserve">
+    <value>Chọn lớp hành chính có trong hệ thống.</value>
+  </data>
+  <data name="SELECT ROLE" xml:space="preserve">
+    <value>Chọn vai trò</value>
+  </data>
+  <data name="SELECT THE FACULTY TO WHICH THE LECTURER BELONGS." xml:space="preserve">
+    <value>Chọn khoa của giảng viên.</value>
+  </data>
+  <data name="SELECT THE FACULTY TO WHICH THIS LECTURER BELONGS." xml:space="preserve">
+    <value>Chọn khoa của giảng viên này.</value>
+  </data>
+  <data name="SELECT THE LECTURER'S CURRENT EMPLOYMENT STATUS." xml:space="preserve">
+    <value>Chọn trạng thái công tác hiện tại của giảng viên.</value>
+  </data>
+  <data name="SELECT THE ROLE THAT SHOULD BE ASSIGNED TO THIS ACCOUNT." xml:space="preserve">
+    <value>Chọn vai trò muốn gán cho tài khoản này.</value>
+  </data>
+  <data name="SELECTED ACCOUNT" xml:space="preserve">
+    <value>Tài khoản đã chọn</value>
+  </data>
+  <data name="SEMESTER" xml:space="preserve">
+    <value>Học kỳ</value>
+  </data>
+  <data name="SET A NEW PASSWORD FOR AN EXISTING SYSTEM ACCOUNT." xml:space="preserve">
+    <value>Đặt mật khẩu mới cho tài khoản hiện có.</value>
+  </data>
+  <data name="SET A WEEKLY CLASS MEETING AND ROOM." xml:space="preserve">
+    <value>Thiết lập buổi học và phòng học theo tuần.</value>
+  </data>
+  <data name="SHEET" xml:space="preserve">
+    <value>Bảng điểm</value>
+  </data>
+  <data name="SHEETS, SCORES AND APPROVALS" xml:space="preserve">
+    <value>Bảng điểm, điểm số và phê duyệt</value>
+  </data>
+  <data name="SHOW" xml:space="preserve">
+    <value>Hiện</value>
+  </data>
+  <data name="SHOW PASSWORD" xml:space="preserve">
+    <value>Hiện mật khẩu</value>
+  </data>
+  <data name="SHOWING {0} OF {1} GRADE SHEETS." xml:space="preserve">
+    <value>Hiển thị {0} trên {1} bảng điểm.</value>
+  </data>
+  <data name="SHOWING {0} OF {1} PENDING GRADE SHEETS." xml:space="preserve">
+    <value>Hiển thị {0} trên {1} bảng điểm chờ duyệt.</value>
+  </data>
+  <data name="SIGN IN" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="SIGN IN TO YOUR ACCOUNT" xml:space="preserve">
+    <value>Đăng nhập tài khoản</value>
+  </data>
+  <data name="SIGN OUT OF SIMS" xml:space="preserve">
+    <value>Đăng xuất khỏi SIMS</value>
+  </data>
+  <data name="SIGNED IN" xml:space="preserve">
+    <value>Đã đăng nhập</value>
+  </data>
+  <data name="SIGNED IN AS" xml:space="preserve">
+    <value>Đăng nhập với tên</value>
+  </data>
+  <data name="SIMS / WORKSPACE" xml:space="preserve">
+    <value>SIMS / KHÔNG GIAN LÀM VIỆC</value>
+  </data>
+  <data name="SIMS LOGIN" xml:space="preserve">
+    <value>Đăng nhập SIMS</value>
+  </data>
+  <data name="SIMS USER" xml:space="preserve">
+    <value>Người dùng SIMS</value>
+  </data>
+  <data name="SKIP TO MAIN CONTENT" xml:space="preserve">
+    <value>Đến nội dung chính</value>
+  </data>
+  <data name="START DATE" xml:space="preserve">
+    <value>Ngày bắt đầu</value>
+  </data>
+  <data name="START DATE &amp; TIME" xml:space="preserve">
+    <value>Ngày giờ bắt đầu</value>
+  </data>
+  <data name="START TIME" xml:space="preserve">
+    <value>Giờ bắt đầu</value>
+  </data>
+  <data name="STATUS" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="STATUS WILL BE ASSIGNED AUTOMATICALLY BY THE SERVER AFTER VALIDATION." xml:space="preserve">
+    <value>Hệ thống tự gán trạng thái sau khi xác thực.</value>
+  </data>
+  <data name="STUDENT" xml:space="preserve">
+    <value>Sinh viên</value>
+  </data>
+  <data name="STUDENT ALREADY HAS AN ACTIVE ENROLLMENT IN THIS COURSE SECTION." xml:space="preserve">
+    <value>Sinh viên đã có ghi danh đang hoạt động trong lớp này.</value>
+  </data>
+  <data name="STUDENT CODE" xml:space="preserve">
+    <value>Mã sinh viên</value>
+  </data>
+  <data name="STUDENT CODE, NAME OR EMAIL" xml:space="preserve">
+    <value>Mã sinh viên, họ tên hoặc email</value>
+  </data>
+  <data name="STUDENT COURSE REGISTRATION" xml:space="preserve">
+    <value>Đăng ký học phần của sinh viên</value>
+  </data>
+  <data name="STUDENT CREATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã tạo hồ sơ sinh viên.</value>
+  </data>
+  <data name="STUDENT DETAILS" xml:space="preserve">
+    <value>Chi tiết sinh viên</value>
+  </data>
+  <data name="STUDENT ID" xml:space="preserve">
+    <value>ID sinh viên</value>
+  </data>
+  <data name="STUDENT INFORMATION" xml:space="preserve">
+    <value>Thông tin sinh viên</value>
+  </data>
+  <data name="STUDENT INFORMATION MANAGEMENT SYSTEM" xml:space="preserve">
+    <value>Hệ thống quản lý thông tin sinh viên</value>
+  </data>
+  <data name="STUDENT LIST" xml:space="preserve">
+    <value>Danh sách sinh viên</value>
+  </data>
+  <data name="STUDENT MANAGEMENT" xml:space="preserve">
+    <value>Quản lý sinh viên</value>
+  </data>
+  <data name="STUDENT PORTAL" xml:space="preserve">
+    <value>Cổng sinh viên</value>
+  </data>
+  <data name="STUDENT PROFILE" xml:space="preserve">
+    <value>Hồ sơ sinh viên</value>
+  </data>
+  <data name="STUDENT PROFILE LINKED" xml:space="preserve">
+    <value>Đã liên kết hồ sơ sinh viên</value>
+  </data>
+  <data name="STUDENT PROFILE LINKED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã liên kết hồ sơ sinh viên.</value>
+  </data>
+  <data name="STUDENT PROFILE NOT LINKED" xml:space="preserve">
+    <value>Chưa liên kết hồ sơ sinh viên</value>
+  </data>
+  <data name="STUDENT RECORDS AND PROFILES" xml:space="preserve">
+    <value>Danh sách và hồ sơ sinh viên</value>
+  </data>
+  <data name="STUDENT STATUS" xml:space="preserve">
+    <value>Trạng thái sinh viên</value>
+  </data>
+  <data name="STUDENT UPDATED SUCCESSFULLY." xml:space="preserve">
+    <value>Đã cập nhật hồ sơ sinh viên.</value>
+  </data>
+  <data name="STUDENT WORKSPACE / ACADEMIC" xml:space="preserve">
+    <value>Không gian sinh viên / học vụ</value>
+  </data>
+  <data name="STUDENT WORKSPACE / ACADEMICS" xml:space="preserve">
+    <value>Không gian sinh viên / học vụ</value>
+  </data>
+  <data name="STUDENTS" xml:space="preserve">
+    <value>Sinh viên</value>
+  </data>
+  <data name="SUBMISSION DATE NOT RECORDED" xml:space="preserve">
+    <value>Chưa ghi nhận thời điểm nộp</value>
+  </data>
+  <data name="SUBMIT GRADE SHEET" xml:space="preserve">
+    <value>Nộp bảng điểm</value>
+  </data>
+  <data name="SUBMIT THIS GRADE SHEET FOR REVIEW. ENSURE ALL REQUIRED SCORES ARE COMPLETE." xml:space="preserve">
+    <value>Nộp bảng điểm để duyệt. Hãy kiểm tra đã nhập đủ điểm bắt buộc.</value>
+  </data>
+  <data name="SUBMITTED" xml:space="preserve">
+    <value>Đã nộp</value>
+  </data>
+  <data name="SUBMITTED AT" xml:space="preserve">
+    <value>Thời điểm nộp</value>
+  </data>
+  <data name="SUN" xml:space="preserve">
+    <value>CN</value>
+  </data>
+  <data name="SUNDAY" xml:space="preserve">
+    <value>Chủ nhật</value>
+  </data>
+  <data name="SUSPENDED" xml:space="preserve">
+    <value>Đình chỉ</value>
+  </data>
+  <data name="SWAPPING TO" xml:space="preserve">
+    <value>Chuyển sang</value>
+  </data>
+  <data name="TEACHING ASSIGNMENTS" xml:space="preserve">
+    <value>Phân công giảng dạy</value>
+  </data>
+  <data name="TEACHING SCHEDULE SUMMARY" xml:space="preserve">
+    <value>Tóm tắt lịch dạy</value>
+  </data>
+  <data name="THE ACCOUNT MUST BE ACTIVE AND UNLOCKED BEFORE LINKING A STUDENT PROFILE." xml:space="preserve">
+    <value>Tài khoản phải đang hoạt động và được mở khóa trước khi liên kết hồ sơ sinh viên.</value>
+  </data>
+  <data name="THE DEVELOPMENT ENVIRONMENT SHOULDN'T BE ENABLED FOR DEPLOYED APPLICATIONS." xml:space="preserve">
+    <value>Ứng dụng đã triển khai nên tắt chế độ Phát triển.</value>
+  </data>
+  <data name="THE FIELD {0} MUST BE A NUMBER." xml:space="preserve">
+    <value>Trường {0} phải là số.</value>
+  </data>
+  <data name="THE FIELD {0} MUST BE A STRING WITH A MAXIMUM LENGTH OF {1}." xml:space="preserve">
+    <value>Trường {0} dài tối đa {1} ký tự.</value>
+  </data>
+  <data name="THE FIELD {0} MUST BE BETWEEN {1} AND {2}." xml:space="preserve">
+    <value>Trường {0} phải nằm trong khoảng từ {1} đến {2}.</value>
+  </data>
+  <data name="THE LAST ACTIVE ADMINISTRATOR CANNOT BE LOCKED OR DEACTIVATED." xml:space="preserve">
+    <value>Không thể khóa hoặc hủy kích hoạt quản trị viên đang hoạt động cuối cùng.</value>
+  </data>
+  <data name="THE PERIOD IS WITHIN ITS SCHEDULED REGISTRATION WINDOW. OPENING IS SUBJECT TO THE REMAINING SERVER-SIDE CHECKS." xml:space="preserve">
+    <value>Đợt này đang trong khung đăng ký. Hệ thống sẽ kiểm tra các điều kiện còn lại khi bạn mở đợt.</value>
+  </data>
+  <data name="THE ROLE ASSIGNMENT WILL BE MARKED AS INACTIVE RATHER THAN DELETED. THE LAST ACTIVE ADMINISTRATOR ROLE CANNOT BE REVOKED." xml:space="preserve">
+    <value>Vai trò được đánh dấu Không hoạt động. Không thể thu hồi vai trò quản trị viên đang hoạt động cuối cùng.</value>
+  </data>
+  <data name="THE SELECTED COURSE SECTION MUST BE OPEN, AN ACTIVE REGISTRATION PERIOD MUST EXIST, AND THE SECTION MUST HAVE AVAILABLE CAPACITY. DUPLICATE ACTIVE ENROLLMENTS ARE NOT ALLOWED." xml:space="preserve">
+    <value>Cần chọn lớp còn chỗ, đang mở và có đợt đăng ký hoạt động. Mỗi sinh viên chỉ có một ghi danh đang hoạt động cho lớp.</value>
+  </data>
+  <data name="THE SELECTED STUDENT PROFILE WILL BE LINKED TO THIS ACCOUNT. EXISTING GRADE RECORDS WILL NOT BE CHANGED." xml:space="preserve">
+    <value>Hồ sơ đã chọn sẽ được liên kết với tài khoản. Các bản ghi điểm hiện có được giữ nguyên.</value>
+  </data>
+  <data name="THE SERVER WILL REJECT A REQUEST TO OPEN THIS PERIOD UNTIL ITS CONFIGURED START AND END TIME ARE VALID FOR THE CURRENT SCHOOL TIME." xml:space="preserve">
+    <value>Bạn chỉ có thể mở đợt này khi giờ hiện tại của trường nằm trong khung thời gian đã thiết lập.</value>
+  </data>
+  <data name="THE VALUE '{0}' IS INVALID." xml:space="preserve">
+    <value>Giá trị '{0}' không hợp lệ.</value>
+  </data>
+  <data name="THE VALUE '{0}' IS NOT VALID FOR {1}." xml:space="preserve">
+    <value>Giá trị '{0}' không hợp lệ cho trường {1}.</value>
+  </data>
+  <data name="THE {0} FIELD IS NOT A VALID E-MAIL ADDRESS." xml:space="preserve">
+    <value>Địa chỉ email trong trường {0} không hợp lệ.</value>
+  </data>
+  <data name="THE {0} FIELD IS REQUIRED." xml:space="preserve">
+    <value>Cần nhập {0}.</value>
+  </data>
+  <data name="THERE ARE NO DRAFT OR RETURNED GRADE SHEETS FOR YOUR ASSIGNED SECTIONS." xml:space="preserve">
+    <value>Các lớp bạn phụ trách hiện không có bảng điểm nháp hoặc bị trả lại.</value>
+  </data>
+  <data name="THERE ARE NO UPCOMING CLASSES IN YOUR WEEKLY TIMETABLE." xml:space="preserve">
+    <value>Không có buổi học sắp tới trong thời khóa biểu tuần của bạn.</value>
+  </data>
+  <data name="THESE RECORDS BELONG TO YOUR LINKED STUDENT ACCOUNT. YOU MAY CANCEL A REGISTERED SECTION ONLY DURING AN OPEN REGISTRATION PERIOD." xml:space="preserve">
+    <value>Đây là các đăng ký thuộc hồ sơ sinh viên của bạn. Bạn chỉ có thể hủy lớp đã đăng ký trong đợt đang mở.</value>
+  </data>
+  <data name="THIS ACCOUNT ALREADY HAS AN ACADEMIC PROFILE." xml:space="preserve">
+    <value>Tài khoản đã liên kết hồ sơ học vụ.</value>
+  </data>
+  <data name="THIS ACCOUNT DOES NOT HAVE AN ACTIVE STUDENT ROLE. ASSIGN THE STUDENT ROLE BEFORE LINKING A STUDENT PROFILE." xml:space="preserve">
+    <value>Hãy gán vai trò Sinh viên đang hoạt động trước khi liên kết hồ sơ cho tài khoản này.</value>
+  </data>
+  <data name="THIS ACCOUNT IS LINKED TO LECTURER ID:" xml:space="preserve">
+    <value>Tài khoản đã liên kết với ID giảng viên:</value>
+  </data>
+  <data name="THIS ACCOUNT IS LINKED TO STUDENT ID:" xml:space="preserve">
+    <value>Tài khoản đã liên kết với ID sinh viên:</value>
+  </data>
+  <data name="THIS ENROLLMENT HAS A FINAL STATUS. FURTHER STATUS CHANGES ARE NOT PERMITTED BY THE CURRENT WORKFLOW." xml:space="preserve">
+    <value>Ghi danh đã ở trạng thái cuối và không thể chuyển sang trạng thái khác.</value>
+  </data>
+  <data name="THIS FORM DOES NOT CHANGE THE STATUS. USE CHANGE STATUS TO OPEN OR CLOSE A REGISTRATION PERIOD." xml:space="preserve">
+    <value>Dùng mục Đổi trạng thái để mở hoặc đóng đợt đăng ký.</value>
+  </data>
+  <data name="THIS GRADE SHEET IS APPROVED AND READY FOR PUBLICATION." xml:space="preserve">
+    <value>Bảng điểm đã được duyệt và sẵn sàng công bố.</value>
+  </data>
+  <data name="THIS INFORMATION IS READ-ONLY. CONTACT THE SCHOOL ADMINISTRATOR IF ANY DETAILS NEED TO BE CORRECTED." xml:space="preserve">
+    <value>Bạn có thể xem thông tin tại đây. Hãy liên hệ quản trị viên nếu cần chỉnh sửa.</value>
+  </data>
+  <data name="THIS IS A RECURRING WEEKLY SCHEDULE. SEMESTER-SPECIFIC DATES, HOLIDAYS, AND ONE-OFF CHANGES ARE NOT INCLUDED. OVERLAPS ARE INFORMATIONAL WARNINGS, NOT CHANGES TO ENROLLMENT." xml:space="preserve">
+    <value>Đây là lịch lặp theo tuần. Hãy đối chiếu ngày học, ngày nghỉ và thay đổi đột xuất với thông báo của trường. Cảnh báo trùng lịch chỉ để tham khảo.</value>
+  </data>
+  <data name="THIS LECTURER ACCOUNT IS NOT LINKED TO AN ACADEMIC PROFILE YET." xml:space="preserve">
+    <value>Tài khoản giảng viên chưa liên kết với hồ sơ học vụ.</value>
+  </data>
+  <data name="THIS REGISTRATION PERIOD IS CLOSED. NO FURTHER STATUS TRANSITIONS ARE ALLOWED BY THE CURRENT WORKFLOW." xml:space="preserve">
+    <value>Đợt đăng ký này đã đóng và không thể đổi trạng thái.</value>
+  </data>
+  <data name="THIS SCHEDULE REPEATS WEEKLY. CHECK OFFICIAL ACADEMIC NOTICES FOR HOLIDAYS AND ONE-OFF CHANGES." xml:space="preserve">
+    <value>Lịch này lặp hằng tuần. Hãy xem thông báo học vụ về ngày nghỉ hoặc thay đổi đột xuất.</value>
+  </data>
+  <data name="THIS SECURITY MEASURE HELPS PROTECT SIMS ACCOUNTS FROM REPEATED UNAUTHORIZED LOGIN ATTEMPTS." xml:space="preserve">
+    <value>Biện pháp này giúp bảo vệ tài khoản SIMS trước các lần đăng nhập trái phép lặp lại.</value>
+  </data>
+  <data name="THIS STEP CREATES AN ACCOUNT WITHOUT AN ASSIGNED ROLE OR LINKED ACADEMIC PROFILE. ROLE ASSIGNMENT WILL BE COMPLETED IN ACCOUNT MANAGEMENT." xml:space="preserve">
+    <value>Bước này tạo tài khoản. Bạn có thể gán vai trò và liên kết hồ sơ học vụ trong mục Quản lý tài khoản.</value>
+  </data>
+  <data name="THIS STUDENT ACCOUNT DOES NOT HAVE AN ACADEMIC PROFILE YET. LINK IT TO AN EXISTING STUDENT PROFILE TO ALLOW ACCESS TO PERSONAL ACADEMIC RESULTS." xml:space="preserve">
+    <value>Hãy liên kết tài khoản với hồ sơ sinh viên hiện có để xem kết quả học tập cá nhân.</value>
+  </data>
+  <data name="THU" xml:space="preserve">
+    <value>T5</value>
+  </data>
+  <data name="THURSDAY" xml:space="preserve">
+    <value>Thứ Năm</value>
+  </data>
+  <data name="TIME" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="TIME ENDED" xml:space="preserve">
+    <value>Đã hết thời gian</value>
+  </data>
+  <data name="TIMETABLE SUMMARY" xml:space="preserve">
+    <value>Tóm tắt thời khóa biểu</value>
+  </data>
+  <data name="TOO MANY LOGIN ATTEMPTS" xml:space="preserve">
+    <value>Đăng nhập quá nhiều lần</value>
+  </data>
+  <data name="TOTAL ACCOUNTS" xml:space="preserve">
+    <value>Tổng tài khoản</value>
+  </data>
+  <data name="TOTAL ENROLLMENTS" xml:space="preserve">
+    <value>Tổng ghi danh</value>
+  </data>
+  <data name="TOTAL PERIODS" xml:space="preserve">
+    <value>Tổng đợt đăng ký</value>
+  </data>
+  <data name="TOTAL WEIGHT" xml:space="preserve">
+    <value>Tổng trọng số</value>
+  </data>
+  <data name="TRY ADJUSTING YOUR SEARCH FILTERS." xml:space="preserve">
+    <value>Thử điều chỉnh bộ lọc tìm kiếm.</value>
+  </data>
+  <data name="TUE" xml:space="preserve">
+    <value>T3</value>
+  </data>
+  <data name="TUESDAY" xml:space="preserve">
+    <value>Thứ Ba</value>
+  </data>
+  <data name="TWO OR MORE SCHEDULED CLASSES OVERLAP. PLEASE CONTACT THE ACADEMIC OFFICE TO RESOLVE THIS." xml:space="preserve">
+    <value>Có ít nhất hai lớp trùng giờ. Hãy liên hệ phòng học vụ để được hỗ trợ.</value>
+  </data>
+  <data name="UNKNOWN" xml:space="preserve">
+    <value>Không xác định</value>
+  </data>
+  <data name="UNKNOWN ACCOUNT" xml:space="preserve">
+    <value>Không xác định được tài khoản</value>
+  </data>
+  <data name="UNKNOWN ROLE" xml:space="preserve">
+    <value>Không xác định được vai trò</value>
+  </data>
+  <data name="UNKNOWN SECTION" xml:space="preserve">
+    <value>Không xác định được lớp học phần</value>
+  </data>
+  <data name="UNKNOWN SEMESTER" xml:space="preserve">
+    <value>Không xác định được học kỳ</value>
+  </data>
+  <data name="UNKNOWN STUDENT" xml:space="preserve">
+    <value>Không xác định được sinh viên</value>
+  </data>
+  <data name="UNLOCK ACCOUNT" xml:space="preserve">
+    <value>Mở khóa tài khoản</value>
+  </data>
+  <data name="UNLOCKED" xml:space="preserve">
+    <value>Đã mở khóa</value>
+  </data>
+  <data name="UPCOMING" xml:space="preserve">
+    <value>Sắp tới</value>
+  </data>
+  <data name="UPCOMING CLASSES" xml:space="preserve">
+    <value>Buổi học sắp tới</value>
+  </data>
+  <data name="UPDATE A WEEKLY MEETING SAFELY." xml:space="preserve">
+    <value>Cập nhật buổi học trong lịch hằng tuần.</value>
+  </data>
+  <data name="UPDATE ENROLLMENT STATUS" xml:space="preserve">
+    <value>Cập nhật trạng thái ghi danh</value>
+  </data>
+  <data name="UPDATE INFORMATION FOR AN EXISTING COURSE." xml:space="preserve">
+    <value>Cập nhật thông tin học phần.</value>
+  </data>
+  <data name="UPDATE INFORMATION FOR AN EXISTING FACULTY." xml:space="preserve">
+    <value>Cập nhật thông tin khoa.</value>
+  </data>
+  <data name="UPDATE INFORMATION FOR AN EXISTING LECTURER." xml:space="preserve">
+    <value>Cập nhật thông tin giảng viên.</value>
+  </data>
+  <data name="UPDATE INFORMATION FOR AN EXISTING STUDENT." xml:space="preserve">
+    <value>Cập nhật thông tin sinh viên.</value>
+  </data>
+  <data name="UPDATE REGISTRATION PERIOD INFORMATION BEFORE THE PERIOD IS OPENED." xml:space="preserve">
+    <value>Cập nhật thông tin đợt đăng ký trước khi mở đợt.</value>
+  </data>
+  <data name="UPDATE STATUS" xml:space="preserve">
+    <value>Cập nhật trạng thái</value>
+  </data>
+  <data name="UPDATE THE REGISTRATION STATUS OF AN EXISTING ENROLLMENT." xml:space="preserve">
+    <value>Cập nhật trạng thái của bản ghi ghi danh.</value>
+  </data>
+  <data name="UPDATE THE SELECTED COURSE SECTION." xml:space="preserve">
+    <value>Cập nhật lớp học phần đã chọn.</value>
+  </data>
+  <data name="UPDATE THE USERNAME OF AN EXISTING SYSTEM ACCOUNT." xml:space="preserve">
+    <value>Cập nhật tên đăng nhập của tài khoản hiện có.</value>
+  </data>
+  <data name="USE A STATUS SUPPORTED BY YOUR ACADEMIC WORKFLOW." xml:space="preserve">
+    <value>Chọn trạng thái hợp lệ trong quy trình học vụ.</value>
+  </data>
+  <data name="USER ACCOUNTS" xml:space="preserve">
+    <value>Tài khoản người dùng</value>
+  </data>
+  <data name="USER ID" xml:space="preserve">
+    <value>ID người dùng</value>
+  </data>
+  <data name="USER ID CANNOT BE CHANGED." xml:space="preserve">
+    <value>ID người dùng không thể thay đổi.</value>
+  </data>
+  <data name="USER ID:" xml:space="preserve">
+    <value>ID người dùng:</value>
+  </data>
+  <data name="USERNAME" xml:space="preserve">
+    <value>Tên đăng nhập</value>
+  </data>
+  <data name="USERNAME IS REQUIRED AND CANNOT EXCEED 100 CHARACTERS." xml:space="preserve">
+    <value>Cần nhập tên đăng nhập, tối đa 100 ký tự.</value>
+  </data>
+  <data name="USERNAME:" xml:space="preserve">
+    <value>Tên đăng nhập:</value>
+  </data>
+  <data name="VIETNAM TIME" xml:space="preserve">
+    <value>Giờ Việt Nam</value>
+  </data>
+  <data name="VIEW" xml:space="preserve">
+    <value>Xem</value>
+  </data>
+  <data name="VIEW CLASS SCHEDULES" xml:space="preserve">
+    <value>Xem lịch học</value>
+  </data>
+  <data name="VIEW DETAILED INFORMATION ABOUT THE SELECTED COURSE." xml:space="preserve">
+    <value>Xem thông tin chi tiết của học phần đã chọn.</value>
+  </data>
+  <data name="VIEW DETAILED INFORMATION ABOUT THE SELECTED FACULTY." xml:space="preserve">
+    <value>Xem thông tin chi tiết của khoa đã chọn.</value>
+  </data>
+  <data name="VIEW DETAILED INFORMATION ABOUT THE SELECTED LECTURER." xml:space="preserve">
+    <value>Xem thông tin chi tiết của giảng viên đã chọn.</value>
+  </data>
+  <data name="VIEW DETAILED INFORMATION ABOUT THE SELECTED STUDENT." xml:space="preserve">
+    <value>Xem thông tin chi tiết của sinh viên đã chọn.</value>
+  </data>
+  <data name="VIEW DETAILS" xml:space="preserve">
+    <value>Xem chi tiết</value>
+  </data>
+  <data name="VIEW GRADE SHEET {0}" xml:space="preserve">
+    <value>Xem bảng điểm {0}</value>
+  </data>
+  <data name="VIEW INFORMATION ABOUT THIS COURSE SECTION." xml:space="preserve">
+    <value>Xem thông tin lớp học phần này.</value>
+  </data>
+  <data name="VIEW MY GRADES" xml:space="preserve">
+    <value>Xem điểm của tôi</value>
+  </data>
+  <data name="VIEW ONLY" xml:space="preserve">
+    <value>Chỉ xem</value>
+  </data>
+  <data name="VIEW REGISTRATION PERIOD {0}" xml:space="preserve">
+    <value>Xem đợt đăng ký {0}</value>
+  </data>
+  <data name="VIEW REGISTRATION SCHEDULE AND STATUS." xml:space="preserve">
+    <value>Xem lịch và trạng thái đợt đăng ký.</value>
+  </data>
+  <data name="VIEW STUDENT ENROLLMENT INFORMATION." xml:space="preserve">
+    <value>Xem thông tin ghi danh của sinh viên.</value>
+  </data>
+  <data name="VIEW WEEKLY SCHEDULES FOR COURSE SECTIONS" xml:space="preserve">
+    <value>Xem lịch tuần của các lớp học phần</value>
+  </data>
+  <data name="VIEW YOUR PERSONAL AND ACADEMIC INFORMATION IN SIMS." xml:space="preserve">
+    <value>Xem thông tin cá nhân và học vụ trong SIMS.</value>
+  </data>
+  <data name="VIEW YOUR PUBLISHED ACADEMIC RESULTS." xml:space="preserve">
+    <value>Xem kết quả học tập đã công bố.</value>
+  </data>
+  <data name="VIEW YOUR TIMETABLE" xml:space="preserve">
+    <value>Xem thời khóa biểu</value>
+  </data>
+  <data name="VIEW, SEARCH AND MANAGE LECTURER INFORMATION." xml:space="preserve">
+    <value>Xem, tìm kiếm và quản lý thông tin giảng viên.</value>
+  </data>
+  <data name="VIEW, SEARCH AND MANAGE STUDENT INFORMATION." xml:space="preserve">
+    <value>Xem, tìm kiếm và quản lý thông tin sinh viên.</value>
+  </data>
+  <data name="WED" xml:space="preserve">
+    <value>T4</value>
+  </data>
+  <data name="WEDNESDAY" xml:space="preserve">
+    <value>Thứ Tư</value>
+  </data>
+  <data name="WEEKLY CLASS TIMES FOR YOUR ASSIGNED COURSE SECTIONS." xml:space="preserve">
+    <value>Lịch dạy hằng tuần của các lớp bạn phụ trách.</value>
+  </data>
+  <data name="WEEKLY CLASSES" xml:space="preserve">
+    <value>Buổi học mỗi tuần</value>
+  </data>
+  <data name="WEEKLY SCHEDULE" xml:space="preserve">
+    <value>Lịch hằng tuần</value>
+  </data>
+  <data name="WEEKLY TIMETABLE · CAMPUS TIME (UTC+7)" xml:space="preserve">
+    <value>Thời khóa biểu tuần · Giờ Việt Nam (UTC+7)</value>
+  </data>
+  <data name="WEIGHT" xml:space="preserve">
+    <value>Trọng số</value>
+  </data>
+  <data name="WELCOME TO SIMS" xml:space="preserve">
+    <value>Chào mừng đến với SIMS</value>
+  </data>
+  <data name="WITHIN SCHEDULED TIME" xml:space="preserve">
+    <value>Trong khung thời gian</value>
+  </data>
+  <data name="WORK WITH GRADE SHEETS" xml:space="preserve">
+    <value>Quản lý bảng điểm</value>
+  </data>
+  <data name="WORKSPACE" xml:space="preserve">
+    <value>Không gian làm việc</value>
+  </data>
+  <data name="WORKSPACE PRIORITY" xml:space="preserve">
+    <value>Việc cần ưu tiên</value>
+  </data>
+  <data name="YOU DO NOT HAVE PERMISSION TO ACCESS THIS PAGE OR PERFORM THE REQUESTED ACTION." xml:space="preserve">
+    <value>Bạn chưa được cấp quyền mở trang này hoặc thực hiện thao tác yêu cầu.</value>
+  </data>
+  <data name="YOU HAVE NO ASSIGNED COURSE SECTIONS." xml:space="preserve">
+    <value>Bạn chưa được phân công lớp học phần nào.</value>
+  </data>
+  <data name="YOU HAVE NO REGISTERED COURSE SECTIONS. OPEN COURSE REGISTRATION TO ENROLL." xml:space="preserve">
+    <value>Bạn chưa đăng ký lớp nào. Hãy mở Đăng ký học phần để chọn lớp.</value>
+  </data>
+  <data name="YOU HAVE NO SCHEDULED CLASSES." xml:space="preserve">
+    <value>Bạn chưa có buổi dạy theo lịch.</value>
+  </data>
+  <data name="YOU HAVE NOT REGISTERED FOR ANY COURSE SECTIONS YET." xml:space="preserve">
+    <value>Bạn chưa đăng ký lớp học phần nào.</value>
+  </data>
+  <data name="YOUR ACADEMIC INFORMATION" xml:space="preserve">
+    <value>Thông tin học vụ của bạn</value>
+  </data>
+  <data name="YOUR ACCOUNT HAS NO LINKED STUDENT PROFILE. PLEASE CONTACT THE ADMINISTRATOR." xml:space="preserve">
+    <value>Tài khoản chưa liên kết với hồ sơ sinh viên. Hãy liên hệ quản trị viên.</value>
+  </data>
+  <data name="YOUR ACCOUNT HAS NOT BEEN LINKED TO A LECTURER ACADEMIC PROFILE YET." xml:space="preserve">
+    <value>Tài khoản của bạn chưa liên kết với hồ sơ giảng viên.</value>
+  </data>
+  <data name="YOUR ACCOUNT HAS NOT BEEN LINKED TO A STUDENT ACADEMIC PROFILE YET." xml:space="preserve">
+    <value>Tài khoản của bạn chưa liên kết với hồ sơ sinh viên.</value>
+  </data>
+  <data name="YOUR ACCOUNT IS NOT LINKED TO A LECTURER RECORD." xml:space="preserve">
+    <value>Tài khoản chưa liên kết với hồ sơ giảng viên.</value>
+  </data>
+  <data name="YOUR ACCOUNT IS NOT LINKED TO A LECTURER RECORD. PLEASE CONTACT THE ADMINISTRATOR." xml:space="preserve">
+    <value>Tài khoản chưa liên kết với hồ sơ giảng viên. Hãy liên hệ quản trị viên.</value>
+  </data>
+  <data name="YOUR ACCOUNT IS NOT LINKED TO A STUDENT PROFILE YET." xml:space="preserve">
+    <value>Tài khoản chưa liên kết với hồ sơ sinh viên.</value>
+  </data>
+  <data name="YOUR ACCOUNT IS NOT LINKED TO A STUDENT RECORD." xml:space="preserve">
+    <value>Tài khoản chưa liên kết hồ sơ sinh viên.</value>
+  </data>
+  <data name="YOUR ACCOUNT IS NOT LINKED TO A STUDENT RECORD. PLEASE CONTACT THE ADMINISTRATOR." xml:space="preserve">
+    <value>Tài khoản chưa liên kết với hồ sơ sinh viên. Hãy liên hệ quản trị viên.</value>
+  </data>
+  <data name="YOUR ASSIGNED CLASSES AND TEACHING TIMES" xml:space="preserve">
+    <value>Các lớp được phân công và giờ dạy</value>
+  </data>
+  <data name="YOUR ASSIGNED SECTIONS DO NOT HAVE SCHEDULED MEETING TIMES YET." xml:space="preserve">
+    <value>Các lớp bạn phụ trách chưa được xếp lịch.</value>
+  </data>
+  <data name="YOUR LECTURER PROFILE IS READ-ONLY. CONTACT AN ADMINISTRATOR IF ANY INFORMATION NEEDS TO BE CORRECTED." xml:space="preserve">
+    <value>Bạn có thể xem hồ sơ giảng viên tại đây. Hãy liên hệ quản trị viên nếu cần chỉnh sửa.</value>
+  </data>
+  <data name="YOUR REGISTERED COURSE SECTIONS DO NOT HAVE SCHEDULED MEETING TIMES YET. PLEASE CONTACT THE ACADEMIC OFFICE." xml:space="preserve">
+    <value>Các lớp bạn đăng ký chưa có giờ học. Hãy liên hệ phòng học vụ.</value>
+  </data>
+  <data name="YOUR RESULTS WILL APPEAR HERE ONCE THEY HAVE BEEN OFFICIALLY PUBLISHED." xml:space="preserve">
+    <value>Kết quả sẽ hiển thị ở đây sau khi được công bố chính thức.</value>
+  </data>
+  <data name="YOUR TEACHING INFORMATION" xml:space="preserve">
+    <value>Thông tin giảng dạy của bạn</value>
+  </data>
+  <data name="YOUR WEEKLY CLASS SCHEDULE" xml:space="preserve">
+    <value>Lịch học hằng tuần của bạn</value>
+  </data>
+  <data name="YOUR WEEKLY CLASS TIMES FROM REGISTERED COURSE SECTIONS." xml:space="preserve">
+    <value>Giờ học hằng tuần của các lớp đã đăng ký.</value>
+  </data>
+  <data name="ADMINISTRATIVE CLASSES" xml:space="preserve">
+    <value>Lớp hành chính</value>
+  </data>
+  <data name="CLASS NAME" xml:space="preserve">
+    <value>Tên lớp</value>
+  </data>
+  <data name="NO ADMINISTRATIVE CLASSES FOUND." xml:space="preserve">
+    <value>Chưa có lớp hành chính.</value>
+  </data>
+  <data name="SEMESTERS" xml:space="preserve">
+    <value>Học kỳ</value>
+  </data>
+  <data name="SEMESTER ID" xml:space="preserve">
+    <value>ID học kỳ</value>
+  </data>
+  <data name="NO SEMESTERS FOUND." xml:space="preserve">
+    <value>Chưa có học kỳ.</value>
+  </data>
+  <data name="REVIEW HISTORY" xml:space="preserve">
+    <value>Lịch sử xét duyệt</value>
+  </data>
+  <data name="REVIEWED AT" xml:space="preserve">
+    <value>Thời điểm xét duyệt</value>
+  </data>
+  <data name="REVIEWER ID" xml:space="preserve">
+    <value>ID người xét duyệt</value>
+  </data>
+  <data name="DECISION" xml:space="preserve">
+    <value>Quyết định</value>
+  </data>
+  <data name="REASON" xml:space="preserve">
+    <value>Lý do</value>
+  </data>
+  <data name="NO APPROVAL DECISIONS HAVE BEEN RECORDED." xml:space="preserve">
+    <value>Chưa có quyết định xét duyệt.</value>
+  </data>
+  <data name="FIND THE MAJOR, FACULTY AND STUDENTS LINKED TO EACH ADMINISTRATIVE CLASS." xml:space="preserve">
+    <value>Tra cứu ngành, khoa và sinh viên thuộc từng lớp hành chính.</value>
+  </data>
+  <data name="MAJOR" xml:space="preserve">
+    <value>Ngành học</value>
+  </data>
+  <data name="STUDENT COUNT" xml:space="preserve">
+    <value>Số sinh viên</value>
+  </data>
+  <data name="VIEW STUDENTS" xml:space="preserve">
+    <value>Xem sinh viên</value>
+  </data>
+  <data name="VIEW STUDENTS IN {0}" xml:space="preserve">
+    <value>Xem sinh viên lớp {0}</value>
+  </data>
+  <data name="STUDENT LIST PAGINATION" xml:space="preserve">
+    <value>Chuyển trang danh sách sinh viên</value>
+  </data>
+  <data name="PAGE {0} OF {1}" xml:space="preserve">
+    <value>Trang {0} / {1}</value>
+  </data>
+  <data name="PREVIOUS PAGE" xml:space="preserve">
+    <value>Trang trước</value>
+  </data>
+  <data name="NEXT PAGE" xml:space="preserve">
+    <value>Trang sau</value>
+  </data>
+  <data name="ACADEMIC REPORTS" xml:space="preserve">
+    <value>Báo cáo học vụ</value>
+  </data>
+  <data name="STUDENT RECORDS AND PUBLISHED GRADES BY FACULTY AND ADMINISTRATIVE CLASS." xml:space="preserve">
+    <value>Thống kê hồ sơ sinh viên và điểm đã công bố theo khoa và lớp hành chính.</value>
+  </data>
+  <data name="EXPORT PDF" xml:space="preserve">
+    <value>Xuất PDF</value>
+  </data>
+  <data name="EXPORT EXCEL" xml:space="preserve">
+    <value>Xuất Excel</value>
+  </data>
+  <data name="PUBLISHED SCORES" xml:space="preserve">
+    <value>Điểm đã công bố</value>
+  </data>
+  <data name="AVERAGE SCORE (0–10)" xml:space="preserve">
+    <value>Điểm trung bình (0–10)</value>
+  </data>
+  <data name="AVERAGES USE PUBLISHED COMPONENT SCORES ON A 0–10 SCALE." xml:space="preserve">
+    <value>Điểm trung bình được tính từ các điểm thành phần đã công bố theo thang điểm 0–10.</value>
+  </data>
+  <data name="NO DATA AVAILABLE." xml:space="preserve">
+    <value>Chưa có dữ liệu.</value>
+  </data>
+  <data name="AVERAGE SCORE" xml:space="preserve">
+    <value>Điểm trung bình</value>
+  </data>
+  <data name="SUMMARY" xml:space="preserve">
+    <value>Tổng quan</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>Tổng cộng</value>
+  </data>
+  <data name="NAME" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+</root>

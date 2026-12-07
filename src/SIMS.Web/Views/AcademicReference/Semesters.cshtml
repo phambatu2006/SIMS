@@ -1,0 +1,38 @@
+@model IReadOnlyList<SIMS.Application.Interfaces.Services.RegistrationPeriodSemesterItem>
+
+@{
+    ViewData["Title"] = "Semesters";
+}
+
+<div class="container py-4">
+    <h1 class="h2 fw-bold mb-4">@Ui.T("Semesters")</h1>
+
+    <div class="card shadow-sm">
+        @if (Model.Count == 0)
+        {
+            <p class="text-muted text-center m-0 p-4">@Ui.T("No semesters found.")</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">@Ui.T("Semester ID")</th>
+                            <th scope="col">@Ui.T("Semester")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.SemesterId</td>
+                                <th scope="row">@item.DisplayName</th>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Too Many Login Attempts";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center p-4 p-md-5">
+
+                    <!-- Warning Icon -->
+                    <div class="mb-4">
+                        <div class="d-inline-flex
+                                    align-items-center
+                                    justify-content-center
+                                    bg-warning bg-opacity-10
+                                    rounded-circle"
+                             style="width: 90px; height: 90px;">
+
+                            <span style="font-size: 48px;">
+                                &#9888;
+                            </span>
+
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <h2 class="fw-bold mb-3">
+                        @Ui.T("Too Many Login Attempts")
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="text-muted mb-4">
+                        @Ui.T("For security reasons, too many login requests have been detected.")
+                    </p>
+
+                    <!-- Information -->
+                    <div class="alert alert-warning text-start"
+                         role="alert">
+
+                        <h6 class="fw-bold mb-2">
+                            @Ui.T("Please wait before trying again")
+                        </h6>
+
+                        <p class="mb-0">
+                            @Ui.T("Login requests are temporarily limited. Please wait about one minute before trying again.")
+                        </p>
+
+                    </div>
+
+                    <!-- Help Text -->
+                    <p class="text-muted small mt-4">
+                        @Ui.T("This security measure helps protect SIMS accounts from repeated unauthorized login attempts.")
+                    </p>
+
+                    <!-- Navigation -->
+                    <div class="d-flex flex-column
+                                flex-sm-row
+                                justify-content-center
+                                gap-2 mt-4">
+
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="btn btn-primary px-4">
+
+                            @Ui.T("Back to Login")
+
+                        </a>
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary px-4">
+
+                            @Ui.T("Back to Home")
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer
+                            bg-white
+                            text-center
+                            py-3">
+
+                    <small class="text-muted">
+                        @Ui.T("HTTP 429 – Too Many Requests")
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,121 @@
+@using System.Globalization
+@model SIMS.Application.Reporting.AcademicReport
+
+@{
+    ViewData["Title"] = "Academic Reports";
+    var maxStudents = Model.Faculties.Select(row => row.StudentCount).DefaultIfEmpty().Max();
+    string ShowScore(decimal? score) => score?.ToString("0.00", CultureInfo.CurrentUICulture) ?? "—";
+}
+
+<link rel="stylesheet" href="~/css/academic-reports.css" asp-append-version="true" />
+
+<div class="container sims-report">
+    <header class="sims-report-panel sims-report-header">
+        <div>
+            <h1>@Ui.T("Academic Reports")</h1>
+            <p>@Ui.T("Student records and published grades by faculty and administrative class.")</p>
+        </div>
+        <div class="sims-report-actions">
+            <a class="btn btn-outline-primary" asp-action="Pdf">@Ui.T("Export PDF")</a>
+            <a class="btn btn-primary" asp-action="Excel">@Ui.T("Export Excel")</a>
+        </div>
+    </header>
+
+    <dl class="sims-report-metrics">
+        <div class="sims-report-panel">
+            <dt>@Ui.T("Students")</dt><dd>@Model.Total.StudentCount</dd>
+        </div>
+        <div class="sims-report-panel">
+            <dt>@Ui.T("Published scores")</dt><dd>@Model.Total.PublishedScoreCount</dd>
+        </div>
+        <div class="sims-report-panel">
+            <dt>@Ui.T("Average score (0–10)")</dt><dd>@ShowScore(Model.Total.AverageScore)</dd>
+        </div>
+    </dl>
+
+    <p class="sims-report-note">@Ui.T("Averages use published component scores on a 0–10 scale.")</p>
+
+    <section class="sims-report-panel" aria-labelledby="report-faculties">
+        <h2 id="report-faculties">@Ui.T("Faculties")</h2>
+        @if (Model.Faculties.Count == 0)
+        {
+            <p class="mb-0">@Ui.T("No data available.")</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table sims-report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">@Ui.T("Faculty")</th>
+                            <th scope="col">@Ui.T("Students")</th>
+                            <th scope="col">@Ui.T("Published scores")</th>
+                            <th scope="col">@Ui.T("Average score (0–10)")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.Faculties)
+                        {
+                            <tr>
+                                <th scope="row">@row.Name</th>
+                                <td>
+                                    <div class="sims-report-measure">
+                                        <span>@row.StudentCount</span>
+                                        <meter class="sims-report-meter" min="0" max="@Math.Max(1, maxStudents)" value="@row.StudentCount" aria-hidden="true"></meter>
+                                    </div>
+                                </td>
+                                <td>@row.PublishedScoreCount</td>
+                                <td>
+                                    <div class="sims-report-measure">
+                                        <span>@ShowScore(row.AverageScore)</span>
+                                        @if (row.AverageScore is decimal average)
+                                        {
+                                            <meter class="sims-report-meter sims-report-meter-score" min="0" max="10"
+                                                   value="@average.ToString(CultureInfo.InvariantCulture)" aria-hidden="true"></meter>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <section class="sims-report-panel" aria-labelledby="report-classes">
+        <h2 id="report-classes">@Ui.T("Administrative Classes")</h2>
+        @if (Model.Classes.Count == 0)
+        {
+            <p class="mb-0">@Ui.T("No data available.")</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table sims-report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">@Ui.T("Administrative Class")</th>
+                            <th scope="col">@Ui.T("Faculty")</th>
+                            <th scope="col">@Ui.T("Students")</th>
+                            <th scope="col">@Ui.T("Published scores")</th>
+                            <th scope="col">@Ui.T("Average score (0–10)")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.Classes)
+                        {
+                            <tr>
+                                <th scope="row">@row.Name</th>
+                                <td>@row.Faculty</td>
+                                <td>@row.StudentCount</td>
+                                <td>@row.PublishedScoreCount</td>
+                                <td>@ShowScore(row.AverageScore)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>

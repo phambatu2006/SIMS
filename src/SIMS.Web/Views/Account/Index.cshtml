@@ -1,0 +1,572 @@
+﻿@using SIMS.Application.Contracts.Accounts
+
+@model IReadOnlyList<UserAccountDto>
+
+@{
+    ViewData["Title"] = "Account Management";
+
+    var accounts = Model ?? Array.Empty<UserAccountDto>();
+
+    var totalAccounts = accounts.Count;
+
+    var activeAccounts = accounts.Count(
+        account => account.Status == "Active");
+
+    var inactiveAccounts = accounts.Count(
+        account => account.Status == "Inactive");
+
+    var lockedAccounts = accounts.Count(
+        account => account.IsLocked);
+}
+
+<div class="container mt-4 mb-5">
+
+    <!-- ====================================== -->
+    <!-- 1. PAGE HEADER -->
+    <!-- ====================================== -->
+
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center
+                gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                @Ui.T("Account Management")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Manage user accounts, access status and account security.")
+            </p>
+        </div>
+
+        <a asp-controller="Account"
+           asp-action="Create"
+           class="btn btn-primary">
+            @Ui.T("+ Create Account")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. ACCOUNT SUMMARY -->
+    <!-- ====================================== -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- TOTAL -->
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        @Ui.T("Total Accounts")
+                    </h6>
+
+                    <h3 class="fw-bold mb-0">
+                        @totalAccounts
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIVE -->
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        @Ui.T("Active Accounts")
+                    </h6>
+
+                    <h3 class="fw-bold text-success mb-0">
+                        @activeAccounts
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- INACTIVE -->
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        @Ui.T("Inactive Accounts")
+                    </h6>
+
+                    <h3 class="fw-bold text-secondary mb-0">
+                        @inactiveAccounts
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- LOCKED -->
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        @Ui.T("Locked Accounts")
+                    </h6>
+
+                    <h3 class="fw-bold text-danger mb-0">
+                        @lockedAccounts
+                    </h3>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 3. NOTIFICATIONS -->
+    <!-- ====================================== -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success
+                        alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger
+                        alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["ErrorMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+
+        </div>
+    }
+
+    <!-- ====================================== -->
+    <!-- 4. SEARCH AND FILTER -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white">
+            <h5 class="mb-0 fw-semibold">
+                @Ui.T("Search & Filter")
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3 align-items-end">
+
+                <!-- SEARCH -->
+                <div class="col-lg-5">
+
+                    <label for="accountSearch"
+                           class="form-label fw-semibold">
+                        @Ui.T("Search Account")
+                    </label>
+
+                    <input type="search"
+                           id="accountSearch"
+                           class="form-control"
+                           placeholder="@(Ui.T("Search username or user ID..."))"
+                           autocomplete="off" />
+
+                </div>
+
+                <!-- STATUS FILTER -->
+                <div class="col-lg-3">
+
+                    <label for="statusFilter"
+                           class="form-label fw-semibold">
+                        @Ui.T("Account Status")
+                    </label>
+
+                    <select id="statusFilter"
+                            class="form-select">
+
+                        <option value="all">
+                            @Ui.T("All Status")
+                        </option>
+
+                        <option value="active">
+                            @Ui.T("Active")
+                        </option>
+
+                        <option value="inactive">
+                            @Ui.T("Inactive")
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- LOCK FILTER -->
+                <div class="col-lg-3">
+
+                    <label for="lockFilter"
+                           class="form-label fw-semibold">
+                        @Ui.T("Lock Status")
+                    </label>
+
+                    <select id="lockFilter"
+                            class="form-select">
+
+                        <option value="all">
+                            @Ui.T("All Accounts")
+                        </option>
+
+                        <option value="locked">
+                            @Ui.T("Locked")
+                        </option>
+
+                        <option value="unlocked">
+                            @Ui.T("Unlocked")
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- RESET -->
+                <div class="col-lg-1">
+
+                    <button type="button"
+                            id="resetFilters"
+                            class="btn btn-outline-secondary w-100"
+                            title="@(Ui.T("Reset filters"))">
+                        @Ui.T("Reset")
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 5. ACCOUNT LIST -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white">
+
+            <div class="d-flex flex-wrap
+                        justify-content-between
+                        align-items-center gap-2">
+
+                <h5 class="mb-0 fw-semibold">
+                    @Ui.T("User Accounts")
+                </h5>
+
+                <span class="badge bg-primary"
+                      id="accountResultCount">
+                    Showing @totalAccounts of @totalAccounts
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (accounts.Count == 0)
+            {
+                <div class="alert alert-info mb-0">
+                    @Ui.T("No user accounts found.")
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-striped
+                                      table-hover align-middle"
+                           id="accountTable">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>@Ui.T("User ID")</th>
+                                <th>@Ui.T("Username")</th>
+                                <th>@Ui.T("Status")</th>
+                                <th>@Ui.T("Access")</th>
+                                <th>@Ui.T("Student ID")</th>
+                                <th>@Ui.T("Lecturer ID")</th>
+                                <th>@Ui.T("Action")</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var account in accounts)
+                            {
+                                <tr class="account-row"
+                                    data-userid="@account.UserId"
+                                    data-username="@account.Username"
+                                    data-status="@account.Status.ToLowerInvariant()"
+                                    data-lock="@(account.IsLocked ? "locked" : "unlocked")">
+
+                                    <!-- USER ID -->
+                                    <td>
+                                        @account.UserId
+                                    </td>
+
+                                    <!-- USERNAME -->
+                                    <td>
+                                        <strong>
+                                            @account.Username
+                                        </strong>
+                                    </td>
+
+                                    <!-- ACCOUNT STATUS -->
+                                    <td>
+
+                                        @if (account.Status == "Active")
+                                        {
+                                            <span class="badge bg-success">
+                                                @Ui.T("Active")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @Ui.T(account.Status)
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- LOCK STATUS -->
+                                    <td>
+
+                                        @if (account.IsLocked)
+                                        {
+                                            <span class="badge bg-danger">
+                                                @Ui.T("Locked")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">
+                                                @Ui.T("Unlocked")
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- STUDENT ID -->
+                                    <td>
+                                        @(account.StudentId?.ToString() ?? "N/A")
+                                    </td>
+
+                                    <!-- LECTURER ID -->
+                                    <td>
+                                        @(account.LecturerId?.ToString() ?? "N/A")
+                                    </td>
+
+                                    <!-- ACTION -->
+                                    <td>
+
+                                        <a asp-controller="Account"
+                                           asp-action="Details"
+                                           asp-route-id="@account.UserId"
+                                           class="btn btn-sm btn-outline-primary">
+                                            @Ui.T("View Details")
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- NO FILTER RESULTS -->
+                <div id="noFilterResults"
+                     class="alert alert-info mt-3 mb-0"
+                     style="display: none;">
+
+                    @Ui.T("No accounts match the current search and filters.")
+
+                </div>
+            }
+
+        </div>
+
+        <div class="card-footer bg-white">
+
+            <small class="text-muted">
+                @Ui.T("Account access requires an Active status and an Unlocked account. Permissions are managed through assigned roles.")
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- 6. CLIENT-SIDE SEARCH AND FILTER -->
+<!-- ====================================== -->
+@section Scripts
+{
+    <script>
+        (function () {
+            "use strict";
+
+            const searchInput =
+                document.getElementById("accountSearch");
+
+            const statusFilter =
+                document.getElementById("statusFilter");
+
+            const lockFilter =
+                document.getElementById("lockFilter");
+
+            const resetButton =
+                document.getElementById("resetFilters");
+
+            const resultCount =
+                document.getElementById("accountResultCount");
+
+            const noResults =
+                document.getElementById("noFilterResults");
+
+            const rows = Array.from(
+                document.querySelectorAll(".account-row")
+            );
+
+            function applyFilters() {
+
+                const searchValue =
+                    searchInput.value.trim().toLowerCase();
+
+                const selectedStatus =
+                    statusFilter.value;
+
+                const selectedLock =
+                    lockFilter.value;
+
+                let visibleCount = 0;
+
+                rows.forEach(function (row) {
+
+                    const userId =
+                        row.dataset.userid || "";
+
+                    const username =
+                        (row.dataset.username || "").toLowerCase();
+
+                    const status =
+                        (row.dataset.status || "").toLowerCase();
+
+                    const lockStatus =
+                        row.dataset.lock || "";
+
+                    const matchesSearch =
+                        searchValue === "" ||
+                        userId.includes(searchValue) ||
+                        username.includes(searchValue);
+
+                    const matchesStatus =
+                        selectedStatus === "all" ||
+                        status === selectedStatus;
+
+                    const matchesLock =
+                        selectedLock === "all" ||
+                        lockStatus === selectedLock;
+
+                    const isVisible =
+                        matchesSearch &&
+                        matchesStatus &&
+                        matchesLock;
+
+                    row.style.display =
+                        isVisible ? "" : "none";
+
+                    if (isVisible) {
+                        visibleCount++;
+                    }
+
+                });
+
+                if (resultCount) {
+                    resultCount.textContent =
+                        "Showing " +
+                        visibleCount +
+                        " of " +
+                        rows.length;
+                }
+
+                if (noResults) {
+                    noResults.style.display =
+                        visibleCount === 0 && rows.length > 0
+                            ? "block"
+                            : "none";
+                }
+            }
+
+            function resetFilters() {
+
+                searchInput.value = "";
+
+                statusFilter.value = "all";
+
+                lockFilter.value = "all";
+
+                applyFilters();
+            }
+
+            searchInput.addEventListener(
+                "input",
+                applyFilters
+            );
+
+            statusFilter.addEventListener(
+                "change",
+                applyFilters
+            );
+
+            lockFilter.addEventListener(
+                "change",
+                applyFilters
+            );
+
+            resetButton.addEventListener(
+                "click",
+                resetFilters
+            );
+
+            applyFilters();
+
+        })();
+    </script>
+}

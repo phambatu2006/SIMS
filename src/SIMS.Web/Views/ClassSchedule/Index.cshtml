@@ -1,0 +1,67 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Schedules
+@model IReadOnlyList<ClassScheduleDto>
+@{
+    ViewData["Title"] = "Class Schedule Management";
+    var canManage = User.HasClaim("Permission", CourseSectionPermissions.Manage);
+    var sections = ViewBag.Sections as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var days = new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+}
+<link rel="stylesheet" href="~/css/class-schedule.css" asp-append-version="true" />
+<div class="halvo-schedule container py-4">
+    <div class="schedule-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div><h1>@Ui.T("Class Schedule Management")</h1><p>@Ui.T("Manage weekly sessions, classrooms and teaching time.")</p></div>
+        @if (canManage)
+        {
+            <a asp-action="Create" class="btn btn-primary">@Ui.T("+ Add schedule")</a>
+        }
+    </div>
+    @if (TempData["SuccessMessage"] is string ok)
+    {
+        <div class="alert alert-success" role="status">@Ui.T(ok)</div>
+    }
+    @if (TempData["ErrorMessage"] is string err)
+    {
+        <div class="alert alert-danger" role="alert">@Ui.T(err)</div>
+    }
+    <div class="schedule-card p-3 p-md-4">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th scope="col">@Ui.T("Section")</th><th scope="col">@Ui.T("Day")</th><th scope="col">@Ui.T("Time")</th><th scope="col">@Ui.T("Room")</th><th scope="col">@Ui.T("Actions")</th></tr></thead>
+                <tbody>
+                    @foreach (var schedule in Model)
+                    {
+                        <tr>
+                            <td>@(sections.TryGetValue(schedule.SectionId, out var code) ? code : $"{Ui.T("Section")} #{schedule.SectionId}")</td>
+                            <td>@days[schedule.DayOfWeek]</td>
+                            <td>@schedule.StartTime.ToString("HH:mm")–@schedule.EndTime.ToString("HH:mm")</td>
+                            <td>@schedule.Room</td>
+                            <td>
+                                @if (canManage)
+                                {
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@schedule.ScheduleId">@Ui.T("Edit")</a>
+                                        <form asp-action="Delete" asp-route-id="@schedule.ScheduleId" method="post" data-confirm="@Ui.T("Delete this weekly schedule?")" onsubmit="return confirm(this.dataset.confirm);">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">@Ui.T("Delete")</button>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+
+                                    <span class="text-muted">@Ui.T("View only")</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.Count == 0)
+                    {
+                        <tr><td colspan="5" class="text-center py-4">@Ui.T("No class schedules found.")</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <a asp-controller="CourseSection" asp-action="Index" class="btn btn-link mt-3">@Ui.T("Back to Course Sections")</a>
+</div>

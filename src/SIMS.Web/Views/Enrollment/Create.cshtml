@@ -1,0 +1,156 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Contracts.Enrollments
+
+@model CreateEnrollmentRequest
+
+@{
+    ViewData["Title"] = "Create Enrollment";
+
+    var students =
+        (IEnumerable<SelectListItem>?)ViewBag.Students
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var sections =
+        (IEnumerable<SelectListItem>?)ViewBag.Sections
+        ?? Enumerable.Empty<SelectListItem>();
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container py-4 sims-ops-page sims-ops-enrollment">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+
+        <h2 class="sims-ops-title fw-bold">
+            @Ui.T("Create Enrollment")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("Register a student for a course section.")
+        </p>
+
+    </div>
+
+    <!-- Important Notice -->
+    <div class="alert alert-info" role="alert">
+
+        <strong>@Ui.T("Registration Requirements")</strong>
+
+        <p class="mb-0 mt-2">
+
+            @Ui.T("The selected course section must be open, an active registration period must exist, and the section must have available capacity. Duplicate active enrollments are not allowed.")
+
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm border-0 sims-ops-card">
+
+        <div class="card-body p-4">
+
+            <form asp-controller="Enrollment"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- Validation Summary -->
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- Student -->
+                    <div class="col-md-6">
+
+                        <label asp-for="StudentId"
+                               class="form-label">
+                            @Ui.T("Student")
+                        </label>
+
+                        <select asp-for="StudentId"
+                                asp-items="students"
+                                class="form-select">
+
+                            <option value="0">
+                                @Ui.T("-- Select Student --")
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="StudentId"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <!-- Course Section -->
+                    <div class="col-md-6">
+
+                        <label asp-for="SectionId"
+                               class="form-label">
+                            Course Section
+                        </label>
+
+                        <select asp-for="SectionId"
+                                asp-items="sections"
+                                class="form-select">
+
+                            <option value="0">
+                                @Ui.T("-- Select Course Section --")
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="SectionId"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- Server Generated Values -->
+                <div class="alert alert-light border">
+
+                    <strong>
+                        @Ui.T("Automatic Enrollment Information")
+                    </strong>
+
+                    <p class="mb-0 mt-2 text-muted">
+
+                        @Ui.T("Registration date and initial status are generated automatically by the system after successful validation.")
+
+                    </p>
+
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Create Enrollment")
+                    </button>
+
+                    <a asp-controller="Enrollment"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

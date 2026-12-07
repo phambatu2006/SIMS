@@ -1,0 +1,257 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Faculties
+
+@model IReadOnlyList<FacultyDto>
+
+@{
+    ViewData["Title"] = "Faculty Management";
+
+    var keyword = ViewBag.Keyword as string
+        ?? string.Empty;
+
+    var canManage = User.HasClaim(
+        "Permission",
+        FacultyPermissions.Manage);
+}
+
+<link rel="stylesheet" href="~/css/academic-management.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-academic-page sims-faculty-page sims-academic-index">
+
+    <!-- ===================================== -->
+    <!-- 1. Page Header -->
+    <!-- ===================================== -->
+
+    <div class="sims-academic-heading d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                @Ui.T("Faculty Management")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Manage academic faculties in SIMS.")
+            </p>
+        </div>
+
+        @if (canManage)
+        {
+            <a asp-controller="Faculty"
+               asp-action="Create"
+               class="sims-academic-primary btn btn-primary">
+                @Ui.T("Add Faculty")
+            </a>
+        }
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- 2. Success Message -->
+    <!-- ===================================== -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success
+                            alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+
+        </div>
+    }
+
+    <!-- ===================================== -->
+    <!-- 3. Search Form -->
+    <!-- ===================================== -->
+
+    <div class="sims-academic-panel card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form asp-controller="Faculty"
+                  asp-action="Search"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-9">
+
+                        <label for="keyword"
+                               class="form-label">
+                            @Ui.T("Search Faculty")
+                        </label>
+
+                        <input type="text"
+                               id="keyword"
+                               name="keyword"
+                               value="@keyword"
+                               class="form-control"
+                               placeholder="@(Ui.T("Search by faculty name"))" />
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="sims-academic-primary btn btn-primary flex-fill">
+                                @Ui.T("Search")
+                            </button>
+
+                            <a asp-controller="Faculty"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                @Ui.T("Reset")
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- 4. Faculty List -->
+    <!-- ===================================== -->
+
+    <div class="sims-academic-panel card shadow-sm">
+
+        <div class="sims-academic-panel-header card-header bg-white
+                    d-flex justify-content-between
+                    align-items-center">
+
+            <h5 class="mb-0">
+                @Ui.T("Faculty List")
+            </h5>
+
+            <span class="badge bg-secondary">
+                Total: @Model.Count
+            </span>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger px-3 pt-3">
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="sims-academic-table table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th scope="col">
+                                @Ui.T("Faculty ID")
+                            </th>
+
+                            <th scope="col">
+                                @Ui.T("Faculty Name")
+                            </th>
+
+                            <th scope="col"
+                                class="text-end">
+                                @Ui.T("Actions")
+                            </th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="3"
+                                    class="text-center
+                                                   text-muted py-4">
+
+                                    @Ui.T("No faculties found.")
+
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var faculty in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @faculty.FacultyId
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @faculty.FacultyName
+                                        </strong>
+                                    </td>
+
+                                    <td class="text-end">
+
+                                        <div class="d-inline-flex
+                                                                    flex-wrap gap-2">
+
+                                            <a asp-controller="Faculty"
+                                               asp-action="Details"
+                                               asp-route-id="@faculty.FacultyId"
+                                               class="btn btn-sm
+                                                                      btn-outline-info">
+                                                @Ui.T("Details")
+                                            </a>
+
+                                            @if (canManage)
+                                            {
+                                                <a asp-controller="Faculty"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@faculty.FacultyId"
+                                                   class="btn btn-sm
+                                                                                  btn-outline-primary">
+                                                    @Ui.T("Edit")
+                                                </a>
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="sims-academic-panel-footer card-footer bg-white">
+
+            <small class="text-muted">
+                Showing @Model.Count faculty record(s).
+            </small>
+
+        </div>
+
+    </div>
+
+</div>

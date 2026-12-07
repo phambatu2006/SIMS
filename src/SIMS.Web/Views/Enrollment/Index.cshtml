@@ -1,0 +1,424 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Enrollments
+
+@model IReadOnlyList<EnrollmentDto>
+
+@{
+    ViewData["Title"] = "Enrollment Management";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        EnrollmentPermissions.Manage);
+
+    var students =
+        ((IEnumerable<SelectListItem>?)ViewBag.Students
+            ?? Enumerable.Empty<SelectListItem>())
+        .ToList();
+
+    var sections =
+        ((IEnumerable<SelectListItem>?)ViewBag.Sections
+            ?? Enumerable.Empty<SelectListItem>())
+        .ToList();
+
+    var selectedStudentId =
+        Convert.ToString(ViewBag.StudentId);
+
+    var selectedSectionId =
+        Convert.ToString(ViewBag.SectionId);
+
+    var selectedStatus =
+        ViewBag.Status as string ?? "";
+
+    var total = Model?.Count ?? 0;
+
+    var registered = Model?.Count(x =>
+        x.RegistrationStatus == "Registered") ?? 0;
+
+    var completed = Model?.Count(x =>
+        x.RegistrationStatus == "Completed") ?? 0;
+
+    var cancelled = Model?.Count(x =>
+        x.RegistrationStatus == "Cancelled") ?? 0;
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container py-4 sims-ops-page sims-ops-enrollment">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap
+                gap-3 mb-4">
+
+        <div>
+            <h2 class="sims-ops-title fw-bold mb-1">
+                @Ui.T("Enrollment Management")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Manage student course registrations and enrollment statuses.")
+            </p>
+        </div>
+
+        @if (canManage)
+        {
+            <a asp-controller="Enrollment"
+               asp-action="Create"
+               class="btn btn-primary">
+                @Ui.T("+ New Enrollment")
+            </a>
+        }
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success
+                            alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+        </div>
+    }
+
+    <!-- Summary -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm sims-ops-card">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Total Enrollments")
+                    </div>
+                    <h3 class="fw-bold mb-0">@total</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm sims-ops-card">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Registered")
+                    </div>
+                    <h3 class="fw-bold text-primary mb-0">
+                        @registered
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm sims-ops-card">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Completed")
+                    </div>
+                    <h3 class="fw-bold text-success mb-0">
+                        @completed
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm sims-ops-card">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        @Ui.T("Cancelled")
+                    </div>
+                    <h3 class="fw-bold text-secondary mb-0">
+                        @cancelled
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="card shadow-sm border-0 mb-4 sims-ops-card">
+
+        <div class="card-body">
+
+            <h5 class="fw-semibold mb-3">
+                @Ui.T("Search & Filter")
+            </h5>
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <form asp-controller="Enrollment"
+                  asp-action="Search"
+                  method="get">
+
+                <div class="row g-3">
+
+                    <!-- Student -->
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            @Ui.T("Student")
+                        </label>
+
+                        <select name="studentId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Students")
+                            </option>
+
+                            @foreach (var item in students)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(item.Value == selectedStudentId)">
+                                    @item.Text
+                                </option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <!-- Course Section -->
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Course Section
+                        </label>
+
+                        <select name="sectionId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Course Sections")
+                            </option>
+
+                            @foreach (var item in sections)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(item.Value == selectedSectionId)">
+                                    @item.Text
+                                </option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            @Ui.T("Registration Status")
+                        </label>
+
+                        <select name="status"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Statuses")
+                            </option>
+
+                            <option value="Registered"
+                                    selected="@(selectedStatus == "Registered")">
+                                @Ui.T("Registered")
+                            </option>
+
+                            <option value="Completed"
+                                    selected="@(selectedStatus == "Completed")">
+                                @Ui.T("Completed")
+                            </option>
+
+                            <option value="Cancelled"
+                                    selected="@(selectedStatus == "Cancelled")">
+                                @Ui.T("Cancelled")
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Search")
+                    </button>
+
+                    <a asp-controller="Enrollment"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Reset")
+                    </a>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Enrollment List -->
+    <div class="card shadow-sm border-0 sims-ops-card">
+
+        <div class="card-header bg-white py-3 sims-ops-card-header">
+
+            <div class="d-flex justify-content-between
+                        align-items-center">
+
+                <h5 class="mb-0">
+                    @Ui.T("Enrollment Records")
+                </h5>
+
+                <span class="badge bg-primary">
+                    @total Records
+                </span>
+
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive sims-ops-table-wrap">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>@Ui.T("Enrollment ID")</th>
+                            <th>@Ui.T("Student")</th>
+                            <th>Course Section</th>
+                            <th>@Ui.T("Registered At")</th>
+                            <th>@Ui.T("Status")</th>
+                            <th class="text-end">
+                                @Ui.T("Actions")
+                            </th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model == null ||
+                                                Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="6"
+                                    class="text-center
+                                                   text-muted py-5">
+
+                                    @Ui.T("No enrollment records found.")
+
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model)
+                            {
+                                var studentName = students
+                                .FirstOrDefault(x =>
+                                x.Value ==
+                                item.StudentId.ToString())
+                                ?.Text
+                                ?? $"{Ui.T("Student")} #{item.StudentId}";
+
+                                var sectionName = sections
+                                .FirstOrDefault(x =>
+                                x.Value ==
+                                item.SectionId.ToString())
+                                ?.Text
+                                ?? $"{Ui.T("Section")} #{item.SectionId}";
+
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        @item.EnrollmentId
+                                    </td>
+
+                                    <td>@studentName</td>
+
+                                    <td>@sectionName</td>
+
+                                    <td>
+                                        @item.RegisteredAt.ToString(
+                                        "dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+
+                                @switch (item.RegistrationStatus)
+                                        {
+                                            case "Registered":
+                                                <span class="badge bg-primary">
+                                                    @Ui.T("Registered")
+                                                </span>
+                                                break;
+
+                                            case "Completed":
+                                                <span class="badge bg-success">
+                                                    @Ui.T("Completed")
+                                                </span>
+                                                break;
+
+                                            case "Cancelled":
+                                                <span class="badge bg-secondary">
+                                                    @Ui.T("Cancelled")
+                                                </span>
+                                                break;
+
+                                            default:
+                                                <span class="badge bg-light
+                                                                                             text-dark">
+                                                    @Ui.T(item.RegistrationStatus)
+                                                </span>
+                                                break;
+                                        }
+
+                                    </td>
+
+                                    <td class="text-end">
+
+                                        <div class="d-inline-flex
+                                                                    gap-2">
+
+                                            <a asp-controller="Enrollment"
+                                               asp-action="Details"
+                                               asp-route-id="@item.EnrollmentId"
+                                               class="btn btn-sm
+                                                                      btn-outline-primary">
+                                                @Ui.T("Details")
+                                            </a>
+
+                                            @if (canManage &&
+                                                                                item.RegistrationStatus == "Registered")
+                                            {
+                                                <a asp-controller="Enrollment"
+                                                   asp-action="UpdateStatus"
+                                                   asp-route-id="@item.EnrollmentId"
+                                                   class="btn btn-sm
+                                                                                  btn-outline-secondary">
+                                                    @Ui.T("Update Status")
+                                                </a>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

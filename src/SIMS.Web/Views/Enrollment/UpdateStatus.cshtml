@@ -1,0 +1,222 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Contracts.Enrollments
+
+@model UpdateEnrollmentStatusRequest
+
+@{
+    ViewData["Title"] = "Update Enrollment Status";
+
+    var enrollment =
+        ViewBag.Enrollment as EnrollmentDto;
+
+    var students =
+        (IEnumerable<SelectListItem>?)ViewBag.Students
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var sections =
+        (IEnumerable<SelectListItem>?)ViewBag.Sections
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var studentName = enrollment == null
+        ? Ui.T("Unknown Student")
+        : students.FirstOrDefault(x =>
+            x.Value == enrollment.StudentId.ToString())
+            ?.Text ?? $"{Ui.T("Student")} #{enrollment.StudentId}";
+
+    var sectionName = enrollment == null
+        ? Ui.T("Unknown Section")
+        : sections.FirstOrDefault(x =>
+            x.Value == enrollment.SectionId.ToString())
+            ?.Text ?? $"{Ui.T("Section")} #{enrollment.SectionId}";
+
+    var currentStatus =
+        enrollment?.RegistrationStatus
+        ?? Model.RegistrationStatus;
+
+    var canTransition =
+        currentStatus == "Registered";
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container py-4 sims-ops-page sims-ops-enrollment">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+
+        <h2 class="sims-ops-title fw-bold">
+            @Ui.T("Update Enrollment Status")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("Update the registration status of an existing enrollment.")
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm border-0 sims-ops-card">
+
+        <div class="card-body p-4">
+
+            <form asp-controller="Enrollment"
+                  asp-action="UpdateStatus"
+                  asp-route-id="@Model.EnrollmentId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="EnrollmentId"
+                       type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- Enrollment ID -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            @Ui.T("Enrollment ID")
+                        </label>
+
+                        <input type="text"
+                               value="@Model.EnrollmentId"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- Current Status -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            @Ui.T("Current Status")
+                        </label>
+
+                        <input type="text"
+                               value="@currentStatus"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- Student -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            @Ui.T("Student")
+                        </label>
+
+                        <input type="text"
+                               value="@studentName"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- Course Section -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Course Section
+                        </label>
+
+                        <input type="text"
+                               value="@sectionName"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- New Status -->
+                    <div class="col-md-12">
+
+                        <label asp-for="RegistrationStatus"
+                               class="form-label">
+                            @Ui.T("New Registration Status")
+                        </label>
+
+                        <select asp-for="RegistrationStatus"
+                                class="form-select"
+                                disabled="@(!canTransition)">
+
+                            <option value="Registered">
+                                @Ui.T("Registered (No Change)")
+                            </option>
+
+                            <option value="Completed">
+                                @Ui.T("Completed")
+                            </option>
+
+                            <option value="Cancelled">
+                                @Ui.T("Cancelled")
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="RegistrationStatus"
+                              class="text-danger small">
+                        </span>
+
+                        <div class="form-text">
+
+                            @Ui.T("Only Registered enrollments can be changed to Completed or Cancelled.")
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                @if (!canTransition)
+                {
+                    <div class="alert alert-warning mt-4">
+
+                        @Ui.T("This enrollment has a final status. Further status changes are not permitted by the current workflow.")
+
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning mt-4">
+
+                        <strong>@Ui.T("Important:")</strong>
+
+                        @Ui.T("Changing an enrollment to Completed or Cancelled is a business operation. Verify the selected student and section before saving.")
+
+                    </div>
+                }
+
+                <hr class="my-4" />
+
+                <div class="d-flex gap-2">
+
+                    @if (canTransition)
+                    {
+                        <button type="submit"
+                                class="btn btn-primary">
+                            @Ui.T("Save Status")
+                        </button>
+                    }
+
+                    <a asp-controller="Enrollment"
+                       asp-action="Details"
+                       asp-route-id="@Model.EnrollmentId"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

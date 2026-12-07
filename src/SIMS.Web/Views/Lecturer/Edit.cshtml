@@ -1,0 +1,260 @@
+﻿@model SIMS.Application.Contracts.Lecturers.UpdateLecturerRequest
+
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Edit Lecturer";
+
+    var facultyOptions =
+        ViewBag.FacultyOptions as IEnumerable<SelectListItem>
+        ?? Enumerable.Empty<SelectListItem>();
+}
+
+<link rel="stylesheet" href="~/css/academic-management.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-academic-page sims-lecturer-page sims-academic-edit">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-heading d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                @Ui.T("Edit Lecturer")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Update information for an existing lecturer.")
+            </p>
+        </div>
+
+        <a asp-controller="Lecturer"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to List")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Edit Lecturer Form -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-panel card shadow-sm">
+
+        <div class="sims-academic-panel-header card-header bg-white">
+            <h5 class="mb-0">
+                @Ui.T("Lecturer Information")
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Lecturer"
+                  asp-action="Edit"
+                  asp-route-id="@Model.LecturerId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- ================================= -->
+                <!-- Hidden Lecturer ID -->
+                <!-- ================================= -->
+
+                <input asp-for="LecturerId"
+                       type="hidden" />
+
+                <!-- ================================= -->
+                <!-- Validation Summary -->
+                <!-- ================================= -->
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <!-- ================================= -->
+                <!-- 3. Lecturer Code -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="LecturerCode"
+                           class="form-label">
+                        @Ui.T("Lecturer Code")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="LecturerCode"
+                           class="form-control"
+                           maxlength="32"
+                           placeholder="@(Ui.T("Enter lecturer code"))" />
+
+                    <div class="form-text">
+                        @Ui.T("Lecturer code must be unique.")
+                    </div>
+
+                    <span asp-validation-for="LecturerCode"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 4. Full Name -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="FullName"
+                           class="form-label">
+                        @Ui.T("Full Name")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="FullName"
+                           class="form-control"
+                           maxlength="150"
+                           placeholder="@(Ui.T("Enter lecturer full name"))" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 5. Email -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Email"
+                           class="form-label">
+                        @Ui.T("Email Address")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           maxlength="255"
+                           placeholder="@(Ui.T("Enter lecturer email address"))" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 6. Faculty -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="FacultyId"
+                           class="form-label">
+                        @Ui.T("Faculty")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <select asp-for="FacultyId"
+                            asp-items="facultyOptions"
+                            class="form-select">
+
+                        <option value="0">
+                            @Ui.T("-- Select Faculty --")
+                        </option>
+
+                    </select>
+
+                    <div class="form-text">
+                        @Ui.T("Select the faculty to which this lecturer belongs.")
+                    </div>
+
+                    <span asp-validation-for="FacultyId"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 7. Lecturer Status -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Status"
+                           class="form-label">
+                        @Ui.T("Lecturer Status")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <select asp-for="Status"
+                            class="form-select">
+
+                        <option value="Active">
+                            @Ui.T("Active")
+                        </option>
+
+                        <option value="Inactive">
+                            @Ui.T("Inactive")
+                        </option>
+
+                    </select>
+
+                    <div class="form-text">
+                        @Ui.T("Select the lecturer's current employment status.")
+                    </div>
+
+                    <span asp-validation-for="Status"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 8. Form Actions -->
+                <!-- ================================= -->
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="sims-academic-primary btn btn-primary">
+                        @Ui.T("Save Changes")
+                    </button>
+
+                    <a asp-controller="Lecturer"
+                       asp-action="Details"
+                       asp-route-id="@Model.LecturerId"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ====================================== -->
+        <!-- 9. Card Footer -->
+        <!-- ====================================== -->
+
+        <div class="sims-academic-panel-footer card-footer bg-white">
+
+            <small class="text-muted">
+                @Ui.T("Fields marked with")
+                <span class="text-danger">*</span>
+                @Ui.T("are required.")
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,576 @@
+﻿@using System
+@using System.Linq
+@using SIMS.Application.Contracts.Accounts
+
+@model UserAccountDto
+
+@{
+    ViewData["Title"] = "Account Details";
+
+    var assignedRoles =
+        ViewData["AssignedRoles"]
+            as IReadOnlyList<AssignedUserRoleDto>
+        ?? Array.Empty<AssignedUserRoleDto>();
+
+    bool isLocked = Model.IsLocked;
+    bool isActive = Model.Status == "Active";
+
+    bool hasStudentRole = assignedRoles.Any(role =>
+        role.RoleName == "Student" &&
+        role.Status == "Active");
+
+    bool hasLecturerRole = assignedRoles.Any(role =>
+    role.RoleName == "Lecturer" &&
+    role.Status == "Active");
+
+    bool canLinkLecturer =
+        isActive &&
+        !isLocked &&
+        hasLecturerRole &&
+        !Model.StudentId.HasValue &&
+        !Model.LecturerId.HasValue;
+
+    bool canLinkStudent =
+        isActive &&
+        !isLocked &&
+        hasStudentRole &&
+        !Model.StudentId.HasValue &&
+        !Model.LecturerId.HasValue;
+}
+
+<div class="container mt-4 mb-5">
+
+    <!-- ====================================== -->
+    <!-- 1. PAGE HEADER -->
+    <!-- ====================================== -->
+
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                @Ui.T("Account Details")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Manage account information, security, academic profile and assigned roles.")
+            </p>
+        </div>
+
+        <a asp-controller="Account"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to Accounts")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. NOTIFICATIONS -->
+    <!-- ====================================== -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success
+                        alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger
+                        alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["ErrorMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+        </div>
+    }
+
+    <!-- ====================================== -->
+    <!-- 3. ACCOUNT INFORMATION -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-light
+                    d-flex flex-wrap
+                    justify-content-between
+                    align-items-center gap-2">
+
+            <h5 class="mb-0">
+                @Ui.T("Account Information")
+            </h5>
+
+            <a asp-controller="Account"
+               asp-action="Edit"
+               asp-route-id="@Model.UserId"
+               class="btn btn-primary btn-sm">
+                @Ui.T("Edit Account")
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <strong>@Ui.T("User ID")</strong>
+                    <p class="mb-0">
+                        @Model.UserId
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>@Ui.T("Username")</strong>
+                    <p class="mb-0">
+                        @Model.Username
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>@Ui.T("Account Status")</strong>
+
+                    <div class="mt-1">
+
+                        @if (isActive)
+                        {
+                            <span class="badge bg-success">
+                                @Ui.T("Active")
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @Ui.T(Model.Status)
+                            </span>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>@Ui.T("Lock Status")</strong>
+
+                    <div class="mt-1">
+
+                        @if (isLocked)
+                        {
+                            <span class="badge bg-danger">
+                                @Ui.T("Locked")
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                @Ui.T("Unlocked")
+                            </span>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>@Ui.T("Student ID")</strong>
+
+                    <p class="mb-0">
+                        @(Model.StudentId?.ToString() ?? "N/A")
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>@Ui.T("Lecturer ID")</strong>
+
+                    <p class="mb-0">
+                        @(Model.LecturerId?.ToString() ?? "N/A")
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 4. ACADEMIC PROFILE LINKING - NEW -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-light">
+
+            <h5 class="mb-0">
+                @Ui.T("Academic Profile Linking")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.StudentId.HasValue)
+            {
+                <div class="alert alert-success mb-0">
+
+                    <strong>
+                        @Ui.T("Student Profile Linked")
+                    </strong>
+
+                    <p class="mb-0 mt-2">
+                        @Ui.T("This account is linked to Student ID:")
+
+                        <strong>
+                            @Model.StudentId
+                        </strong>
+                    </p>
+
+                </div>
+            }
+            else if (Model.LecturerId.HasValue)
+            {
+                <div class="alert alert-info mb-0">
+
+                    <strong>
+                        @Ui.T("Lecturer Profile Linked")
+                    </strong>
+
+                    <p class="mb-0 mt-2">
+                        @Ui.T("This account is linked to Lecturer ID:")
+
+                        <strong>
+                            @Model.LecturerId
+                        </strong>
+                    </p>
+
+                </div>
+            }
+            else if (canLinkStudent)
+            {
+                <p class="text-muted">
+                    @Ui.T("This Student account does not have an academic profile yet. Link it to an existing student profile to allow access to personal academic results.")
+                </p>
+
+                <a asp-controller="StudentAccountLink"
+                   asp-action="Index"
+                   asp-route-userId="@Model.UserId"
+                   class="btn btn-outline-primary">
+
+                    @Ui.T("Link Student Profile")
+
+                </a>
+            }
+
+            else if (canLinkLecturer)
+            {
+                <p class="text-muted">
+                    @Ui.T("This Lecturer account is not linked to an academic profile yet.")
+                </p>
+
+                <p>
+                    @Ui.T("Link this account to an existing lecturer profile to enable access to lecturer academic information.")
+                </p>
+
+                <a asp-controller="LecturerAccountLink"
+                   asp-action="Index"
+                   asp-route-userId="@Model.UserId"
+                   class="btn btn-outline-primary">
+
+                    @Ui.T("Link Lecturer Profile")
+                </a>
+            }
+
+            else if (!hasStudentRole)
+            {
+                <div class="alert alert-warning mb-0">
+
+                    @Ui.T("This account does not have an active Student role. Assign the Student role before linking a student profile.")
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning mb-0">
+
+                    @Ui.T("The account must be active and unlocked before linking a student profile.")
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 5. ACCOUNT SECURITY -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-light">
+
+            <h5 class="mb-0">
+                @Ui.T("Account Security")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- LOCK / UNLOCK -->
+
+            <h6 class="fw-bold">
+                @Ui.T("Lock Management")
+            </h6>
+
+            <p class="text-muted">
+                @Ui.T("Locking an account prevents authentication. Unlocking does not automatically activate an inactive account.")
+            </p>
+
+            @if (isLocked)
+            {
+                <form asp-controller="Account"
+                      asp-action="Unlock"
+                      asp-route-id="@Model.UserId"
+                      method="post"
+                      asp-antiforgery="true">
+
+                    <button type="submit"
+                            class="btn btn-success"
+                            onclick="return confirm('Are you sure you want to unlock this account?');">
+
+                        @Ui.T("Unlock Account")
+
+                    </button>
+                </form>
+            }
+            else
+            {
+                <form asp-controller="Account"
+                      asp-action="Lock"
+                      asp-route-id="@Model.UserId"
+                      method="post"
+                      asp-antiforgery="true">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger"
+                            onclick="return confirm('Are you sure you want to lock this account?');">
+
+                        @Ui.T("Lock Account")
+
+                    </button>
+                </form>
+            }
+
+            <hr class="my-4" />
+
+            <!-- ACTIVATE / DEACTIVATE -->
+
+            <h6 class="fw-bold">
+                @Ui.T("Account Activation")
+            </h6>
+
+            <p class="text-muted">
+                @Ui.T("Deactivating an account disables access without deleting the account or its assigned roles. Activation does not remove an existing lock.")
+            </p>
+
+            @if (isActive)
+            {
+                <form asp-controller="Account"
+                      asp-action="Deactivate"
+                      asp-route-id="@Model.UserId"
+                      method="post"
+                      asp-antiforgery="true">
+
+                    <button type="submit"
+                            class="btn btn-danger"
+                            onclick="return confirm('Are you sure you want to deactivate this account?');">
+
+                        @Ui.T("Deactivate Account")
+
+                    </button>
+                </form>
+            }
+            else
+            {
+                <form asp-controller="Account"
+                      asp-action="Activate"
+                      asp-route-id="@Model.UserId"
+                      method="post"
+                      asp-antiforgery="true">
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            onclick="return confirm('Are you sure you want to activate this account?');">
+
+                        @Ui.T("Activate Account")
+
+                    </button>
+                </form>
+            }
+
+            <hr class="my-4" />
+
+            <!-- RESET PASSWORD -->
+
+            <h6 class="fw-bold">
+                @Ui.T("Password Management")
+            </h6>
+
+            <p class="text-muted">
+                @Ui.T("Administrators can set a new password for a user account. The password is stored as a hash.")
+            </p>
+
+            <a asp-controller="Account"
+               asp-action="ResetPassword"
+               asp-route-id="@Model.UserId"
+               class="btn btn-outline-warning">
+
+                @Ui.T("Reset Password")
+
+            </a>
+
+
+            <div class="alert alert-success mt-3">
+
+                <strong>
+                    @Ui.T("Password Reset Security")
+                </strong>
+
+                <p class="mb-0 mt-2">
+                    @Ui.T("Resetting an account password generates a new Security Stamp and invalidates existing authentication sessions. The user must sign in again using the new password.")
+                </p>
+
+            </div>
+
+
+            <div class="alert alert-warning mt-3 mb-0">
+
+                <strong>
+                    @Ui.T("Administrator Protection:")
+                </strong>
+
+                @Ui.T("The last active Administrator cannot be locked or deactivated.")
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 6. ASSIGNED ROLES -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-light
+                    d-flex flex-wrap
+                    justify-content-between
+                    align-items-center gap-2">
+
+            <h5 class="mb-0">
+                @Ui.T("Assigned Roles")
+            </h5>
+
+            <a asp-controller="Account"
+               asp-action="AssignRole"
+               asp-route-id="@Model.UserId"
+               class="btn btn-primary btn-sm">
+
+                @Ui.T("Assign Role")
+
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (assignedRoles.Count == 0)
+            {
+                <div class="alert alert-info mb-0">
+
+                    @Ui.T("No active roles assigned to this account.")
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered
+                                      table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>@Ui.T("Role ID")</th>
+                                <th>@Ui.T("Role Name")</th>
+                                <th>@Ui.T("Status")</th>
+                                <th>@Ui.T("Assigned At (UTC)")</th>
+                                <th>@Ui.T("Action")</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var role in assignedRoles)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @role.RoleId
+                                    </td>
+
+                                    <td>
+                                        @Ui.T(role.RoleName)
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-success">
+                                            @Ui.T(role.Status)
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @role.AssignedAt.ToString(
+                                        "dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                <a asp-controller="Account"
+                                   asp-action="RevokeRole"
+                                   asp-route-id="@Model.UserId"
+                                   asp-route-assignmentId="@role.AssignmentId"
+                                   class="btn btn-outline-danger btn-sm">
+
+                                    @Ui.T("Revoke")
+
+                                </a>
+                            </td>
+
+                        </tr>
+                                                }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,166 @@
+﻿@using SIMS.Application.Contracts.Accounts
+
+@model EditUserAccountRequest
+
+@{
+    ViewData["Title"] = "Edit Account";
+}
+
+<div class="container mt-4 mb-5">
+
+    <!-- ====================================== -->
+    <!-- 1. PAGE HEADER -->
+    <!-- ====================================== -->
+
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center
+                gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                @Ui.T("Edit Account")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Update the username of an existing system account.")
+            </p>
+        </div>
+
+        <a asp-controller="Account"
+           asp-action="Details"
+           asp-route-id="@Model.UserId"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to Details")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. EDIT ACCOUNT FORM -->
+    <!-- ====================================== -->
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 col-xl-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-light">
+
+                    <h5 class="mb-0 fw-semibold">
+                        @Ui.T("Account Information")
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-controller="Account"
+                          asp-action="Edit"
+                          asp-route-id="@Model.UserId"
+                          method="post"
+                          asp-antiforgery="true">
+
+                        <!-- USER ID -->
+                        <input asp-for="UserId"
+                               type="hidden" />
+
+                        <!-- VALIDATION SUMMARY -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- ACCOUNT ID -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                @Ui.T("User ID")
+                            </label>
+
+                            <input type="text"
+                                   value="@Model.UserId"
+                                   class="form-control bg-light"
+                                   readonly />
+
+                            <div class="form-text">
+                                @Ui.T("User ID cannot be changed.")
+                            </div>
+
+                        </div>
+
+                        <!-- USERNAME -->
+                        <div class="mb-4">
+
+                            <label asp-for="Username"
+                                   class="form-label fw-semibold">
+                                @Ui.T("Username")
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input asp-for="Username"
+                                   class="form-control"
+                                   maxlength="100"
+                                   autocomplete="off"
+                                   placeholder="@(Ui.T("Enter username"))" />
+
+                            <span asp-validation-for="Username"
+                                  class="text-danger">
+                            </span>
+
+                            <div class="form-text">
+                                @Ui.T("Username is required and cannot exceed 100 characters.")
+                            </div>
+
+                        </div>
+
+                        <!-- SECURITY INFORMATION -->
+                        <div class="alert alert-info">
+
+                            <strong>
+                                @Ui.T("Account Security")
+                            </strong>
+
+                            <p class="mb-0 mt-2">
+                                @Ui.T("Editing the username does not change the password, account status, lock status, or assigned roles.")
+                            </p>
+
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="d-flex flex-wrap
+                                    justify-content-end
+                                    gap-2 mt-4">
+
+                            <a asp-controller="Account"
+                               asp-action="Details"
+                               asp-route-id="@Model.UserId"
+                               class="btn btn-outline-secondary">
+                                @Ui.T("Cancel")
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                @Ui.T("Save Changes")
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- 3. CLIENT-SIDE VALIDATION -->
+<!-- ====================================== -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

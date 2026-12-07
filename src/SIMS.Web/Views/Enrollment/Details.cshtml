@@ -1,0 +1,186 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Enrollments
+
+@model EnrollmentDto
+
+@{
+    ViewData["Title"] = "Enrollment Details";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        EnrollmentPermissions.Manage);
+
+    var students =
+        (IEnumerable<SelectListItem>?)ViewBag.Students
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var sections =
+        (IEnumerable<SelectListItem>?)ViewBag.Sections
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var studentName = students
+        .FirstOrDefault(x =>
+            x.Value == Model.StudentId.ToString())
+        ?.Text ?? $"{Ui.T("Student")} #{Model.StudentId}";
+
+    var sectionName = sections
+        .FirstOrDefault(x =>
+            x.Value == Model.SectionId.ToString())
+        ?.Text ?? $"{Ui.T("Section")} #{Model.SectionId}";
+
+    var canUpdate =
+        canManage &&
+        Model.RegistrationStatus == "Registered";
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container py-4 sims-ops-page sims-ops-enrollment">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+
+        <h2 class="sims-ops-title fw-bold">
+            @Ui.T("Enrollment Details")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("View student enrollment information.")
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm border-0 sims-ops-card">
+
+        <div class="card-header bg-white py-3 sims-ops-card-header">
+
+            <h5 class="mb-0">
+                Enrollment #@Model.EnrollmentId
+            </h5>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <!-- Enrollment ID -->
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        @Ui.T("Enrollment ID")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.EnrollmentId
+                    </div>
+
+                </div>
+
+                <!-- Student -->
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        @Ui.T("Student")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @studentName
+                    </div>
+
+                </div>
+
+                <!-- Course Section -->
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        Course Section
+                    </div>
+
+                    <div class="fw-semibold">
+                        @sectionName
+                    </div>
+
+                </div>
+
+                <!-- Registered At -->
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        @Ui.T("Registration Date")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.RegisteredAt.ToString(
+                        "dd/MM/yyyy HH:mm:ss")
+                    </div>
+
+                </div>
+
+                <!-- Status -->
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        @Ui.T("Registration Status")
+                    </div>
+
+                    <div class="mt-1">
+
+                        @if (Model.RegistrationStatus == "Registered")
+                        {
+                            <span class="badge bg-primary">
+                                @Ui.T("Registered")
+                            </span>
+                        }
+                        else if (Model.RegistrationStatus == "Completed")
+                        {
+                            <span class="badge bg-success">
+                                @Ui.T("Completed")
+                            </span>
+                        }
+                        else if (Model.RegistrationStatus == "Cancelled")
+                        {
+                            <span class="badge bg-secondary">
+                                @Ui.T("Cancelled")
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-dark">
+                                @Ui.T(Model.RegistrationStatus)
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex gap-2">
+
+                <a asp-controller="Enrollment"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    @Ui.T("Back to List")
+                </a>
+
+                @if (canUpdate)
+                {
+                    <a asp-controller="Enrollment"
+                       asp-action="UpdateStatus"
+                       asp-route-id="@Model.EnrollmentId"
+                       class="btn btn-primary">
+                        @Ui.T("Update Status")
+                    </a>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

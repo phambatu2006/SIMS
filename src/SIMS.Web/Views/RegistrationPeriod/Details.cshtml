@@ -1,0 +1,220 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.RegistrationPeriods
+
+@model RegistrationPeriodDto
+
+@{
+    ViewData["Title"] = "Registration Period Details";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        RegistrationPeriodPermissions.Manage);
+
+    var semesters =
+        (IEnumerable<SelectListItem>?)ViewBag.Semesters
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var semesterName = semesters
+        .FirstOrDefault(x =>
+            x.Value == Model.SemesterId.ToString())
+        ?.Text ?? $"{Ui.T("Semester")} #{Model.SemesterId}";
+
+    var canEdit = canManage && Model.Status == "Planned";
+
+    var canChangeStatus =
+        canManage && Model.Status != "Closed";
+
+    var now = DateTime.UtcNow.AddHours(7);
+
+    var isWithinTime =
+        now >= Model.StartAt && now <= Model.EndAt;
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                @Ui.T("Registration Period Details")
+            </h2>
+            <p class="text-muted mb-0">
+                @Ui.T("View registration schedule and status.")
+            </p>
+        </div>
+
+        <a asp-controller="RegistrationPeriod"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to List")
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-warning" role="alert">
+            @Ui.T(TempData["ErrorMessage"]?.ToString())
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">
+                @Model.PeriodName
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Registration Period ID")
+                    </div>
+                    <div class="fw-semibold">
+                        @Model.RegistrationPeriodId
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Semester")
+                    </div>
+                    <div class="fw-semibold">
+                        @semesterName
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Start Date")
+                    </div>
+                    <div class="fw-semibold">
+                        @Model.StartAt.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("End Date")
+                    </div>
+                    <div class="fw-semibold">
+                        @Model.EndAt.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Status")
+                    </div>
+                    <div class="mt-1">
+
+                        @switch (Model.Status)
+                        {
+                            case "Planned":
+                                <span class="badge bg-secondary">
+                                    @Ui.T("Planned")
+                                </span>
+                                break;
+
+                            case "Open":
+                                <span class="badge bg-success">
+                                    @Ui.T("Open")
+                                </span>
+                                break;
+
+                            case "Closed":
+                                <span class="badge bg-danger">
+                                    @Ui.T("Closed")
+                                </span>
+                                break;
+
+                            default:
+                                <span class="badge bg-light text-dark">
+                                    @Ui.T(Model.Status)
+                                </span>
+                                break;
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Current Time Window")
+                    </div>
+
+                    @if (isWithinTime)
+                    {
+                        <span class="badge bg-info text-dark">
+                            @Ui.T("Within Scheduled Time")
+                        </span>
+                    }
+                    else if (now < Model.StartAt)
+                    {
+                        <span class="badge bg-secondary">
+                            @Ui.T("Upcoming")
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-dark">
+                            @Ui.T("Time Ended")
+                        </span>
+                    }
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="alert alert-light border">
+                <strong>@Ui.T("Registration Rules")</strong>
+                <p class="text-muted mb-0 mt-2">
+                    @Ui.T("A registration period must have status Open and be within its scheduled time window before students can register.")
+                </p>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+
+                @if (canEdit)
+                {
+                    <a asp-controller="RegistrationPeriod"
+                       asp-action="Edit"
+                       asp-route-id="@Model.RegistrationPeriodId"
+                       class="btn btn-primary">
+                        @Ui.T("Edit Period")
+                    </a>
+                }
+
+                @if (canChangeStatus)
+                {
+                    <a asp-controller="RegistrationPeriod"
+                       asp-action="ChangeStatus"
+                       asp-route-id="@Model.RegistrationPeriodId"
+                       class="btn btn-outline-success">
+                        @Ui.T("Change Status")
+                    </a>
+                }
+
+                <a asp-controller="RegistrationPeriod"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    @Ui.T("Back to List")
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>

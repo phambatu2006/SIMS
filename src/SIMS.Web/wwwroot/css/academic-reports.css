@@ -1,0 +1,92 @@
+.sims-report {
+    display: grid;
+    gap: 1rem;
+    margin-inline: auto;
+    padding-block: .75rem 2rem;
+}
+
+.sims-report-panel {
+    min-width: 0;
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    border: 1px solid var(--sims-border);
+    border-radius: var(--sims-radius-card);
+    background: var(--sims-surface);
+    box-shadow: var(--sims-shadow-card);
+}
+
+.sims-report-header, .sims-report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.sims-report-header {
+    justify-content: space-between;
+}
+
+.sims-report-header h1 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+}
+
+.sims-report-header p, .sims-report-note, .sims-report-metrics dt {
+    margin: 0;
+    color: var(--sims-muted);
+}
+
+.sims-report-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.sims-report-metrics dd {
+    margin: .25rem 0 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.sims-report-panel h2 {
+    font-size: 1.3rem;
+    margin-bottom: .8rem;
+}
+
+.sims-report .sims-report-table {
+    margin: 0;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--sims-ink);
+    --bs-table-border-color: var(--sims-border);
+}
+
+.sims-report-table :is(td, th) {
+    vertical-align: middle;
+}
+
+.sims-report-measure {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(3rem, 10rem);
+    gap: .4rem;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.sims-report-meter {
+    width: 100%;
+    height: .65rem;
+    accent-color: var(--sims-teal-ink);
+}
+
+.sims-report-meter::-webkit-meter-bar {
+    background: var(--sims-surface-muted);
+    border: 1px solid var(--sims-border);
+}
+
+.sims-report-meter::-webkit-meter-optimum-value {
+    background: var(--sims-teal-ink);
+}
+
+.sims-report-meter-score::-webkit-meter-optimum-value {
+    background: light-dark(#467394, #8cc3e3);
+}

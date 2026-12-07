@@ -1,0 +1,46 @@
+﻿@model SIMS.Application.Contracts.Schedules.ManageClassScheduleRequest
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var sectionOptions = ViewBag.SectionOptions as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var dayOptions = new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+}
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<input asp-for="ScheduleId" type="hidden" />
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="SectionId" class="form-label">@Ui.T("Course section")</label>
+        <select asp-for="SectionId" asp-items="sectionOptions" class="form-select">
+            <option value="0">@Ui.T("Select a section")</option>
+        </select>
+        <span asp-validation-for="SectionId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DayOfWeek" class="form-label">@Ui.T("Day of week")</label>
+        <select asp-for="DayOfWeek" class="form-select">
+            @for (int day = 0; day < 7; day++)
+            {
+                <option value="@day">@dayOptions[day]</option>
+            }
+        </select>
+        <span asp-validation-for="DayOfWeek" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="StartTime" class="form-label">@Ui.T("Start time")</label>
+        <input asp-for="StartTime" type="time" asp-format="{0:HH:mm}" step="60" class="form-control" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="EndTime" class="form-label">@Ui.T("End time")</label>
+        <input asp-for="EndTime" type="time" asp-format="{0:HH:mm}" step="60" class="form-control" />
+        <span asp-validation-for="EndTime" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Room" class="form-label">@Ui.T("Room")</label>
+        <input asp-for="Room" maxlength="50" class="form-control" placeholder="@(Ui.T("e.g. A101"))" />
+        <span asp-validation-for="Room" class="text-danger"></span>
+    </div>
+</div>
+<div class="d-flex flex-wrap gap-2 mt-4">
+    <button type="submit" class="btn btn-primary">@Ui.T("Save schedule")</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">@Ui.T("Back to schedules")</a>
+</div>

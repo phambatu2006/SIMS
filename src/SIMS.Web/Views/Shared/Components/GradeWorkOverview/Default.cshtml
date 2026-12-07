@@ -1,0 +1,108 @@
+@model SIMS.Web.ViewComponents.GradeWorkOverviewModel
+@{
+    var title = Model.IsStaff ? "Grade sheets awaiting publication" : "Grade sheets to update";
+    var emptyMessage = Model.IsStaff ? "No approved grade sheets are awaiting publication." : "There are no draft or returned grade sheets for your assigned sections.";
+}
+<div class="sims-dashboard-panels">
+    @if (Model.CanViewGrades)
+    {
+        <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-grade-work">
+            <div class="sims-dashboard-heading">
+                <h2 id="overview-grade-work">@Ui.T(title)</h2>
+                <a class="btn btn-outline-primary btn-sm" asp-controller="Grade" asp-action="Index">@Ui.T("Grade Management")</a>
+            </div>
+            @if (Model.Rows.Count == 0)
+            {
+                <p class="sims-dashboard-empty">@Ui.T(emptyMessage)</p>
+            }
+            else
+            {
+                <ul class="sims-dashboard-list sims-dashboard-review-list">
+                    @foreach (var sheet in Model.Rows)
+                    {
+                        <li>
+                            <div><strong>@sheet.SectionCode</strong><span>@Ui.T("Sheet") #@sheet.GradeSheetId</span></div>
+                            <span class="sims-dashboard-status" data-status="@sheet.Status">@Ui.T(sheet.Status)</span>
+                            @if (Model.IsStaff)
+                            {
+                                <a class="btn btn-outline-primary btn-sm" asp-controller="GradePublishing" asp-action="Confirm"
+                                   asp-route-id="@sheet.GradeSheetId" aria-label="@(Ui.Format("Review publication for grade sheet {0}", sheet.GradeSheetId))">@Ui.T("Publish")</a>
+                            }
+                            else if (Model.CanEdit)
+                            {
+                                <a class="btn btn-outline-primary btn-sm" asp-controller="GradeScore" asp-action="Index"
+                                   asp-route-gradeSheetId="@sheet.GradeSheetId" aria-label="@(Ui.Format("Enter scores for grade sheet {0}", sheet.GradeSheetId))">@Ui.T("Enter scores")</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-outline-primary btn-sm" asp-controller="Grade" asp-action="Details"
+                                   asp-route-id="@sheet.GradeSheetId" aria-label="@(Ui.Format("View grade sheet {0}", sheet.GradeSheetId))">@Ui.T("View")</a>
+                            }
+                        </li>
+                    }
+                </ul>
+                @if (Model.QueueCount > Model.Rows.Count)
+                {
+                    <p class="sims-dashboard-note">@Ui.Format("Showing {0} of {1} grade sheets.", Model.Rows.Count, Model.QueueCount)</p>
+                }
+            }
+        </section>
+    }
+    @if (Model.IsStaff)
+    {
+        <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-academic-operations">
+            <h2 id="overview-academic-operations">@Ui.T("Academic operations")</h2>
+            @if (Model.CanViewGrades)
+            {
+                <dl class="sims-dashboard-metrics">
+                    <div><dt>@Ui.T("Awaiting publication")</dt><dd>@Model.QueueCount</dd></div>
+                </dl>
+            }
+            @if (Model.CanSeePeriods)
+            {
+                <h3 class="sims-dashboard-subheading">@Ui.T("Open registration periods")</h3>
+                @if (Model.ActivePeriods.Count == 0)
+                {
+                    <p class="sims-dashboard-empty">@Ui.T("No registration periods are open right now.")</p>
+                }
+                else
+                {
+                    <ul class="sims-dashboard-list">
+                        @foreach (var period in Model.ActivePeriods)
+                        {
+                            <li>
+                                <div><strong>@period.PeriodName</strong><span>@Ui.T("Closes") @period.EndAt.ToString("dd MMM yyyy, HH:mm", System.Globalization.CultureInfo.CurrentUICulture)</span></div>
+                                <a class="btn btn-outline-primary btn-sm" asp-controller="RegistrationPeriod" asp-action="Details"
+                                   asp-route-id="@period.RegistrationPeriodId" aria-label="@(Ui.Format("View registration period {0}", period.PeriodName))">@Ui.T("View")</a>
+                            </li>
+                        }
+                    </ul>
+                }
+            }
+            @if (Model.CanSeePeriods || Model.CanSeeSchedule)
+            {
+                <div class="sims-dashboard-links">
+                    @if (Model.CanSeePeriods)
+                    {
+                        <a asp-controller="RegistrationPeriod" asp-action="Index">@Ui.T("Registration Periods")</a>
+                    }
+                    @if (Model.CanSeeSchedule)
+                    {
+                        <a asp-controller="ClassSchedule" asp-action="Index">@Ui.T("Class Schedules")</a>
+                    }
+                </div>
+            }
+        </section>
+    }
+    else
+    {
+        <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-teaching-summary">
+            <h2 id="overview-teaching-summary">@Ui.T("My grading summary")</h2>
+            <dl class="sims-dashboard-metrics">
+                <div><dt>@Ui.T("Draft")</dt><dd>@Model.DraftCount</dd></div>
+                <div><dt>@Ui.T("Returned")</dt><dd>@Model.ReturnedCount</dd></div>
+                <div><dt>@Ui.T("Submitted")</dt><dd>@Model.SubmittedCount</dd></div>
+            </dl>
+        </section>
+    }
+</div>

@@ -1,0 +1,145 @@
+﻿@model SIMS.Application.Contracts.Students.StudentDto
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<link rel="stylesheet" href="~/css/student-management.css" asp-append-version="true" />
+
+<div class="container sims-student-page sims-student-details">
+
+    <!-- Page Header -->
+    <div class="mb-4 sims-student-heading">
+        <h2 class="mb-1">@Ui.T("Student Details")</h2>
+
+        <p class="text-muted">
+            @Ui.T("View detailed information about the selected student.")
+        </p>
+    </div>
+
+    <!-- Student Information Card -->
+    <div class="card shadow-sm sims-student-panel">
+
+        <div class="card-header bg-white sims-student-panel-header">
+            <h5 class="mb-0">
+                @Ui.T("Student Information")
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Student ID")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.StudentId
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Student Code")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.StudentCode
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Full Name")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.FullName
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Email")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.Email
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Phone")
+                </div>
+
+                <div class="col-md-8">
+                    @(string.IsNullOrWhiteSpace(Model.Phone)
+                                        ? "N/A"
+                                        : Model.Phone)
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Class ID")
+                </div>
+
+                <div class="col-md-8">
+                    @Model.ClassId
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-md-4 fw-bold">
+                    @Ui.T("Status")
+                </div>
+
+                <div class="col-md-8">
+
+                    @if (Model.Status == "Active")
+                    {
+                        <span class="badge bg-success sims-student-status">
+                            @Ui.T("Active")
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary sims-student-status">
+                            @Ui.T(Model.Status)
+                        </span>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer bg-white sims-student-panel-footer">
+
+            <a asp-controller="Student"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+
+                @Ui.T("Back to Student List")
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

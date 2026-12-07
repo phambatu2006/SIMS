@@ -1,0 +1,169 @@
+@model SIMS.Web.Models.MyTimetableViewModel
+@using System.Linq
+@{
+    ViewData["Title"] = "My Timetable";
+
+    // ClassSchedule uses the .NET convention: Sunday = 0, Monday = 1, ..., Saturday = 6.
+    var weekdays = new (byte Number, string Name, string ShortName)[]
+    {
+        (1, "Monday", "MON"), (2, "Tuesday", "TUE"), (3, "Wednesday", "WED"),
+        (4, "Thursday", "THU"), (5, "Friday", "FRI"), (6, "Saturday", "SAT"),
+        (0, "Sunday", "SUN")
+    };
+    var meetings = Model.Meetings
+        .OrderBy(m => m.DayOfWeek)
+        .ThenBy(m => m.StartTime)
+        .ThenBy(m => m.EndTime)
+        .ToList();
+
+    // Display a full hour grid while adapting to early or late scheduled meetings.
+    var firstHour = meetings.Count == 0 ? 7 : Math.Min(7, meetings.Min(m => m.StartTime.Hour));
+    var lastHour = meetings.Count == 0 ? 19 : Math.Max(19, meetings.Max(m => m.EndTime.Hour + (m.EndTime.Minute > 0 ? 1 : 0)));
+    var durationMinutes = (lastHour - firstHour) * 60;
+    var hourLabels = Enumerable.Range(firstHour, lastHour - firstHour + 1).ToArray();
+    var conflicted = new HashSet<SIMS.Web.Models.MyTimetableMeetingRow>();
+    foreach (var day in weekdays)
+    {
+        var byDay = meetings.Where(m => m.DayOfWeek == day.Number).ToList();
+        for (var i = 0; i < byDay.Count; i++)
+        {
+            for (var j = i + 1; j < byDay.Count; j++)
+            {
+                if (byDay[i].StartTime < byDay[j].EndTime && byDay[j].StartTime < byDay[i].EndTime)
+                {
+                    conflicted.Add(byDay[i]);
+                    conflicted.Add(byDay[j]);
+                }
+            }
+        }
+    }
+    var hasConflicts = conflicted.Count > 0;
+}
+<link rel="stylesheet" href="~/css/my-timetable.css" asp-append-version="true" />
+<section class="tt-page" id="tt-content" aria-labelledby="timetable-title">
+    <header class="tt-heading">
+        <div>
+            <p class="tt-eyebrow">@Ui.T("STUDENT WORKSPACE / ACADEMICS")</p>
+            <h1 id="timetable-title">@Ui.T("My Timetable")</h1>
+            <p class="tt-description">@Ui.T("Your weekly class times from registered course sections.")</p>
+        </div>
+        <a class="tt-link" asp-controller="MyRegistration" asp-action="Index">@Ui.T("Course Registration") <span aria-hidden="true">↗</span></a>
+    </header>
+
+    @if (!Model.IsLinked)
+    {
+        <div class="tt-notice" role="status">@Ui.T("Your account is not linked to a student record. Please contact the administrator.")</div>
+    }
+    else
+    {
+        <div class="tt-summary" aria-label="@(Ui.T("Timetable summary"))">
+            <div class="tt-summary-item"><span class="tt-summary-label">@Ui.T("STUDENT")</span><strong>@Model.StudentName</strong><small>@Model.StudentCode</small></div>
+            <div class="tt-summary-item"><span class="tt-summary-label">@Ui.T("REGISTERED SECTIONS")</span><strong>@Model.EnrolledSectionCount</strong></div>
+            <div class="tt-summary-item"><span class="tt-summary-label">@Ui.T("WEEKLY CLASSES")</span><strong>@meetings.Count</strong></div>
+            <div class="tt-summary-item"><span class="tt-summary-label">@Ui.T("SCHEDULE STATUS")</span><strong class="@(hasConflicts ? "tt-alert-text" : "tt-positive-text")">@(hasConflicts ? Ui.T("Needs review") : Ui.T("No overlaps"))</strong></div>
+        </div>
+
+        @if (Model.EnrolledSectionCount == 0)
+        {
+            <div class="tt-notice" role="status">@Ui.T("You have no registered course sections. Open Course Registration to enroll.")</div>
+        }
+        else
+        {
+            @if (meetings.Count == 0)
+            {
+                <div class="tt-notice" role="status">@Ui.T("Your registered course sections do not have scheduled meeting times yet. Please contact the academic office.")</div>
+            }
+            else
+            {
+                @if (hasConflicts)
+                {
+                    <div class="tt-conflict-notice" role="alert">
+                        <strong>@Ui.T("Potential timetable overlap")</strong>
+                        <span>@Ui.T("Two or more scheduled classes overlap. Please contact the academic office to resolve this.")</span>
+                    </div>
+                }
+                <section class="tt-panel" aria-labelledby="tt-week-title">
+                    <div class="tt-panel-heading">
+                        <div>
+                            <h2 id="tt-week-title">@Ui.T("Weekly schedule")</h2>
+                            <p>@Ui.T("Recurring class meetings · Times shown as stored in SIMS")</p>
+                        </div>
+                        <span class="tt-panel-pill">@Ui.T("Monday – Sunday")</span>
+                    </div>
+                    <div class="tt-scroll" tabindex="0" role="region" aria-label="@(Ui.T("Scrollable weekly timetable"))">
+                        <div class="tt-calendar" style="--tt-hours:@(lastHour - firstHour);">
+                            <div class="tt-corner" aria-hidden="true">@Ui.T("TIME")</div>
+                            @foreach (var day in weekdays)
+                            {
+                                <div class="tt-day-header"><strong>@Ui.T(day.ShortName)</strong><span>@Ui.T(day.Name)</span></div>
+                            }
+                            <div class="tt-time-rail" aria-hidden="true">
+                                @foreach (var hour in hourLabels)
+                                {
+                                    <span class="tt-time-label" style="top:@(((hour - firstHour) * 100.0 / (lastHour - firstHour)).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture))%">@hour.ToString("00"):00</span>
+                                }
+                            </div>
+                            @foreach (var day in weekdays)
+                            {
+                                var dayMeetings = meetings.Where(m => m.DayOfWeek == day.Number).ToList();
+                                <div class="tt-day-column" aria-label="@day.Name">
+                                    @foreach (var meeting in dayMeetings)
+                                    {
+                                        var startMinutes = meeting.StartTime.Hour * 60 + meeting.StartTime.Minute;
+                                        var endMinutes = meeting.EndTime.Hour * 60 + meeting.EndTime.Minute;
+                                        var top = (startMinutes - firstHour * 60) * 100.0 / durationMinutes;
+                                        var height = Math.Max(0, endMinutes - startMinutes) * 100.0 / durationMinutes;
+                                        var isOverlap = conflicted.Contains(meeting);
+                                        var timeRange = $"{meeting.StartTime:HH:mm}–{meeting.EndTime:HH:mm}";
+                                        var description = $"{meeting.CourseName}, {day.Name}, {timeRange}, room {meeting.Room}" + (isOverlap ? ", overlapping class" : "");
+                                        var eventStyle = $"top:{top.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)}%;height:{height.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)}%;";
+                                        <article class="tt-event @(isOverlap ? "tt-event-conflict" : "")" style="@eventStyle" aria-label="@description">
+                                            <span class="tt-event-time">@meeting.StartTime.ToString("HH:mm") – @meeting.EndTime.ToString("HH:mm")</span>
+                                            <strong>@meeting.CourseName</strong>
+                                            <span>@meeting.CourseCode · @meeting.SectionCode</span>
+                                            <span class="tt-event-room">@Ui.T("Room") @meeting.Room</span>
+                                            @if (isOverlap)
+                                            {
+                                                <span class="tt-event-warning">@Ui.T("Schedule overlap")</span>
+                                            }
+                                        </article>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </section>
+                <section class="tt-list-panel" aria-labelledby="tt-list-heading">
+                    <div class="tt-panel-heading">
+                        <div><h2 id="tt-list-heading">@Ui.T("Class list")</h2><p>@Ui.T("Readable details for every weekly meeting.")</p></div>
+                    </div>
+                    <div class="tt-meeting-list">
+                        @foreach (var day in weekdays)
+                        {
+                            var dayMeetings = meetings.Where(m => m.DayOfWeek == day.Number).ToList();
+                            if (dayMeetings.Count > 0)
+                            {
+                                <div class="tt-meeting-day">
+                                    <h3>@Ui.T(day.Name)</h3>
+                                    @foreach (var meeting in dayMeetings)
+                                    {
+                                        <div class="tt-meeting-row">
+                                            <span class="tt-meeting-time">@meeting.StartTime.ToString("HH:mm") – @meeting.EndTime.ToString("HH:mm")</span>
+                                            <div><strong>@meeting.CourseName</strong><small>@meeting.CourseCode · @meeting.SectionCode</small></div>
+                                            <span class="tt-meeting-room">@Ui.T("Room") @meeting.Room</span>
+                                            @if (conflicted.Contains(meeting))
+                                            {
+                                                <span class="tt-list-warning">@Ui.T("Overlap")</span>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </section>
+                <p class="tt-footnote">@Ui.T("This is a recurring weekly schedule. Semester-specific dates, holidays, and one-off changes are not included. Overlaps are informational warnings, not changes to enrollment.")</p>
+            }
+        }
+    }
+</section>

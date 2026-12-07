@@ -1,0 +1,54 @@
+@model IReadOnlyList<SIMS.Application.Contracts.AdministrativeClasses.AdministrativeClassDirectoryRow>
+
+@{
+    ViewData["Title"] = "Administrative Classes";
+}
+
+<div class="container py-4">
+    <header class="mb-4">
+        <h1 class="h2 fw-bold mb-1">@Ui.T("Administrative Classes")</h1>
+        <p class="text-muted mb-0">@Ui.T("Find the major, faculty and students linked to each administrative class.")</p>
+    </header>
+
+    <div class="card shadow-sm">
+        @if (Model.Count == 0)
+        {
+            <p class="text-muted text-center m-0 p-4">@Ui.T("No administrative classes found.")</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">@Ui.T("Class Name")</th>
+                            <th scope="col">@Ui.T("Major")</th>
+                            <th scope="col">@Ui.T("Faculty")</th>
+                            <th scope="col" class="text-end">@Ui.T("Student Count")</th>
+                            <th scope="col"><span class="visually-hidden">@Ui.T("Actions")</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <th scope="row">
+                                    @item.ClassName
+                                    <small class="d-block text-muted fw-normal">@Ui.T("Class ID") @item.ClassId</small>
+                                </th>
+                                <td>@item.MajorName</td>
+                                <td>@item.FacultyName</td>
+                                <td class="text-end">@item.StudentCount</td>
+                                <td class="text-end">
+                                    <a class="btn btn-outline-primary btn-sm text-nowrap"
+                                       asp-controller="Student" asp-action="Search" asp-route-classId="@item.ClassId"
+                                       aria-label="@Ui.Format("View students in {0}", item.ClassName)">@Ui.T("View students")</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

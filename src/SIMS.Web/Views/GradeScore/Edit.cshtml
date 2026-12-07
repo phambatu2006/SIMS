@@ -1,0 +1,150 @@
+﻿@using System
+@using System.Globalization
+@using SIMS.Application.Contracts.Grades
+
+@model UpdateGradeEntryScoreRequest
+
+@{
+    ViewData["Title"] = "Enter / Update Grade Score";
+    var entry = ViewData["GradeEntry"] as GradeEntryDto;
+
+    var expectedScore =
+        Model.ExpectedScore?.ToString(
+            CultureInfo.InvariantCulture);
+
+    var expectedUpdatedAt =
+        Model.ExpectedUpdatedAt?.ToString(
+            "O",
+            CultureInfo.InvariantCulture);
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">
+            @Ui.T("Enter / Update Score")
+        </h2>
+
+        <p class="text-muted mb-0">
+            Grade Entry #@Model.GradeEntryId
+        </p>
+        @if (entry is not null)
+        {
+            <dl class="row mt-3 mb-0">
+                <dt class="col-sm-3">@Ui.T("Student")</dt>
+                <dd class="col-sm-9">@(entry.Display is { } display ? $"{display.StudentName} ({display.StudentCode})" : $"{Ui.T("Enrollment")} #{entry.EnrollmentId}")</dd>
+                <dt class="col-sm-3">@Ui.T("Grade component")</dt>
+                <dd class="col-sm-9">@(entry.Display?.ComponentName ?? $"{Ui.T("Component")} #{entry.ComponentId}")</dd>
+            </dl>
+        }
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <form asp-controller="GradeScore"
+                  asp-action="Edit"
+                  asp-route-id="@Model.GradeEntryId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- GRADE ENTRY ID -->
+
+                <input type="hidden"
+                       asp-for="GradeEntryId" />
+
+                <!-- OPTIMISTIC CONCURRENCY SNAPSHOT -->
+
+                <input type="hidden"
+                       name="ExpectedScore"
+                       value="@expectedScore" />
+
+                <input type="hidden"
+                       name="ExpectedUpdatedAt"
+                       value="@expectedUpdatedAt" />
+
+                <input type="hidden"
+                       name="HasExpectedSnapshot"
+                       value="true" />
+
+                <!-- VALIDATION ERRORS -->
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <!-- SCORE -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Score"
+                           class="form-label fw-semibold">
+                        @Ui.T("Score (0 - 10)")
+                    </label>
+
+                    <input asp-for="Score"
+                           type="number"
+                           min="0"
+                           max="10"
+                           step="0.01"
+                           required
+                           class="form-control"
+                           placeholder="@(Ui.T("Enter score"))" />
+
+                    <span asp-validation-for="Score"
+                          class="text-danger small">
+                    </span>
+                </div>
+
+                <!-- REASON -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Reason"
+                           class="form-label fw-semibold">
+                        @Ui.T("Reason for update")
+                    </label>
+
+                    <textarea asp-for="Reason"
+                              rows="4"
+                              maxlength="600"
+                              required
+                              class="form-control"
+                              placeholder="@(Ui.T("Explain why this score is being entered or updated"))"></textarea>
+
+                    <span asp-validation-for="Reason"
+                          class="text-danger small">
+                    </span>
+                </div>
+
+                <!-- ACTIONS -->
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Save Score")
+                    </button>
+
+                    @if (entry is not null)
+                    {
+                        <a asp-controller="GradeScore" asp-action="Index" asp-route-gradeSheetId="@entry.GradeSheetId"
+                           class="btn btn-outline-secondary">@Ui.T("Cancel")</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Grade" asp-action="Index" class="btn btn-outline-secondary">@Ui.T("Cancel")</a>
+                    }
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4" role="note">
+        @Ui.T("If another user changes this score before you save, the system will reject the update. Reload the page to get the latest values.")
+    </div>
+
+</div>

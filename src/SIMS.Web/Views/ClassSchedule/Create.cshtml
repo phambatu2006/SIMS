@@ -1,0 +1,17 @@
+﻿@model SIMS.Application.Contracts.Schedules.ManageClassScheduleRequest
+@{
+    ViewData["Title"] = "Add Class Schedule";
+}
+<link rel="stylesheet" href="~/css/class-schedule.css" asp-append-version="true" />
+<div class="halvo-schedule container py-4">
+    <div class="schedule-header"><h1>@Ui.T("Add Class Schedule")</h1><p>@Ui.T("Set a weekly class meeting and room.")</p></div>
+    <div class="schedule-card p-4">
+        <form asp-controller="ClassSchedule" asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <partial name="_Form" model="Model" />
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

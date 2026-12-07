@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center p-5">
+
+                    <!-- Access Denied Icon -->
+                    <div class="mb-4">
+                        <div class="display-1 text-danger">
+                            &#9888;
+                        </div>
+                    </div>
+
+                    <!-- Error Title -->
+                    <h2 class="fw-bold text-danger mb-3">
+                        @Ui.T("Access Denied")
+                    </h2>
+
+                    <!-- Error Message -->
+                    <p class="text-muted mb-3">
+                        @Ui.T("You do not have permission to access this page or perform the requested action.")
+                    </p>
+
+                    <p class="text-muted mb-4">
+                        @Ui.T("If you believe you should have access, please contact your system administrator.")
+                    </p>
+
+                    <!-- Navigation -->
+                    <div class="d-flex justify-content-center
+                                flex-wrap gap-2">
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            @Ui.T("Back to Home")
+                        </a>
+
+                        <a asp-controller="Student"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            @Ui.T("Student List")
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white
+                            text-center py-3">
+
+                    <small class="text-muted">
+                        @Ui.T("Student Information Management System")
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,513 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Common
+@using SIMS.Application.Contracts.Students
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@model PaginatedList<StudentDto>
+
+@{
+    ViewData["Title"] = "Student Management";
+
+    // ==========================================
+    // Search and Filter State
+    // ==========================================
+
+    var searchRequest =
+        ViewBag.SearchRequest as StudentSearchRequest
+        ?? new StudentSearchRequest();
+
+    var classOptions =
+        ViewBag.ClassOptions as IEnumerable<SelectListItem>
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var hasFilters =
+        !string.IsNullOrWhiteSpace(searchRequest.Keyword)
+        || searchRequest.ClassId.HasValue
+        || !string.IsNullOrWhiteSpace(searchRequest.Status);
+
+    var totalStudents = Model.TotalCount;
+    var pageAction = string.Equals(
+        ViewContext.RouteData.Values["action"]?.ToString(), "Search", StringComparison.OrdinalIgnoreCase)
+        ? "Search"
+        : "Index";
+
+    var canManageStudents = User.HasClaim(
+        "Permission",
+        StudentPermissions.Update);
+}
+
+<link rel="stylesheet" href="~/css/student-management.css" asp-append-version="true" />
+
+<div class="container sims-student-page sims-student-index">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center
+                gap-3 mb-4 sims-student-heading">
+
+        <div>
+            <h2 class="mb-1">
+                @Ui.T("Student Management")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("View, search and manage student information.")
+            </p>
+        </div>
+
+        @if (User.HasClaim(
+                "Permission",
+                StudentPermissions.Create))
+        {
+            <a asp-controller="Student"
+               asp-action="Create"
+               class="btn btn-primary sims-student-primary">
+                @Ui.T("Add Student")
+            </a>
+        }
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Search & Filter Card -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm mb-4 sims-student-panel">
+
+        <div class="card-header bg-white sims-student-panel-header">
+
+            <h5 class="mb-0">
+                @Ui.T("Search & Filter Students")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Student"
+                  asp-action="Search"
+                  method="get">
+
+                <!-- Validation Summary -->
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- ====================== -->
+                    <!-- 3. Search Keyword -->
+                    <!-- ====================== -->
+
+                    <div class="col-md-6">
+
+                        <label for="Keyword"
+                               class="form-label">
+                            @Ui.T("Search Keyword")
+                        </label>
+
+                        <input id="Keyword"
+                               name="Keyword"
+                               type="text"
+                               class="form-control"
+                               value="@searchRequest.Keyword"
+                               maxlength="150"
+                               placeholder="@(Ui.T("Student code, name or email"))" />
+
+                        <div class="form-text">
+                            @Ui.T("Search by student code, full name or email.")
+                        </div>
+
+                    </div>
+
+                    <!-- ====================== -->
+                    <!-- 4. Class Filter -->
+                    <!-- ====================== -->
+
+                    <div class="col-md-3">
+
+                        <label for="ClassId"
+                               class="form-label">
+                            @Ui.T("Administrative Class")
+                        </label>
+
+                        <select id="ClassId"
+                                name="ClassId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Classes")
+                            </option>
+
+                            @foreach (var item in classOptions)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(searchRequest.ClassId?.ToString() == item.Value)">
+                                    @item.Text
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- ====================== -->
+                    <!-- 5. Status Filter -->
+                    <!-- ====================== -->
+
+                    <div class="col-md-3">
+
+                        <label for="Status"
+                               class="form-label">
+                            @Ui.T("Student Status")
+                        </label>
+
+                        <select id="Status"
+                                name="Status"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Statuses")
+                            </option>
+
+                            <option value="Active"
+                                    selected="@(searchRequest.Status == "Active")">
+                                @Ui.T("Active")
+                            </option>
+
+                            <option value="Inactive"
+                                    selected="@(searchRequest.Status == "Inactive")">
+                                @Ui.T("Inactive")
+                            </option>
+
+                            <option value="Suspended"
+                                    selected="@(searchRequest.Status == "Suspended")">
+                                @Ui.T("Suspended")
+                            </option>
+
+                            <option value="Graduated"
+                                    selected="@(searchRequest.Status == "Graduated")">
+                                @Ui.T("Graduated")
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================== -->
+                <!-- 6. Search Actions -->
+                <!-- ========================== -->
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary sims-student-primary">
+                        @Ui.T("Search")
+                    </button>
+
+                    <a asp-controller="Student"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Reset")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 7. Student List Card -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm sims-student-panel">
+
+        <div class="card-header bg-white sims-student-panel-header">
+
+            <div class="d-flex flex-wrap
+                        justify-content-between
+                        align-items-center gap-2">
+
+                <h5 class="mb-0">
+                    @Ui.T("Student List")
+                </h5>
+
+                <span class="badge sims-student-count">
+                    Total: @totalStudents
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- ============================== -->
+            <!-- 8. Active Filter Information -->
+            <!-- ============================== -->
+            @if (hasFilters)
+            {
+                <div class="alert alert-light border mb-3">
+
+                    <strong>
+                        @Ui.T("Active Filters:")
+                    </strong>
+
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+
+                        @if (!string.IsNullOrWhiteSpace(
+                                            searchRequest.Keyword))
+                        {
+                            <span class="badge bg-secondary sims-student-status">
+                                Keyword: @searchRequest.Keyword
+                            </span>
+                        }
+
+                        @if (searchRequest.ClassId.HasValue)
+                        {
+                            var selectedClass = classOptions
+                            .FirstOrDefault(
+                            c => c.Value ==
+                            searchRequest.ClassId.Value.ToString());
+
+                            <span class="badge bg-secondary sims-student-status">
+                                Class:
+                                @(selectedClass?.Text
+                                                        ?? searchRequest.ClassId.Value.ToString())
+                    </span>
+                                        }
+
+                        @if (!string.IsNullOrWhiteSpace(
+                                            searchRequest.Status))
+                        {
+                            <span class="badge bg-secondary sims-student-status">
+                                Status: @searchRequest.Status
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+            <!-- ============================== -->
+            <!-- 9. Empty Result -->
+            <!-- ============================== -->
+            @if (Model.Items.Count == 0)
+            {
+                if (hasFilters)
+                {
+                    <div class="alert alert-warning mb-0">
+
+                        <strong>
+                            @Ui.T("No matching students found.")
+                        </strong>
+
+                        <p class="mb-2 mt-2">
+                            @Ui.T("No students match the selected search and filter conditions.")
+                        </p>
+
+                        <a asp-controller="Student"
+                           asp-action="Index"
+                           class="btn btn-sm btn-outline-secondary">
+                            @Ui.T("Clear Filters")
+                        </a>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info mb-0">
+                        @Ui.T("No students found.")
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- ========================== -->
+                <!-- 10. Student Table -->
+                <!-- ========================== -->
+
+                <div class="table-responsive">
+
+                    <table class="table sims-student-table
+                                          table-hover align-middle">
+
+                        <thead class="sims-student-table-head">
+
+                            <tr>
+                                <th>@Ui.T("Student Code")</th>
+                                <th>@Ui.T("Full Name")</th>
+                                <th>@Ui.T("Email")</th>
+                                <th>@Ui.T("Phone")</th>
+                                <th>@Ui.T("Class")</th>
+                                <th>@Ui.T("Status")</th>
+                                <th>@Ui.T("Action")</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var student in Model.Items)
+                            {
+                                var studentClass = classOptions
+                                .FirstOrDefault(
+                                c => c.Value ==
+                                student.ClassId.ToString());
+
+                                <tr>
+
+                                    <!-- Student Code -->
+
+                                    <td>
+                                        @student.StudentCode
+                                    </td>
+
+                                    <!-- Full Name -->
+
+                                    <td>
+                                        @student.FullName
+                                    </td>
+
+                                    <!-- Email -->
+
+                                    <td>
+                                        @student.Email
+                                    </td>
+
+                                    <!-- Phone -->
+
+                                    <td>
+                                        @(student.Phone ?? "N/A")
+                                    </td>
+
+                                    <!-- Class -->
+
+                                    <td>
+                                        @(studentClass?.Text
+                                                                        ?? student.ClassId.ToString())
+                            </td>
+
+                                    <!-- Status -->
+
+                                    <td>
+
+                                @if (student.Status == "Active")
+                                        {
+                                            <span class="badge bg-success sims-student-status">
+                                                @Ui.T("Active")
+                                            </span>
+                                        }
+                                        else if (student.Status == "Inactive")
+                                        {
+                                            <span class="badge bg-secondary sims-student-status">
+                                                @Ui.T("Inactive")
+                                            </span>
+                                        }
+                                        else if (student.Status == "Suspended")
+                                        {
+                                            <span class="badge bg-warning text-dark sims-student-status">
+                                                @Ui.T("Suspended")
+                                            </span>
+                                        }
+                                        else if (student.Status == "Graduated")
+                                        {
+                                            <span class="badge bg-info text-dark sims-student-status">
+                                                @Ui.T("Graduated")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary sims-student-status">
+                                                @Ui.T(student.Status)
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- Actions -->
+
+                                    <td>
+
+                                        <div class="d-flex flex-wrap gap-2">
+
+                                            <a asp-controller="Student"
+                                               asp-action="Details"
+                                               asp-route-id="@student.StudentId"
+                                               class="btn btn-sm btn-outline-primary">
+                                                @Ui.T("View Details")
+                                            </a>
+
+                                            @if (canManageStudents)
+                                            {
+                                                <a asp-controller="Student"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@student.StudentId"
+                                                   class="btn btn-sm btn-outline-secondary">
+                                                    @Ui.T("Edit")
+                                                </a>
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3"
+                         aria-label="@Ui.T("Student list pagination")">
+                        <span class="text-muted small">
+                            @Ui.Format("Page {0} of {1}", Model.PageNumber, Model.TotalPages)
+                        </span>
+                        <div class="d-flex flex-wrap gap-2">
+                            @if (Model.HasPreviousPage)
+                            {
+                                <a asp-controller="Student" asp-action="@pageAction"
+                                   asp-route-pageNumber="@(Model.PageNumber - 1)"
+                                   asp-route-keyword="@searchRequest.Keyword"
+                                   asp-route-classId="@searchRequest.ClassId"
+                                   asp-route-status="@searchRequest.Status"
+                                   class="btn btn-sm btn-outline-primary">
+                                    @Ui.T("Previous page")
+                                </a>
+                            }
+                            @if (Model.HasNextPage)
+                            {
+                                <a asp-controller="Student" asp-action="@pageAction"
+                                   asp-route-pageNumber="@(Model.PageNumber + 1)"
+                                   asp-route-keyword="@searchRequest.Keyword"
+                                   asp-route-classId="@searchRequest.ClassId"
+                                   asp-route-status="@searchRequest.Status"
+                                   class="btn btn-sm btn-outline-primary">
+                                    @Ui.T("Next page")
+                                </a>
+                            }
+                        </div>
+                    </nav>
+                }
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,12 @@
+/* Course, Course Section and Enrollment views share the workspace layout. */
+.sims-ops-page { --bs-gutter-x: 1.5rem; }
+.sims-ops-page .sims-ops-title {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 750;
+}
+.sims-ops-page :is(.sims-ops-card-header, .sims-ops-card-footer) {
+    gap: .55rem;
+    flex-wrap: wrap;
+}
+.sims-ops-page .sims-ops-table-wrap .table { margin-bottom: 0; }
+.sims-ops-page .sims-ops-table-wrap td { vertical-align: middle; }

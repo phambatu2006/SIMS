@@ -1,0 +1,396 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Lecturers
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@model IReadOnlyList<LecturerDto>
+
+@{
+    ViewData["Title"] = "Lecturer Management";
+
+    var facultyOptions =
+        ViewBag.FacultyOptions as IEnumerable<SelectListItem>
+        ?? Enumerable.Empty<SelectListItem>();
+
+    string? keyword = ViewBag.Keyword as string;
+    string? status = ViewBag.SelectedStatus as string;
+    int? facultyId = ViewBag.SelectedFacultyId as int?;
+
+    var hasFilters =
+        !string.IsNullOrWhiteSpace(keyword)
+        || facultyId.HasValue
+        || !string.IsNullOrWhiteSpace(status);
+
+    var totalLecturers = Model?.Count ?? 0;
+
+    var canManage = User.HasClaim(
+        "Permission",
+        LecturerPermissions.Manage);
+}
+
+<link rel="stylesheet" href="~/css/academic-management.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-academic-page sims-lecturer-page sims-academic-index">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-heading d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                @Ui.T("Lecturer Management")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("View, search and manage lecturer information.")
+            </p>
+        </div>
+
+        @if (canManage)
+        {
+            <a asp-controller="Lecturer"
+               asp-action="Create"
+               class="sims-academic-primary btn btn-primary">
+                @Ui.T("Add Lecturer")
+            </a>
+        }
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Success Message -->
+    <!-- ====================================== -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+        </div>
+    }
+
+    <!-- ====================================== -->
+    <!-- 3. Search and Filter -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-panel card shadow-sm mb-4">
+
+        <div class="sims-academic-panel-header card-header bg-white">
+            <h5 class="mb-0">
+                @Ui.T("Search & Filter Lecturers")
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Lecturer"
+                  asp-action="Search"
+                  method="get">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- Keyword -->
+
+                    <div class="col-md-6">
+
+                        <label for="keyword"
+                               class="form-label">
+                            @Ui.T("Search Keyword")
+                        </label>
+
+                        <input id="keyword"
+                               name="keyword"
+                               type="text"
+                               class="form-control"
+                               value="@keyword"
+                               maxlength="150"
+                               placeholder="@(Ui.T("Lecturer code, name or email"))" />
+
+                        <div class="form-text">
+                            @Ui.T("Search by lecturer code, full name or email.")
+                        </div>
+                    </div>
+
+                    <!-- Faculty -->
+
+                    <div class="col-md-3">
+
+                        <label for="facultyId"
+                               class="form-label">
+                            @Ui.T("Faculty")
+                        </label>
+
+                        <select id="facultyId"
+                                name="facultyId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Faculties")
+                            </option>
+
+                            @foreach (var item in facultyOptions)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(facultyId?.ToString() == item.Value)">
+                                    @item.Text
+                                </option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+
+                    <div class="col-md-3">
+
+                        <label for="status"
+                               class="form-label">
+                            @Ui.T("Lecturer Status")
+                        </label>
+
+                        <select id="status"
+                                name="status"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Statuses")
+                            </option>
+
+                            <option value="Active"
+                                    selected="@(status == "Active")">
+                                @Ui.T("Active")
+                            </option>
+
+                            <option value="Inactive"
+                                    selected="@(status == "Inactive")">
+                                @Ui.T("Inactive")
+                            </option>
+
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Search Actions -->
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="sims-academic-primary btn btn-primary">
+                        @Ui.T("Search")
+                    </button>
+
+                    <a asp-controller="Lecturer"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Reset")
+                    </a>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 4. Lecturer List -->
+    <!-- ====================================== -->
+
+    <div class="sims-academic-panel card shadow-sm">
+
+        <div class="sims-academic-panel-header card-header bg-white">
+
+            <div class="d-flex flex-wrap
+                        justify-content-between
+                        align-items-center gap-2">
+
+                <h5 class="mb-0">
+                    @Ui.T("Lecturer List")
+                </h5>
+
+                <span class="badge bg-primary">
+                    Total: @totalLecturers
+                </span>
+
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Active Filters -->
+            @if (hasFilters)
+            {
+                <div class="alert alert-light border mb-3">
+
+                    <strong>@Ui.T("Active Filters:")</strong>
+
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+
+                        @if (!string.IsNullOrWhiteSpace(keyword))
+                        {
+                            <span class="badge bg-secondary">
+                                Keyword: @keyword
+                            </span>
+                        }
+
+                        @if (facultyId.HasValue)
+                        {
+                            var selectedFaculty =
+                            facultyOptions.FirstOrDefault(
+                            f => f.Value ==
+                            facultyId.Value.ToString());
+
+                            <span class="badge bg-secondary">
+                                Faculty:
+                                @(selectedFaculty?.Text
+                                                        ?? facultyId.Value.ToString())
+                    </span>
+                                        }
+
+                        @if (!string.IsNullOrWhiteSpace(status))
+                        {
+                            <span class="badge bg-secondary">
+                                Status: @status
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Empty Result -->
+            @if (Model == null || Model.Count == 0)
+            {
+                <div class="alert alert-info mb-0">
+
+                    @if (hasFilters)
+                    {
+                        <strong>
+                            @Ui.T("No matching lecturers found.")
+                        </strong>
+
+                        <p class="mb-0 mt-2">
+                            @Ui.T("Try adjusting your search filters.")
+                        </p>
+                    }
+                    else
+                    {
+                        <strong>
+                            @Ui.T("No lecturers available.")
+                        </strong>
+
+                        <p class="mb-0 mt-2">
+                            @Ui.T("Lecturer records will appear here.")
+                        </p>
+                    }
+                </div>
+            }
+            else
+            {
+                <!-- Lecturer Table -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped
+                                          table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>@Ui.T("Lecturer Code")</th>
+                                <th>@Ui.T("Full Name")</th>
+                                <th>@Ui.T("Email")</th>
+                                <th>@Ui.T("Faculty")</th>
+                                <th>@Ui.T("Status")</th>
+                                <th>@Ui.T("Actions")</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var lecturer in Model)
+                            {
+                                var faculty = facultyOptions
+                                .FirstOrDefault(
+                                f => f.Value ==
+                                lecturer.FacultyId.ToString());
+
+                                <tr>
+                                    <td>
+                                        @lecturer.LecturerCode
+                                    </td>
+
+                                    <td>
+                                        @lecturer.FullName
+                                    </td>
+
+                                    <td>
+                                        @lecturer.Email
+                                    </td>
+
+                                    <td>
+                                        @(faculty?.Text ?? Ui.T("Unknown"))
+                                    </td>
+
+                                    <td>
+                                        @if (lecturer.Status == "Active")
+                                        {
+                                            <span class="badge bg-success">
+                                                @Ui.T("Active")
+                                            </span>
+                                        }
+                                        else if (lecturer.Status == "Inactive")
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @Ui.T("Inactive")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @Ui.T(lecturer.Status)
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-2">
+
+                                            <a asp-controller="Lecturer"
+                                               asp-action="Details"
+                                               asp-route-id="@lecturer.LecturerId"
+                                               class="btn btn-sm btn-outline-primary">
+                                                @Ui.T("Details")
+                                            </a>
+
+                                            @if (canManage)
+                                            {
+                                                <a asp-controller="Lecturer"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@lecturer.LecturerId"
+                                                   class="btn btn-sm btn-outline-secondary">
+                                                    @Ui.T("Edit")
+                                                </a>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

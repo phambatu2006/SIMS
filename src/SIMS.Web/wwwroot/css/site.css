@@ -1,0 +1,1543 @@
+:root {
+    --sims-bg: light-dark(#f1ebe2, #25221f);
+    --sims-panel: light-dark(rgba(253, 249, 244, .80), #2d2a27cc);
+    --sims-panel-strong: light-dark(#f4eee6, #2d2a27);
+    --sims-ink: light-dark(#24231f, #f2eeea);
+    --sims-muted: light-dark(#746f69, #c5bfb8);
+    --sims-stroke: light-dark(rgba(255,255,255,.74), #54504bbd);
+    --sims-border: light-dark(#ddd2c6, #54504b);
+    --sims-teal: light-dark(#62c9b8, #28574f);
+    --sims-teal-ink: light-dark(#136c60, #81e0d2);
+    --bs-primary: #329e8e;
+    --bs-primary-rgb: 50,158,142;
+    --bs-body-color: light-dark(#24231f, #f2eeea);
+    --bs-body-bg: light-dark(#f1ebe2, #25221f);
+    --bs-border-color: light-dark(#dcd2c6, #54504b);
+}
+
+html {
+    font-size: 14px;
+    min-height: 100%;
+    scrollbar-gutter: stable;
+}
+
+body {
+    margin: 0;
+    color: var(--sims-ink);
+}
+
+.sims-body {
+    background: radial-gradient(ellipse at 74% -25%,light-dark(#faf6ef, #242220) 0,transparent 53%),linear-gradient(140deg,light-dark(#f1e9df, #25221f) 0%,light-dark(#f7f2eb, #242220) 58%,light-dark(#eee7dc, #25221f) 100%);
+    min-height: 100vh;
+}
+
+.sims-icon-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.sims-shell {
+    max-width: 1920px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 272px minmax(0,1fr);
+    gap: 16px;
+    padding: 17px;
+}
+
+.sims-sidebar, .sims-topbar, .sims-welcome-card, .sims-module-card, .sims-information-card {
+    border: 1px solid var(--sims-stroke);
+    box-shadow: 0 8px 24px light-dark(#59483411, #0004), inset 0 1px light-dark(#ffffffb3, #ffffff0a);
+    backdrop-filter: blur(18px);
+}
+
+.sims-sidebar {
+    background: light-dark(rgba(246,239,230,.81), #2d2a27cf);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 34px);
+    position: sticky;
+    top: 17px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sims-brand-row {
+    padding: 25px 21px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.sims-brand {
+    color: var(--sims-ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+    .sims-brand:hover {
+        color: var(--sims-ink);
+    }
+
+.sims-brand-mark {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: light-dark(#165d54, #adebe4);
+    background: light-dark(#40c5b1, #265249);
+    flex-shrink: 0;
+}
+
+    .sims-brand-mark svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+.sims-brand-copy strong {
+    display: block;
+    font-size: 23px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.sims-brand-copy small {
+    display: block;
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: var(--sims-muted);
+    margin-top: 4px;
+}
+
+.sims-nav-scroll {
+    overflow-y: auto;
+    flex: 1;
+    padding: 4px 15px 15px;
+    scrollbar-width: thin;
+}
+
+.sims-nav-group-label {
+    letter-spacing: .09em;
+    font-size: 10px;
+    font-weight: 800;
+    color: light-dark(#8a8176, #c5bfb8);
+    padding: 17px 14px 8px;
+}
+
+.sims-nav-subheading {
+    margin-top: 8px;
+}
+
+.sims-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sims-nav-item {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 13px;
+    padding: 11px 13px;
+    color: light-dark(#484641, #c5bfb8);
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 43px;
+    transition: background .17s ease,transform .17s ease,color .17s ease;
+}
+
+    .sims-nav-item:hover {
+        color: light-dark(#272824, #f2eeea);
+        background: light-dark(rgba(255,255,255,.68), #2d2a27ad);
+        transform: translateX(2px);
+    }
+
+    .sims-nav-item.is-active {
+        background: light-dark(#fcfaf7, #2d2a27);
+        color: light-dark(#191c1a, #f2eeea);
+        box-shadow: 0 4px 13px rgba(83,69,51,.06);
+    }
+
+        .sims-nav-item.is-active .sims-nav-icon {
+            color: var(--sims-teal-ink);
+        }
+
+.sims-nav-icon {
+    height: 19px;
+    width: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: light-dark(#65645f, #c5bfb8);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+    .sims-nav-icon.icon-teal {
+        stroke: light-dark(#4eae9f, #b6e2db);
+    }
+
+    .sims-nav-icon.icon-amber {
+        stroke: light-dark(#b89569, #e2cfb6);
+    }
+
+    .sims-nav-icon.icon-lavender {
+        stroke: light-dark(#9e8eb6, #c5bfb8);
+    }
+
+.sims-sidebar-footer {
+    padding: 15px;
+}
+
+.sims-account-mini {
+    background: light-dark(rgba(255,255,255,.52), #2d2a2785);
+    border: 1px solid light-dark(rgba(255,255,255,.8), #54504bcc);
+    border-radius: 17px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sims-avatar {
+    flex-shrink: 0;
+    background: light-dark(#d9d1c8, #25221f);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+    .sims-avatar svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: light-dark(#635c55, #c5bfb8);
+        stroke-width: 1.7;
+    }
+
+.sims-account-details {
+    min-width: 0;
+}
+
+    .sims-account-details strong {
+        display: block;
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sims-account-details small {
+        color: light-dark(#79766f, #c5bfb8);
+        font-size: 10px;
+    }
+
+.sims-workspace {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sims-topbar {
+    background: light-dark(rgba(247,241,233,.82), #2d2a27d1);
+    border-radius: 23px;
+    min-height: 77px;
+    padding: 15px 23px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.sims-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+    .sims-topbar-title strong {
+        font-size: 18px;
+        display: block;
+        font-weight: 750;
+    }
+
+.sims-eyebrow {
+    font-size: 10px;
+    color: light-dark(#887f75, #c5bfb8);
+    letter-spacing: .10em;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.sims-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.sims-user-chip {
+    color: light-dark(#676159, #c5bfb8);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 265px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sims-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55ad94;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.sims-topbar-logout {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: light-dark(#514d48, #c5bfb8);
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid light-dark(#dfd5c9, #54504b);
+    border-radius: 12px;
+    background: light-dark(rgba(255,255,255,.55), #2d2a278c);
+    padding: 10px 13px;
+    text-decoration: none;
+}
+
+    .sims-topbar-logout:hover {
+        background: light-dark(#fff, #2d2a27);
+        color: light-dark(#191716, #f2eeea);
+    }
+
+    .sims-topbar-logout svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+.sims-mobile-menu, .sims-sidebar-close {
+    display: none;
+}
+
+.sims-page {
+    padding: 20px 4px 28px;
+    flex: 1;
+    min-height: 65vh;
+}
+
+.sims-bottom-footer {
+    font-size: 10px;
+    color: light-dark(#918679, #c5bfb8);
+    text-align: center;
+    padding: 15px 0;
+}
+
+    .sims-bottom-footer span {
+        margin: 0 6px;
+    }
+
+.sims-welcome-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+    padding: 32px 34px;
+    background: linear-gradient(115deg,light-dark(rgba(250,247,242,.91), #2d2a27e8),light-dark(rgba(232,221,209,.77), #242220c4)),radial-gradient(ellipse at 80% 0,light-dark(#f6eee5, #2d2a27),transparent);
+    min-height: 208px;
+}
+
+.sims-welcome-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.sims-welcome-kicker {
+    color: light-dark(#8f7863, #c5bfb8);
+    font-size: 10px;
+    letter-spacing: .13em;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.sims-welcome-card h1 {
+    font-weight: 800;
+    letter-spacing: -.045em;
+    font-size: clamp(26px,3.3vw,40px);
+    line-height: 1.19;
+    margin: 0 0 11px;
+}
+
+.sims-welcome-card p {
+    font-size: 13px;
+    color: light-dark(#736c65, #c5bfb8);
+    max-width: 600px;
+    margin: 0;
+    line-height: 1.8;
+}
+
+.sims-welcome-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.sims-mini-chip {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 12px;
+    background: light-dark(rgba(255,255,255,.65), #2d2a27a6);
+    border: 1px solid light-dark(rgba(255,255,255,.78), #54504bc7);
+    border-radius: 13px;
+    color: light-dark(#595550, #c5bfb8);
+    font-size: 11px;
+    font-weight: 600;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+    .sims-mini-chip svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+    }
+
+.sims-chip-muted {
+    background: light-dark(rgba(113,191,169,.16), #28564929);
+    color: light-dark(#27695d, #b5e3db);
+    border-color: light-dark(rgba(113,191,169,.12), #4b95801f);
+}
+
+.sims-hero-mark {
+    position: absolute;
+    right: -26px;
+    bottom: -54px;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: light-dark(rgba(194,181,168,.10), #1d28261a);
+    display: grid;
+    place-items: center;
+    transform: rotate(-16deg);
+}
+
+    .sims-hero-mark svg {
+        width: 180px;
+        height: 180px;
+        fill: none;
+        stroke: light-dark(rgba(126,113,100,.13), #c5bfb821);
+        stroke-width: 1.1;
+    }
+
+.sims-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin: 27px 6px 14px;
+    gap: 12px;
+}
+
+    .sims-section-heading h2 {
+        font-size: 21px;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -.035em;
+    }
+
+.sims-subtle-label {
+    color: light-dark(#93887c, #c5bfb8);
+    font-size: 11px;
+}
+
+.sims-module-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 13px;
+}
+
+.sims-module-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-radius: 21px;
+    padding: 20px;
+    background: var(--sims-panel);
+    min-height: 180px;
+    text-decoration: none;
+    color: var(--sims-ink);
+    transition: transform .19s ease,box-shadow .19s ease,background .19s ease;
+}
+
+    .sims-module-card:hover {
+        transform: translateY(-3px);
+        color: var(--sims-ink);
+        background: light-dark(#f8f5f0, #45413c);
+        box-shadow: 0 13px 26px rgba(89,72,52,.105);
+    }
+
+.sims-module-icon, .sims-card-heading-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: light-dark(#e8e3dc, #242220);
+    display: grid;
+    place-items: center;
+    color: light-dark(#66625b, #c5bfb8);
+}
+
+    .sims-module-icon svg, .sims-card-heading-icon svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+.icon-bg-teal {
+    background: light-dark(#d8eee4, #242220);
+    color: light-dark(#2e9b85, #b0e8dc);
+}
+
+.icon-bg-amber {
+    background: light-dark(#f2e3cf, #242220);
+    color: light-dark(#a78354, #e2cfb6);
+}
+
+.icon-bg-lavender {
+    background: light-dark(#e9e0ee, #242220);
+    color: light-dark(#9580aa, #c5bfb8);
+}
+
+.sims-module-title {
+    font-weight: 800;
+    font-size: 14px;
+    margin-top: 19px;
+}
+
+.sims-module-desc {
+    font-size: 11px;
+    color: light-dark(#888076, #c5bfb8);
+    margin-top: 5px;
+    line-height: 1.55;
+    padding-right: 16px;
+}
+
+.sims-module-arrow {
+    color: light-dark(#a99c90, #c5bfb8);
+    position: absolute;
+    right: 20px;
+    bottom: 21px;
+    font-size: 18px;
+}
+
+.sims-lower-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.sims-information-card {
+    background: var(--sims-panel);
+    border-radius: 22px;
+    padding: 23px;
+    min-height: 190px;
+}
+
+.sims-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sims-card-heading-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+}
+
+.sims-card-heading h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.sims-information-card p {
+    color: light-dark(#746b62, #c5bfb8);
+    line-height: 1.8;
+    font-size: 12px;
+    margin: 18px 0 0;
+}
+
+.sims-workflow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 11px;
+    color: light-dark(#766e65, #c5bfb8);
+}
+
+.sims-workflow-line {
+    width: 25px;
+    height: 1px;
+    background: light-dark(#cbbfb0, #1d2826);
+}
+
+.sims-soft-status {
+    background: light-dark(#e3eee8, #242220);
+    color: light-dark(#337566, #b6e2d8);
+    padding: 9px 12px;
+    border-radius: 12px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+.sims-solid-btn {
+    background: #4d9c8c;
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    padding: 11px 17px;
+}
+
+    .sims-solid-btn:hover {
+        color: white;
+        background: #368675;
+    }
+
+    .sims-solid-btn svg {
+        fill: none;
+        stroke: currentColor;
+        width: 17px;
+        height: 17px;
+        margin-left: 6px;
+        stroke-width: 1.6;
+    }
+/* Re-skin existing Bootstrap Razor pages without modifying forms or business flow. */
+.sims-page .container {
+    max-width: 100%;
+}
+
+/* Let the workspace supply the horizontal gutter for each top-level page. */
+.sims-page > :is(.container, .reg-page, .tt-page) {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+}
+
+.sims-page .card {
+    border: 1px solid light-dark(rgba(255,255,255,.78), #54504bc7);
+    border-radius: 20px;
+    background: light-dark(rgba(252,249,245,.82), #2d2a27d1);
+    box-shadow: 0 5px 17px rgba(79,67,54,.055);
+    overflow: hidden;
+}
+
+.sims-page .card-header, .sims-page .card-footer {
+    background: light-dark(rgba(247,240,232,.72), #2d2a27b8) !important;
+    border-color: light-dark(#e5dbcf, #54504b);
+    padding: 15px 20px;
+}
+
+.sims-page .card-body {
+    padding: 20px;
+}
+
+.sims-page .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: light-dark(rgba(228,219,208,.32), #25221f52);
+    --bs-table-hover-bg: light-dark(rgba(223,236,229,.38), #24222061);
+}
+
+    .sims-page .table > :not(caption) > * > * {
+        border-color: light-dark(#e7ddd2, #54504b);
+        padding: 11px 12px;
+    }
+
+    .sims-page .table thead th, .sims-page .table thead td {
+        background: light-dark(#ece5dc, #242220);
+        color: light-dark(#37332e, #f2eeea);
+        border-bottom: 1px solid light-dark(#d8cdc0, #54504b);
+        font-size: 12px;
+    }
+
+.sims-page .btn {
+    border-radius: 11px;
+    font-weight: 600;
+}
+
+.sims-page .btn-primary {
+    --bs-btn-bg: #4d9c8c;
+    --bs-btn-border-color: light-dark(#4d9c8c, #b6e2d9);
+    --bs-btn-hover-bg: #368675;
+    --bs-btn-hover-border-color: light-dark(#368675, #b6e2d9);
+}
+
+.sims-page .btn-outline-primary {
+    --bs-btn-color: light-dark(#367a6c, #b6e2d9);
+    --bs-btn-border-color: light-dark(#8bbcae, #b6e2d6);
+    --bs-btn-hover-bg: #4d9c8c;
+    --bs-btn-hover-border-color: light-dark(#4d9c8c, #b6e2d9);
+}
+
+.sims-page .form-control, .sims-page .form-select {
+    background-color: light-dark(#fffdfa, #2d2a27);
+    border: 1px solid light-dark(#dcd2c6, #54504b);
+    border-radius: 11px;
+    padding: 10px 12px;
+}
+
+.sims-page :is(.form-control,.form-select,.btn):focus-visible, .sims-topbar-logout:focus-visible, .sims-nav-item:focus-visible {
+    outline: 2px solid #387f72;
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.sims-page .alert {
+    border-radius: 14px;
+}
+
+.sims-page .badge {
+    font-weight: 700;
+    border-radius: 7px;
+}
+
+.sims-page h1, .sims-page h2, .sims-page h3, .sims-page h4, .sims-page h5 {
+    letter-spacing: -.025em;
+}
+
+@media (max-width:1200px) {
+    .sims-module-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .sims-user-chip {
+        max-width: 170px;
+    }
+}
+
+@media (max-width:980px) {
+    .sims-shell {
+        grid-template-columns: minmax(0,1fr);
+        padding: 11px;
+    }
+
+    .sims-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        width: 280px;
+        z-index: 1100;
+        border-radius: 0 20px 20px 0;
+        display: none;
+        min-height: 0;
+    }
+
+        .sims-sidebar.is-open {
+            display: flex;
+        }
+
+    .sims-mobile-overlay:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        background: rgba(40,33,28,.45);
+        z-index: 1090;
+    }
+
+    .sims-mobile-menu, .sims-sidebar-close {
+        display: grid;
+        place-items: center;
+        background: light-dark(rgba(255,255,255,.7), #2d2a27b2);
+        border: 1px solid light-dark(#e7ddd2, #54504b);
+        border-radius: 10px;
+        height: 35px;
+        width: 35px;
+        color: light-dark(#625a52, #c5bfb8);
+    }
+
+        .sims-mobile-menu svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+    .sims-sidebar-close {
+        font-size: 20px;
+    }
+
+    .sims-workspace {
+        min-width: 0;
+    }
+
+    .sims-topbar {
+        padding: 12px 16px;
+        min-height: 65px;
+    }
+}
+
+@media (max-width:700px) {
+    .sims-module-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .sims-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sims-welcome-card {
+        padding: 24px 20px;
+    }
+
+    .sims-user-chip {
+        display: none;
+    }
+
+    .sims-topbar-title strong {
+        font-size: 15px;
+    }
+}
+
+@media (max-width:460px) {
+    .sims-module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sims-module-card {
+        min-height: 145px;
+    }
+
+    .sims-subtle-label {
+        display: none;
+    }
+
+    .sims-topbar-logout span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+/* UI Quality Gate 01: visual consistency, readability and access for UI-01 / UI-02.1.
+   Deliberately additive: no changes to Razor form bindings or backend behavior. */
+:root {
+    --sims-bg: light-dark(#f1ebe2, #242220);
+    --sims-ink: light-dark(#292722, #f2eeea);
+    --sims-muted: light-dark(#635d55, #c5bfb8);
+    --sims-border: light-dark(#d8cdc0, #54504b);
+    --sims-focus: light-dark(#286c61, #b5e3dc);
+    --sims-radius-control: 12px;
+    --sims-radius-card: 21px;
+    --sims-shadow-card: 0 9px 27px rgba(72,57,41,.065);
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+.sims-nav-item {
+    font-size: 14px;
+    min-height: 44px;
+}
+
+.sims-nav-group-label {
+    font-size: 11px;
+    color: light-dark(#70685d, #c5bfb8);
+}
+
+.sims-brand-copy small {
+    font-size: 11px;
+}
+
+.sims-account-details strong {
+    font-size: 12px;
+}
+
+.sims-account-details small {
+    font-size: 11px;
+}
+
+.sims-topbar-title strong {
+    font-size: 19px;
+}
+
+.sims-eyebrow {
+    font-size: 11px;
+    color: light-dark(#73685d, #c5bfb8);
+}
+
+.sims-topbar-logout {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 13px;
+    justify-content: center;
+}
+
+.sims-user-chip {
+    font-size: 12px;
+}
+
+.sims-welcome-kicker, .sims-section-heading .sims-subtle-label {
+    font-size: 12px;
+}
+
+.sims-welcome-card p, .sims-information-card p {
+    font-size: 14px;
+    color: light-dark(#635d55, #c5bfb8);
+}
+
+.sims-mini-chip, .sims-soft-status, .sims-workflow {
+    font-size: 12px;
+}
+
+.sims-module-title {
+    font-size: 16px;
+}
+
+.sims-module-desc {
+    font-size: 13px;
+    color: light-dark(#6d665e, #c5bfb8);
+    line-height: 1.6;
+}
+
+.sims-card-heading h3 {
+    font-size: 16px;
+}
+
+.sims-page .table {
+    font-size: 14px;
+}
+
+    .sims-page .table thead th, .sims-page .table thead td {
+        font-size: 12px;
+    }
+
+.sims-page .form-control, .sims-page .form-select {
+    min-height: 44px;
+}
+
+.sims-page .form-label {
+    font-weight: 650;
+}
+
+.sims-page .btn {
+    min-height: 40px;
+}
+
+    .sims-page .btn:disabled, .sims-page .btn.disabled {
+        cursor: not-allowed;
+        opacity: .6;
+    }
+
+.sims-module-card, .sims-information-card {
+    box-shadow: var(--sims-shadow-card);
+}
+/* Pastels are restricted to selected icons, rather than backgrounds or entire cards. */
+.sims-nav-icon.icon-teal {
+    stroke: light-dark(#438c7e, #b6e2da);
+}
+
+.sims-nav-icon.icon-amber {
+    stroke: light-dark(#9c7a4f, #e2cfb6);
+}
+
+.sims-nav-icon.icon-lavender {
+    stroke: light-dark(#8876a3, #c5bfb8);
+}
+
+.icon-bg-teal {
+    background: light-dark(#e1eee9, #242220);
+    color: light-dark(#317767, #b6e2d8);
+}
+
+.icon-bg-amber {
+    background: light-dark(#f0e7d9, #242220);
+    color: light-dark(#896d4c, #e2ceb6);
+}
+
+.icon-bg-lavender {
+    background: light-dark(#ebe6f0, #2d2a27);
+    color: light-dark(#79658f, #c5bfb8);
+}
+/* Visible focus for links, actions and navigation without relying on color alone. */
+.sims-skip-link {
+    position: fixed;
+    left: 16px;
+    top: -100px;
+    z-index: 2000;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: #292722;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+    .sims-skip-link:focus {
+        top: 12px;
+        color: white;
+    }
+
+:is(.sims-nav-item,.sims-brand,.sims-module-card,.sims-topbar-logout,.sims-mobile-menu,.sims-sidebar-close,.sims-skip-link):focus-visible,
+.sims-page :is(a,button,input,textarea,select,[tabindex]):focus-visible {
+    outline: 3px solid var(--sims-focus);
+    outline-offset: 3px;
+}
+
+.sims-page .invalid-feedback, .sims-page .field-validation-error {
+    color: light-dark(#9a3232, #e6b2b2);
+    font-size: 13px;
+}
+
+.sims-page .input-validation-error {
+    border-color: #ae4545;
+}
+
+.sims-page .alert-danger {
+    color: light-dark(#822929, #e7b1b1);
+}
+
+.sims-mobile-overlay:not([hidden]) {
+    cursor: pointer;
+}
+
+@media (max-width:980px) {
+    .sims-mobile-menu, .sims-sidebar-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    body.sims-nav-open {
+        overflow: hidden;
+    }
+}
+
+@media (max-width:700px) {
+    .sims-topbar-title strong {
+        font-size: 16px;
+    }
+
+    .sims-welcome-card p {
+        font-size: 13px;
+    }
+
+    .sims-page {
+        padding: 16px 2px 24px;
+    }
+
+    .sims-section-heading h2 {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sims-module-card, .sims-nav-item {
+        transform: none !important;
+    }
+}
+
+
+/* Shared Halvo workspace: warm surfaces and higher-contrast controls. */
+:root {
+    --sims-surface: light-dark(#f9f6f1, #2d2a27);
+    --sims-surface-muted: light-dark(#f3eee6, #242220);
+    --sims-rule: light-dark(#d8cdc0, #54504b);
+    --sims-action: var(--sims-accent-text);
+    --sims-action-hover: var(--sims-accent-fill-hover);
+    --sims-action-tint: light-dark(#e2f0eb, #242220);
+    --sims-field-border: light-dark(#a99c8e, #54504b);
+}
+
+.sims-workspace, .sims-page { min-width: 0; }
+
+.sims-sidebar,
+.sims-topbar {
+    background: light-dark(rgba(245, 239, 230, .96), #302923f5);
+    border-color: light-dark(#f8f4ed, #54504b);
+}
+
+.sims-brand-mark {
+    background: var(--sims-accent-fill);
+    color: var(--sims-accent-fill-ink);
+}
+
+.sims-nav-item {
+    color: light-dark(#36332f, #f2eeea);
+    overflow-wrap: anywhere;
+}
+
+.sims-nav-item.is-active {
+    color: light-dark(#174b45, #afe9df);
+    background: light-dark(#f8f5f0, #45413c);
+    box-shadow: inset 3px 0 var(--sims-action), 0 1px 4px #2927220d;
+    font-weight: 750;
+}
+
+.sims-sidebar-close svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.sims-overview-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr);
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 28px;
+}
+
+.sims-overview-guest { grid-template-columns: 1fr; }
+
+.sims-overview-lead .sims-welcome-card {
+    min-height: 228px;
+    margin: 0;
+    padding: clamp(20px, 3vw, 38px);
+    background: linear-gradient(120deg, light-dark(#fcf9f3, #2d2a27), light-dark(#f1ebe1, #242220));
+    isolation: isolate;
+}
+
+.sims-overview-lead .sims-hero-mark { z-index: -1; opacity: .65; }
+.sims-overview-lead h1 { overflow-wrap: anywhere; }
+
+.sims-overview-priority {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 9px;
+    padding: clamp(20px, 2.8vw, 32px);
+    background: var(--sims-surface);
+    border: 1px solid var(--sims-rule);
+}
+
+.sims-overview-priority h2,
+.sims-section-heading h2 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 750; }
+.sims-overview-priority p { margin: 0 0 4px; }
+.sims-module-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 13px;
+    row-gap: 4px;
+    min-height: 106px;
+    background: var(--sims-surface);
+    border-color: var(--sims-rule);
+}
+.sims-module-card .sims-module-icon { grid-row: span 2; align-self: center; }
+.sims-module-card .sims-module-title,
+.sims-module-card .sims-module-desc { margin: 0; padding-right: 15px; overflow-wrap: anywhere; }
+.sims-module-card .sims-module-arrow { right: 13px; bottom: 13px; }
+.sims-module-arrow svg { width: 18px; height: 18px; fill: none; stroke: var(--sims-action); stroke-width: 1.7; }
+.sims-module-desc { white-space: normal; }
+
+.sims-login {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    max-width: 900px;
+    margin: clamp(12px, 5vh, 56px) auto;
+    overflow: hidden;
+    border: 1px solid var(--sims-rule);
+    border-radius: 24px;
+    background: var(--sims-surface);
+    box-shadow: var(--sims-shadow-card);
+}
+
+.sims-login-intro, .sims-login-panel { padding: clamp(22px, 4vw, 48px); }
+.sims-login-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 14px;
+    background: radial-gradient(ellipse at 87% 16%, light-dark(#d3e9e1, #242220) 0, transparent 62%), light-dark(#eae0d2, #242220);
+}
+.sims-login-intro h2 { margin: 0; font-size: clamp(2.1rem, 6vw, 4.3rem); font-weight: 800; line-height: 1; }
+.sims-login-intro p { margin: 0; color: light-dark(#4e4a43, #c5bfb8); font-weight: 600; }
+.sims-login-mark { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--sims-accent-fill); color: var(--sims-accent-fill-ink); }
+.sims-login-mark svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.sims-login-panel h1 { margin: 0 0 4px; font-size: clamp(1.55rem, 4vw, 2.05rem); font-weight: 800; }
+.sims-login-hint { color: var(--sims-muted); margin-bottom: 20px; }
+.sims-login-panel .validation-summary-valid { display: none; }
+.sims-login-back { display: inline-block; margin-top: 18px; color: var(--sims-action); text-underline-offset: 3px; font-weight: 650; }
+
+.sims-page .card {
+    --bs-card-bg: var(--sims-surface);
+    border: 1px solid var(--sims-rule) !important;
+    background: var(--sims-surface);
+}
+
+.sims-page .card-header,
+.sims-page .card-footer { background: var(--sims-surface-muted) !important; border-color: var(--sims-rule); }
+
+.sims-page .table {
+    --bs-table-bg: var(--sims-surface);
+    --bs-table-color: var(--sims-ink);
+    --bs-table-striped-color: var(--sims-ink);
+    --bs-table-hover-color: var(--sims-ink);
+    --bs-table-border-color: var(--sims-rule);
+    --bs-table-striped-bg: light-dark(#f6eee4, #2d2a27);
+    --bs-table-hover-bg: light-dark(#e5f0eb, #242220);
+}
+
+.sims-page .table thead th,
+.sims-page .table thead td { color: light-dark(#3d362f, #f2eeea); background: var(--sims-surface-muted); font-size: .8125rem; }
+
+.sims-page :is(.table-responsive, .reg-table-wrap, .tt-scroll) {
+    max-width: 100%;
+    overscroll-behavior-inline: contain;
+}
+
+.sims-page .text-muted { color: var(--sims-muted) !important; }
+.sims-page .form-label { color: light-dark(#342f29, #f2eeea); }
+
+.sims-page :is(.form-control, .form-select):not(:disabled) {
+    color: var(--sims-ink);
+    border-color: var(--sims-field-border);
+}
+.sims-page .form-control::placeholder { color: light-dark(#686159, #c5bfb8); opacity: 1; }
+.sims-page .form-control.input-validation-error,
+.sims-page .form-select.input-validation-error { border-color: #a33535; }
+
+.sims-page .btn-primary {
+    --bs-btn-color: var(--sims-accent-fill-ink);
+    --bs-btn-bg: var(--sims-accent-fill);
+    --bs-btn-border-color: var(--sims-accent-fill);
+    --bs-btn-hover-color: var(--sims-accent-fill-ink);
+    --bs-btn-hover-bg: var(--sims-action-hover);
+    --bs-btn-hover-border-color: var(--sims-action-hover);
+    --bs-btn-active-color: var(--sims-accent-fill-ink);
+    --bs-btn-active-bg: var(--sims-action-hover);
+    --bs-btn-active-border-color: var(--sims-action-hover);
+    --bs-btn-disabled-bg: #526960;
+    --bs-btn-disabled-border-color: light-dark(#526960, #c5bfb8);
+}
+
+.sims-page .sims-solid-btn { color: var(--sims-accent-fill-ink); background: var(--sims-accent-fill); }
+.sims-page .sims-solid-btn:hover { background: var(--sims-action-hover); }
+
+.sims-page .btn-outline-primary {
+    --bs-btn-color: var(--sims-action);
+    --bs-btn-border-color: var(--sims-action);
+    --bs-btn-hover-color: var(--sims-accent-fill-ink);
+    --bs-btn-hover-bg: var(--sims-action-hover);
+    --bs-btn-hover-border-color: var(--sims-action-hover);
+    --bs-btn-active-color: var(--sims-accent-fill-ink);
+    --bs-btn-active-bg: var(--sims-action-hover);
+    --bs-btn-active-border-color: var(--sims-action-hover);
+}
+
+.sims-page .sims-grade-status {
+    padding: .38rem .61rem;
+    border-radius: 7px;
+    background: light-dark(#eee8df, #242220);
+    color: light-dark(#4c433a, #c5bfb8);
+}
+.sims-page .sims-grade-status[data-status="Submitted"] { background: light-dark(#fff0d3, #493c22); color: light-dark(#723e07, #f0cda8); }
+.sims-page .sims-grade-status[data-status="Returned"] { background: light-dark(#fce6e1, #2d2a27); color: light-dark(#8d3529, #e8b7b0); }
+.sims-page .sims-grade-status[data-status="Approved"] { background: light-dark(#e2eee9, #242220); color: light-dark(#235646, #b6e2d4); }
+.sims-page .sims-grade-status[data-status="Published"] { background: light-dark(#d6ede3, #242220); color: light-dark(#15513f, #aeead8); }
+
+.sims-page :is(.reg-panel, .reg-student-card, .tt-panel, .tt-list-panel, .tt-summary-item) {
+    background: var(--sims-surface);
+    border-color: var(--sims-rule);
+}
+.sims-page .reg-button:not(.reg-button-cancel) { color: var(--sims-accent-fill-ink); background: var(--sims-accent-fill); }
+.sims-page .reg-button:not(.reg-button-cancel):hover { background: var(--sims-action-hover); }
+
+@media (max-width: 700px) {
+    .sims-overview-lead, .sims-login { grid-template-columns: 1fr; }
+    .sims-overview-lead .sims-welcome-card { min-height: 170px; }
+    .sims-overview-lead .sims-hero-mark { opacity: .3; }
+    .sims-login-intro { flex-direction: row; justify-content: start; align-items: center; flex-wrap: wrap; }
+    .sims-login-intro h2 { font-size: 1.7rem; }
+    .sims-login-intro p { font-size: .9rem; }
+    .sims-page .btn { min-height: 44px; }
+}
+
+/* Read-only highlights for the Student and Academic Approver overviews. */
+.sims-dashboard-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+.sims-dashboard-panel {
+    min-width: 0;
+    padding: clamp(16px, 2.4vw, 24px);
+    background: var(--sims-surface);
+    border: 1px solid var(--sims-rule);
+}
+
+.sims-dashboard-panels > :only-child {
+    grid-column: 1 / -1;
+}
+
+.sims-dashboard-subheading {
+    margin: 16px 0 0;
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.sims-dashboard-panel h2 {
+    margin: 0;
+    color: var(--sims-ink);
+    font-weight: 750;
+    font-size: 1.14rem;
+}
+
+.sims-dashboard-heading,
+.sims-dashboard-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sims-dashboard-feature {
+    display: grid;
+    gap: 4px;
+    padding: 14px;
+    margin-top: 12px;
+    background: var(--sims-action-tint);
+    border-radius: 12px;
+    color: light-dark(#24443a, #f2eeea);
+    overflow-wrap: anywhere;
+}
+
+.sims-dashboard-feature strong {
+    font-size: 1.03rem;
+    color: light-dark(#153c30, #f2eeea);
+}
+
+.sims-dashboard-label {
+    color: light-dark(#15564a, #adebe0);
+    font-size: .81rem;
+    font-weight: 750;
+}
+
+.sims-dashboard-list {
+    padding: 0;
+    margin: 10px 0 0;
+    list-style: none;
+}
+
+.sims-dashboard-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--sims-rule);
+}
+
+.sims-dashboard-list li:last-child { border-bottom: 0; }
+
+.sims-dashboard-list li > div {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+    overflow-wrap: anywhere;
+}
+
+.sims-dashboard-list li span {
+    color: var(--sims-muted);
+    font-size: .83rem;
+}
+
+.sims-dashboard-review-list li { grid-template-columns: minmax(0, 1fr) auto auto; }
+
+.sims-dashboard-list .sims-dashboard-status {
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: light-dark(#fff0d3, #493c22);
+    color: light-dark(#723e07, #f0cda8);
+    font-weight: 700;
+}
+
+.sims-dashboard-status[data-status="Draft"] {
+    background: light-dark(#eee8df, #242220);
+    color: light-dark(#4c433a, #c5bfb8);
+}
+
+.sims-dashboard-status[data-status="Returned"] {
+    background: light-dark(#fce6e1, #2d2a27);
+    color: light-dark(#8d3529, #e8b7b0);
+}
+
+.sims-dashboard-status[data-status="Approved"] {
+    background: light-dark(#e2eee9, #242220);
+    color: light-dark(#235646, #b6e2d4);
+}
+
+.sims-dashboard-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.sims-dashboard-metrics > div {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--sims-surface-muted);
+}
+
+.sims-dashboard-metrics dt {
+    color: var(--sims-muted);
+    font-size: .83rem;
+    font-weight: 650;
+}
+
+.sims-dashboard-metrics dd {
+    margin: 0;
+    color: var(--sims-action);
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+.sims-dashboard-panel .sims-dashboard-empty,
+.sims-dashboard-panel .sims-dashboard-note {
+    margin: 12px 0 0;
+    color: var(--sims-muted);
+}
+
+.sims-dashboard-links {
+    justify-content: flex-start;
+    margin-top: 14px;
+}
+
+.sims-dashboard-links a:not(.btn),
+.sims-dashboard-metrics a,
+.sims-dashboard-panel > a {
+    color: var(--sims-action);
+    text-underline-offset: 3px;
+}
+
+
+@media (max-width: 850px) {
+    .sims-dashboard-panels { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 440px) {
+    .sims-dashboard-list li { grid-template-columns: minmax(0, 1fr); }
+    .sims-dashboard-review-list li { grid-template-columns: minmax(0, 1fr) auto; }
+    .sims-dashboard-review-list li > div { grid-column: 1 / -1; }
+    .sims-dashboard-status { justify-self: start; }
+}
+
+.sims-overview-photo {
+    isolation: isolate;
+}
+
+.sims-overview-photo::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, light-dark(#f4eee233, #211b14ab), light-dark(#f1ebe152, #1d1a18c2)),
+        url("../images/overview-library.jpg") center 55% / cover no-repeat;
+}
+
+.sims-overview-photo .sims-section-heading h2 {
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: var(--sims-surface);
+}
+
+.sims-overview-photo .sims-bottom-footer {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--sims-surface);
+    color: var(--sims-muted);
+}
+
+@supports (backdrop-filter: blur(16px)) {
+    .sims-overview-photo .sims-sidebar,
+    .sims-overview-photo .sims-topbar {
+        background: light-dark(rgba(245, 239, 230, .94), #302923eb);
+        backdrop-filter: blur(16px);
+    }
+
+    .sims-overview-photo .sims-overview-lead .sims-welcome-card {
+        background: linear-gradient(120deg, light-dark(rgba(249, 245, 237, .96), #332b25f5), light-dark(rgba(241, 235, 225, .94), #292a28f2));
+        backdrop-filter: blur(16px);
+    }
+}
+
+@media (max-width: 980px) {
+    .sims-overview-photo .sims-sidebar {
+        background: light-dark(#f5efe6, #302923);
+    }
+}
+
+@media (max-width: 650px) {
+    .sims-overview-photo::before {
+        background-position: center, 58% center;
+    }
+}
+

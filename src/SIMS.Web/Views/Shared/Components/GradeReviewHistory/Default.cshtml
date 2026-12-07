@@ -1,0 +1,38 @@
+@model IReadOnlyList<SIMS.Domain.Grading.ApprovalRecord>
+
+<section class="card shadow-sm mt-4" aria-labelledby="grade-review-history">
+    <div class="card-header py-3">
+        <h2 id="grade-review-history" class="h5 mb-0">@Ui.T("Review History")</h2>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted text-center m-0 p-4">@Ui.T("No approval decisions have been recorded.")</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">@Ui.T("Reviewed At") (UTC+7)</th>
+                        <th scope="col">@Ui.T("Reviewer ID")</th>
+                        <th scope="col">@Ui.T("Decision")</th>
+                        <th scope="col">@Ui.T("Reason")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        <tr>
+                            <td class="text-nowrap">@record.DecidedAt.AddHours(7).ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@record.DecidedBy</td>
+                            <td><span class="badge sims-grade-status" data-status="@record.Decision">@Ui.T(record.Decision)</span></td>
+                            <td class="text-break">@(string.IsNullOrWhiteSpace(record.Reason) ? "—" : record.Reason)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

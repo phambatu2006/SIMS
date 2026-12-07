@@ -1,0 +1,102 @@
+﻿@using System
+@using SIMS.Application.Contracts.Grades
+
+@model GradeSheetDto
+
+@{
+    ViewData["Title"] = "Publish Grade Sheet";
+
+    var rowVersion = Convert.ToBase64String(
+        Model.RowVersion ?? Array.Empty<byte>());
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            @Ui.T("Publish Grade Sheet")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("Confirm the publication of an approved grade sheet.")
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <h5 class="mb-3">
+                Grade Sheet #@Model.GradeSheetId
+            </h5>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-4">
+                    @Ui.T("Section")
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.SectionId
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Current Status")
+                </dt>
+
+                <dd class="col-sm-8">
+                    <span class="badge bg-success">
+                        @Ui.T(Model.Status)
+                    </span>
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Approved At")
+                </dt>
+
+                <dd class="col-sm-8">
+                    @(Model.ApprovedAt?.ToString(
+                                        "dd/MM/yyyy HH:mm") ?? "—")
+                </dd>
+            </dl>
+
+            <div class="alert alert-warning"
+                 role="alert">
+
+                <strong>@Ui.T("Important:")</strong>
+
+                @Ui.T("Publishing this grade sheet makes its results available to authorized students. Verify the scores before confirming this action.")
+            </div>
+
+            <form asp-controller="GradePublishing"
+                  asp-action="Publish"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="gradeSheetId"
+                       value="@Model.GradeSheetId" />
+
+                <input type="hidden"
+                       name="rowVersion"
+                       value="@rowVersion" />
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        @Ui.T("Confirm Publish")
+                    </button>
+
+                    <a asp-controller="Grade"
+                       asp-action="Details"
+                       asp-route-id="@Model.GradeSheetId"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

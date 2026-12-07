@@ -1,0 +1,414 @@
+/* SIMS UI-02.1 – Student Management
+   Complementary layer for UI-01 Halvo. No application behavior changed.
+   Scoped strictly to .sims-student-page; does not override shared sidebar. */
+.sims-student-page {
+    --student-ink: var(--sims-ink, light-dark(#24231f, #f2eeea));
+    --student-muted: var(--sims-muted, light-dark(#746f69, #c5bfb8));
+    --student-border: var(--sims-border, light-dark(#ddd2c6, #54504b));
+    width: 100%;
+    max-width: 1520px;
+    padding: 4px 0 32px;
+    color: var(--student-ink);
+}
+
+    .sims-student-page .sims-student-heading {
+        margin-top: 5px;
+        padding: 8px 6px 0;
+    }
+
+        .sims-student-page .sims-student-heading h2,
+        .sims-student-page > .mb-4 > h2 {
+            font-size: clamp(24px,2.5vw,33px);
+            font-weight: 800;
+            letter-spacing: -.045em;
+            line-height: 1.25;
+            color: light-dark(#28241f, #f2eeea);
+        }
+
+        .sims-student-page .sims-student-heading p,
+        .sims-student-page > .mb-4 > p {
+            font-size: 13px;
+            color: light-dark(#827970, #c5bfb8) !important;
+            line-height: 1.7;
+        }
+
+    .sims-student-page .sims-student-panel {
+        background: light-dark(rgba(253,249,244,.86), #2d2a27db);
+        border: 1px solid light-dark(rgba(255,255,255,.83), #54504bd4);
+        border-radius: 23px;
+        box-shadow: 0 10px 26px rgba(89,72,52,.07),inset 0 1px rgba(255,255,255,.75) !important;
+        overflow: hidden;
+        backdrop-filter: blur(14px);
+    }
+
+    .sims-student-page .sims-student-panel-header {
+        background: transparent !important;
+        border-bottom: 1px solid rgba(114,100,84,.10);
+        padding: 21px 25px 17px;
+    }
+
+        .sims-student-page .sims-student-panel-header h5 {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -.018em;
+            color: light-dark(#332f2a, #f2eeea);
+        }
+
+    .sims-student-page .sims-student-panel > .card-body {
+        padding: 23px 25px 26px;
+    }
+
+    .sims-student-page .sims-student-panel-footer {
+        background: light-dark(rgba(253,249,244,.46), #2d2a2775) !important;
+        border-color: rgba(114,100,84,.11);
+        padding: 16px 25px;
+    }
+
+    .sims-student-page .form-label {
+        font-size: 12px;
+        font-weight: 750;
+        color: light-dark(#5a524b, #c5bfb8);
+        margin-bottom: 8px;
+    }
+
+    .sims-student-page .form-control,
+    .sims-student-page .form-select {
+        background: light-dark(rgba(255,255,255,.72), #2d2a27b8);
+        border: 1px solid light-dark(#e0d7cb, #54504b);
+        color: light-dark(#302b26, #f2eeea);
+        border-radius: 13px;
+        min-height: 45px;
+        padding: 10px 13px;
+        font-size: 13px;
+        box-shadow: none;
+        transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+        .sims-student-page .form-control:focus,
+        .sims-student-page .form-select:focus {
+            border-color: light-dark(#86b9ae, #528e81);
+            box-shadow: 0 0 0 3px rgba(97,180,162,.15);
+            background: light-dark(#fffdfa, #2d2a27);
+        }
+
+        .sims-student-page .form-control::placeholder {
+            color: light-dark(#aaa096, #c5bfb8);
+        }
+
+    .sims-student-page .form-text {
+        color: light-dark(#92887d, #c5bfb8);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .sims-student-page .btn {
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 750;
+        padding: 10px 16px;
+        transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+        .sims-student-page .btn:hover {
+            transform: translateY(-1px);
+        }
+
+    .sims-student-page .btn-primary,
+    .sims-student-page .sims-student-primary {
+        background: #378c7d;
+        border-color: #378c7d;
+        color: #fff;
+        box-shadow: 0 5px 12px rgba(37,113,96,.14);
+    }
+
+        .sims-student-page .btn-primary:hover {
+            background: #2d7669;
+            border-color: #2d7669;
+        }
+
+    .sims-student-page .btn-outline-secondary {
+        border-color: light-dark(#d7cbbd, #54504b);
+        color: light-dark(#5e554b, #c5bfb8);
+        background: light-dark(rgba(255,255,255,.35), #2d2a2759);
+    }
+
+        .sims-student-page .btn-outline-secondary:hover {
+            background: light-dark(#eee6dc, #242220);
+            color: light-dark(#3c342d, #f2eeea);
+            border-color: light-dark(#cbbcaf, #54504b);
+        }
+
+    .sims-student-page .btn-outline-primary {
+        color: light-dark(#398576, #b6e2da);
+        border-color: light-dark(#a7cfc5, #54504b);
+        background: light-dark(rgba(239,251,247,.50), #2d2a2780);
+    }
+
+        .sims-student-page .btn-outline-primary:hover {
+            background: light-dark(#d5eee7, #242220);
+            border-color: light-dark(#87bfb2, #4e9282);
+            color: light-dark(#2b7165, #b5e3db);
+        }
+
+    .sims-student-page .sims-student-table {
+        --bs-table-bg: transparent;
+        --bs-table-striped-bg: light-dark(rgba(255,255,255,.14), #2d2a2724);
+        --bs-table-hover-bg: light-dark(rgba(239,232,222,.55), #2422208c);
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+
+    .sims-student-page .sims-student-table-head {
+        background: light-dark(rgba(236,227,217,.66), #242220a8);
+        color: light-dark(#6c6258, #c5bfb8);
+    }
+
+    .sims-student-page .sims-student-table thead th {
+        padding: 16px 13px;
+        border-color: light-dark(#e9dfd4, #54504b);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .sims-student-page .sims-student-table tbody td {
+        padding: 15px 13px;
+        border-color: rgba(146,127,105,.10);
+        vertical-align: middle;
+        color: light-dark(#443d36, #f2eeea);
+    }
+
+    .sims-student-page .sims-student-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .sims-student-page .sims-student-table tbody td:nth-child(1) {
+        font-weight: 800;
+        color: light-dark(#34302b, #f2eeea);
+    }
+
+    .sims-student-page .sims-student-table .btn {
+        font-size: 11px;
+        padding: 7px 12px;
+        white-space: nowrap;
+    }
+
+    .sims-student-page .sims-student-count {
+        font-weight: 800;
+        border-radius: 999px;
+        background: light-dark(#e3eee7, #242220);
+        color: light-dark(#387a6b, #b6e2d8);
+        padding: 8px 12px;
+    }
+
+    .sims-student-page .sims-student-status {
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 750;
+        padding: 7px 10px;
+    }
+
+    .sims-student-page .badge.bg-success {
+        background: light-dark(#dceee5, #242220) !important;
+        color: light-dark(#317a60, #b6e2d2);
+    }
+
+    .sims-student-page .badge.bg-secondary {
+        background: light-dark(#e9e5e0, #242220) !important;
+        color: light-dark(#70685f, #c5bfb8);
+    }
+
+    .sims-student-page .badge.bg-warning {
+        background: light-dark(#f6e8d0, #242220) !important;
+        color: light-dark(#937044, #e2cfb6) !important;
+    }
+
+    .sims-student-page .badge.bg-info {
+        background: light-dark(#e2e4f2, #242220) !important;
+        color: light-dark(#6b6898, #c5bfb8) !important;
+    }
+
+    .sims-student-page .alert {
+        border-radius: 15px;
+        border: 1px solid rgba(136,120,101,.13);
+        padding: 16px 19px;
+        font-size: 12px;
+    }
+
+    .sims-student-page .alert-info, .sims-student-page .alert-light {
+        background: light-dark(rgba(232,240,231,.7), #2d2a27b2);
+        color: light-dark(#436e60, #b6e2d4);
+    }
+
+    .sims-student-page .alert-warning {
+        background: light-dark(#f8eddb, #242220);
+        color: light-dark(#8b6943, #e2cdb6);
+    }
+
+    .sims-student-page .text-danger {
+        font-size: 12px;
+    }
+
+    .sims-student-page hr {
+        border-color: light-dark(#e1d7cb, #54504b);
+        opacity: .66;
+    }
+
+.sims-student-details .sims-student-panel .row.mb-3 {
+    padding: 8px 0;
+    align-items: center;
+}
+
+    .sims-student-details .sims-student-panel .row.mb-3 .fw-bold {
+        color: light-dark(#897e73, #c5bfb8);
+        font-weight: 700 !important;
+        font-size: 12px;
+    }
+
+    .sims-student-details .sims-student-panel .row.mb-3 .col-md-8 {
+        color: light-dark(#342f29, #f2eeea);
+        font-size: 13px;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+    }
+
+.sims-student-create .sims-student-panel,
+.sims-student-edit .sims-student-panel,
+.sims-student-details .sims-student-panel {
+    max-width: 1000px;
+}
+
+@media (max-width:767px) {
+    .sims-student-page {
+        padding-top: 0;
+    }
+
+        .sims-student-page .sims-student-panel {
+            border-radius: 18px;
+        }
+
+            .sims-student-page .sims-student-panel > .card-body {
+                padding: 18px;
+            }
+
+        .sims-student-page .sims-student-panel-header {
+            padding: 18px;
+        }
+
+        .sims-student-page .sims-student-table {
+            min-width: 680px;
+        }
+
+        .sims-student-page .sims-student-heading h2 {
+            font-size: 25px;
+        }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .sims-student-page .btn, .sims-student-page .form-control, .sims-student-page .form-select {
+        transition: none;
+    }
+}
+
+
+/* UI Quality Gate 01 – student pages share UI-01 font, controls, colors and spacing. */
+.sims-student-page .sims-student-heading h2 {
+    font-size: clamp(25px,2.5vw,33px);
+}
+
+.sims-student-page .sims-student-heading p,
+.sims-student-page > .mb-4 > p {
+    font-size: 14px;
+    color: light-dark(#625b52, #c5bfb8) !important;
+}
+
+.sims-student-page .sims-student-panel-header h5 {
+    font-size: 16px;
+}
+
+.sims-student-page .form-label {
+    font-size: 14px;
+    color: light-dark(#4d463e, #c5bfb8);
+}
+
+.sims-student-page .form-control, .sims-student-page .form-select {
+    font-size: 14px;
+    min-height: 44px;
+}
+
+.sims-student-page .form-text {
+    font-size: 12px;
+    color: light-dark(#675f56, #c5bfb8);
+}
+
+.sims-student-page .btn {
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.sims-student-page .sims-student-table {
+    font-size: 13px;
+}
+
+    .sims-student-page .sims-student-table thead th {
+        font-size: 11px;
+        color: light-dark(#51483f, #c5bfb8);
+    }
+
+    .sims-student-page .sims-student-table tbody td {
+        color: light-dark(#3f3831, #f2eeea);
+    }
+
+    .sims-student-page .sims-student-table .btn {
+        font-size: 12px;
+        min-height: 38px;
+    }
+
+.sims-student-page .sims-student-count, .sims-student-page .sims-student-status {
+    font-size: 12px;
+}
+
+.sims-student-page .alert {
+    font-size: 13px;
+}
+
+.sims-student-page .text-danger {
+    font-size: 13px;
+}
+
+.sims-student-details .sims-student-panel .row.mb-3 .fw-bold {
+    font-size: 13px;
+    color: light-dark(#675c51, #c5bfb8);
+}
+
+.sims-student-details .sims-student-panel .row.mb-3 .col-md-8 {
+    font-size: 14px;
+}
+
+.sims-student-page .form-control:focus-visible,
+.sims-student-page .form-select:focus-visible,
+.sims-student-page .btn:focus-visible {
+    outline: 3px solid var(--sims-focus,#286c61);
+    outline-offset: 2px;
+}
+
+.sims-student-page .table-responsive {
+    scrollbar-width: thin;
+}
+
+.sims-student-page .badge.bg-success {
+    background: light-dark(#e1eee8, #242220) !important;
+    color: light-dark(#286c50, #b5e3d0) !important;
+}
+
+.sims-student-page .badge.bg-warning {
+    background: light-dark(#f4e7d1, #242220) !important;
+    color: light-dark(#795526, #e7d0b1) !important;
+}
+
+.sims-student-page .badge.bg-info {
+    background: light-dark(#e9e6f2, #2d2a27) !important;
+    color: light-dark(#615080, #c5bfb8) !important;
+}

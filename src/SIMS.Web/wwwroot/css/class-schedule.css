@@ -1,0 +1,80 @@
+.halvo-schedule {
+    color: light-dark(#302c28, #f2eeea);
+}
+
+    .halvo-schedule .schedule-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .halvo-schedule h1 {
+        font-size: clamp(1.5rem,2.4vw,2rem);
+        font-weight: 750;
+        margin-bottom: .35rem;
+    }
+
+    .halvo-schedule .schedule-header p {
+        color: light-dark(#71695f, #c5bfb8);
+        margin: 0;
+    }
+
+    .halvo-schedule .schedule-card {
+        background: light-dark(#fcf9f5, #2d2a27);
+        border: 1px solid light-dark(#e7dcd1, #54504b);
+        border-radius: 22px;
+        box-shadow: 0 8px 25px rgba(48,35,25,.055);
+    }
+
+    .halvo-schedule .table {
+        --bs-table-bg: transparent;
+        --bs-table-color: light-dark(#302c28, #f2eeea);
+    }
+
+        .halvo-schedule .table thead th {
+            color: light-dark(#685f55, #c5bfb8);
+            font-size: .86rem;
+            border-bottom: 1px solid light-dark(#ded4c9, #54504b);
+        }
+
+        .halvo-schedule .table td {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            border-color: light-dark(#ece4db, #54504b);
+        }
+
+    .halvo-schedule .form-label {
+        font-weight: 600;
+    }
+
+    .halvo-schedule .form-control, .halvo-schedule .form-select {
+        border-radius: 12px;
+        border: 1px solid light-dark(#d8cfc5, #54504b);
+        background: light-dark(#fffdf9, #2d2a27);
+        min-height: 44px;
+    }
+
+        .halvo-schedule .form-control:focus, .halvo-schedule .form-select:focus {
+            border-color: #529889;
+            box-shadow: 0 0 0 3px rgba(82,152,137,.16);
+        }
+
+    .halvo-schedule .btn {
+        border-radius: 12px;
+        min-height: 38px;
+    }
+
+    .halvo-schedule .btn-primary {
+        background: #3f8578;
+        border-color: #3f8578;
+        color: #fff;
+    }
+
+        .halvo-schedule .btn-primary:hover {
+            background: #326e63;
+            border-color: #326e63;
+        }
+
+@media(max-width:600px) {
+    .halvo-schedule .schedule-card {
+        border-radius: 16px;
+    }
+}

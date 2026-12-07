@@ -1,0 +1,174 @@
+﻿@model SIMS.Application.Contracts.Students.StudentDto
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container py-4">
+
+    <!-- PROFILE HEADER -->
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">
+            @Ui.T("My Profile")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("View your personal and academic information in SIMS.")
+        </p>
+    </div>
+
+    <!-- PROFILE CARD -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center
+                        gap-3 mb-4">
+
+                <div class="rounded-circle
+                            bg-primary
+                            text-white
+                            d-flex
+                            align-items-center
+                            justify-content-center"
+                     style="width:64px;height:64px;
+                            font-size:26px;
+                            font-weight:700;
+                            flex-shrink:0;">
+
+                    @(string.IsNullOrWhiteSpace(Model.FullName)
+                                        ? "S"
+                                        : Model.FullName.Substring(0, 1).ToUpper())
+
+                </div>
+
+                <div>
+                    <h4 class="fw-bold mb-1">
+                        @Model.FullName
+                    </h4>
+
+                    <span class="text-muted">
+                        @Model.StudentCode
+                    </span>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h5 class="fw-bold mb-3">
+                @Ui.T("Personal Information")
+            </h5>
+
+            <dl class="row g-3">
+
+                <dt class="col-sm-4">
+                    @Ui.T("Student ID")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.StudentId
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Student Code")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.StudentCode
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Full Name")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.FullName
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Email")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.Email
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Phone")
+                </dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.Phone)
+                                        ? "Not provided"
+                                        : Model.Phone)
+                </dd>
+
+            </dl>
+
+            <hr class="my-4" />
+
+            <h5 class="fw-bold mb-3">
+                @Ui.T("Academic Information")
+            </h5>
+
+            <dl class="row g-3">
+
+                <dt class="col-sm-4">
+                    @Ui.T("Administrative Class ID")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.ClassId
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Academic Status")
+                </dt>
+                <dd class="col-sm-8">
+
+                    @if (Model.Status == "Active")
+                    {
+                        <span class="badge bg-success">
+                            @Ui.T("Active")
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            @Ui.T(Model.Status)
+                        </span>
+                    }
+
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Login Account")
+                </dt>
+                <dd class="col-sm-8">
+                    @User.Identity?.Name
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer bg-white py-3">
+
+            <a asp-controller="MyGrades"
+               asp-action="Index"
+               class="btn btn-primary">
+                @Ui.T("View My Grades")
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-outline-secondary ms-2">
+                @Ui.T("Back to Dashboard")
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-info">
+        @Ui.T("This information is read-only. Contact the school administrator if any details need to be corrected.")
+    </div>
+
+</div>

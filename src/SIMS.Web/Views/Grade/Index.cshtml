@@ -1,0 +1,90 @@
+@using SIMS.Application.Contracts.Grades
+@using SIMS.Application.Authorization
+@using SIMS.Application.Services
+@model IReadOnlyList<GradeSheetDto>
+
+@{
+    ViewData["Title"] = "Grade Management";
+
+    // View visibility is only a convenience: service/controller authorization remains mandatory.
+    var canReview = User.Identity?.IsAuthenticated == true &&
+        User.HasClaim("Permission", GradePermissions.Review);
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">@Ui.T("Grade Management")</h2>
+        <p class="text-muted mb-0">
+            @Ui.T("Grade sheets available to your account.")
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">@Ui.T("Grade Sheet ID")</th>
+                            <th scope="col">@Ui.T("Section ID")</th>
+                            <th scope="col">@Ui.T("Status")</th>
+                            <th scope="col">@Ui.T("Submitted")</th>
+                            <th scope="col">@Ui.T("Action")</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var sheet in Model)
+                        {
+                            <tr>
+                                <td>@sheet.GradeSheetId</td>
+                                <td>@sheet.SectionId</td>
+
+                                <td>
+                                    <span class="badge sims-grade-status" data-status="@sheet.Status">
+                                        @Ui.T(sheet.Status)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @(sheet.SubmittedAt?.ToString("dd/MM/yyyy HH:mm") ?? "—")
+                                </td>
+
+                                <td>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <a asp-controller="Grade"
+                                           asp-action="Details"
+                                           asp-route-id="@sheet.GradeSheetId"
+                                           class="btn btn-sm btn-outline-primary">
+                                            @Ui.T("View details")
+                                        </a>
+                                        @if (canReview && sheet.Status == GradeSheetWorkflow.Submitted)
+                                        {
+                                            <a asp-controller="Grade"
+                                               asp-action="Details"
+                                               asp-route-id="@sheet.GradeSheetId"
+                                               class="btn btn-sm btn-primary"
+                                               aria-label="@(Ui.Format("Review grade sheet {0}", sheet.GradeSheetId))">
+                                                @Ui.T("Review submitted sheet")
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                        @if (Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5"
+                                    class="text-center text-muted py-4">
+                                    @Ui.T("No grade sheets are available to your account.")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

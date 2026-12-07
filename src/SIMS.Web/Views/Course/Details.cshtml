@@ -1,0 +1,152 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Courses
+
+@model CourseDto
+
+@{
+    ViewData["Title"] = "Course Details";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        CoursePermissions.Manage);
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-ops-page sims-ops-course">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="sims-ops-title mb-1">
+                @Ui.T("Course Details")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("View detailed information about the selected course.")
+            </p>
+        </div>
+
+        <a asp-controller="Course"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to List")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Course Information -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm sims-ops-card">
+
+        <div class="card-header bg-white sims-ops-card-header">
+
+            <h5 class="mb-0">
+                @Ui.T("Course Information")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- Course ID -->
+
+            <div class="row py-3 border-bottom">
+
+                <div class="col-md-4">
+                    <strong>@Ui.T("Course ID")</strong>
+                </div>
+
+                <div class="col-md-8">
+                    @Model.CourseId
+                </div>
+
+            </div>
+
+            <!-- Course Code -->
+
+            <div class="row py-3 border-bottom">
+
+                <div class="col-md-4">
+                    <strong>@Ui.T("Course Code")</strong>
+                </div>
+
+                <div class="col-md-8">
+                    @Model.CourseCode
+                </div>
+
+            </div>
+
+            <!-- Course Name -->
+
+            <div class="row py-3 border-bottom">
+
+                <div class="col-md-4">
+                    <strong>@Ui.T("Course Name")</strong>
+                </div>
+
+                <div class="col-md-8">
+                    @Model.CourseName
+                </div>
+
+            </div>
+
+            <!-- Credits -->
+
+            <div class="row py-3">
+
+                <div class="col-md-4">
+                    <strong>@Ui.T("Credits")</strong>
+                </div>
+
+                <div class="col-md-8">
+
+                    <span class="badge bg-primary">
+                        @Model.Credits Credits
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================== -->
+        <!-- 3. Action Buttons -->
+        <!-- ================================== -->
+
+        <div class="card-footer bg-white sims-ops-card-footer">
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-controller="Course"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    @Ui.T("Back to Course List")
+                </a>
+
+                @if (canManage)
+                {
+                    <a asp-controller="Course"
+                       asp-action="Edit"
+                       asp-route-id="@Model.CourseId"
+                       class="btn btn-primary">
+                        @Ui.T("Edit Course")
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

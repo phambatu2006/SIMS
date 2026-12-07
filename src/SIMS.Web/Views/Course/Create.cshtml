@@ -1,0 +1,192 @@
+﻿@model SIMS.Application.Contracts.Courses.CreateCourseRequest
+
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-ops-page sims-ops-course">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="sims-ops-title mb-1">
+                @Ui.T("Create Course")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Enter information to register a new course.")
+            </p>
+        </div>
+
+        <a asp-controller="Course"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to List")
+        </a>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Create Course Form -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm sims-ops-card">
+
+        <div class="card-header bg-white sims-ops-card-header">
+
+            <h5 class="mb-0">
+                @Ui.T("Course Information")
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Course"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- ================================= -->
+                <!-- General Validation Errors -->
+                <!-- ================================= -->
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <!-- ================================= -->
+                <!-- 3. Course Code -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="CourseCode"
+                           class="form-label">
+                        @Ui.T("Course Code")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="CourseCode"
+                           class="form-control"
+                           maxlength="32"
+                           autocomplete="off"
+                           placeholder="@(Ui.T("e.g. CS301"))" />
+
+                    <div class="form-text">
+                        @Ui.T("Enter a unique course code. Maximum 32 characters.")
+                    </div>
+
+                    <span asp-validation-for="CourseCode"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 4. Course Name -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="CourseName"
+                           class="form-label">
+                        @Ui.T("Course Name")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="CourseName"
+                           class="form-control"
+                           maxlength="160"
+                           placeholder="@(Ui.T("Enter course name"))" />
+
+                    <div class="form-text">
+                        @Ui.T("Maximum 160 characters.")
+                    </div>
+
+                    <span asp-validation-for="CourseName"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 5. Credits -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Credits"
+                           class="form-label">
+                        @Ui.T("Credits")
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="Credits"
+                           type="number"
+                           min="1"
+                           step="1"
+                           class="form-control"
+                           placeholder="@(Ui.T("Enter course credits"))" />
+
+                    <div class="form-text">
+                        @Ui.T("Credits must be a positive integer.")
+                    </div>
+
+                    <span asp-validation-for="Credits"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 6. Form Actions -->
+                <!-- ================================= -->
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Create Course")
+                    </button>
+
+                    <a asp-controller="Course"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ====================================== -->
+        <!-- 7. Card Footer -->
+        <!-- ====================================== -->
+
+        <div class="card-footer bg-white sims-ops-card-footer">
+
+            <small class="text-muted">
+                @Ui.T("Fields marked with")
+                <span class="text-danger">*</span>
+                @Ui.T("are required.")
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

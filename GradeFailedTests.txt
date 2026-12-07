@@ -1,0 +1,110 @@
+﻿
+
+TestName     : SIMS.Tests.GradeAuthorizationContextTests.MultipleRoles_AdminCanReview
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetChangeHistory_ReturnsMatchingEntries
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeServiceRealIntegrationTests.RealGradeService_UpdateAndConcurrency
+ErrorMessage : System.InvalidOperationException : An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+               ---- Microsoft.EntityFrameworkCore.DbUpdateException : An error occurred while saving the entity changes. See the inner exception for details.
+               -------- Microsoft.Data.SqlClient.SqlException : Transaction (Process ID 61) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.ValidRole_ReturnsTrue(role: "Admin")
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetApprovalRecords_ReturnsMatchingSheets
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetSheetBySectionId_ReturnsCorrectSheet
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.PublishPermission_IsRestricted(role: "Admin", expected: True)
+ErrorMessage : Assert.Equal() Failure: Values differ
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetEntriesBySheet_ReturnsCorrectEntries
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.Admin_CanHaveGradePermissions(permission: "grades.enter")
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetEntryById_ReturnsCorrectEntry
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.ReviewPermission_IsRestricted(role: "Admin", expected: True)
+ErrorMessage : Assert.Equal() Failure: Values differ
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.EnterGradesPermission_IsRestricted(role: "Admin", expected: True)
+ErrorMessage : Assert.Equal() Failure: Values differ
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.Admin_CanHaveGradePermissions(permission: "grades.publish")
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeAuthorizationContextTests.AdminWithPermission_CanReview
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.Admin_CanHaveGradePermissions(permission: "grades.submit")
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.HttpGradeAuthorizationContextProviderTests.ValidAdmin_CanReview
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.Admin_CanHaveGradePermissions(permission: "grades.review")
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRepositoryTests.ValidateRelations_AndUserAccount
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.SubmitPermission_IsRestricted(role: "Admin", expected: True)
+ErrorMessage : Assert.Equal() Failure: Values differ
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRolePermissionRulesTests.Admin_CanHaveGradePermissions(permission: "grades.view")
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetSheetById_ReturnsCorrectSheet
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeAuthorizationContextTests.AdminWithPermission_CanPublish
+ErrorMessage : Assert.True() Failure
+               Expected: True
+               Actual:   False
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetComponentsByCourse_ReturnsCorrectCourse
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetComponentById_ReturnsCorrectComponent
+ErrorMessage : The connection must target SIMSDB.
+
+TestName     : SIMS.Tests.GradeRepositoryTests.GetAllSheets_ReturnsExistingSheets
+ErrorMessage : The connection must target SIMSDB.
+
+
+
+

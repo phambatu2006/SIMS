@@ -1,0 +1,213 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Contracts.CourseSections
+
+@model UpdateCourseSectionRequest
+
+@{
+    ViewData["Title"] = "Edit Course Section";
+
+    var courses =
+        (IEnumerable<SelectListItem>?)ViewBag.Courses
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var semesters =
+        (IEnumerable<SelectListItem>?)ViewBag.Semesters
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var lecturers =
+        (IEnumerable<SelectListItem>?)ViewBag.Lecturers
+        ?? Enumerable.Empty<SelectListItem>();
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container py-4 sims-ops-page sims-ops-coursesection">
+
+    <div class="mb-4">
+        <h2 class="sims-ops-title fw-bold">
+            @Ui.T("Edit Course Section")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("Update the selected course section.")
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0 sims-ops-card">
+
+        <div class="card-body p-4">
+
+            <form asp-controller="CourseSection"
+                  asp-action="Edit"
+                  asp-route-id="@Model.SectionId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="SectionId"
+                       type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- Section ID -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            @Ui.T("Section ID")
+                        </label>
+
+                        <input type="text"
+                               value="@Model.SectionId"
+                               class="form-control"
+                               readonly />
+                    </div>
+
+                    <!-- Section Code -->
+                    <div class="col-md-6">
+
+                        <label asp-for="SectionCode"
+                               class="form-label">
+                            @Ui.T("Section Code")
+                        </label>
+
+                        <input asp-for="SectionCode"
+                               maxlength="45"
+                               class="form-control" />
+
+                        <span asp-validation-for="SectionCode"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                    <!-- Course -->
+                    <div class="col-md-6">
+
+                        <label asp-for="CourseId"
+                               class="form-label">
+                            @Ui.T("Course")
+                        </label>
+
+                        <select asp-for="CourseId"
+                                asp-items="courses"
+                                class="form-select">
+
+                            <option value="0">
+                                @Ui.T("-- Select Course --")
+                            </option>
+                        </select>
+
+                        <span asp-validation-for="CourseId"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                    <!-- Semester -->
+                    <div class="col-md-6">
+
+                        <label asp-for="SemesterId"
+                               class="form-label">
+                            @Ui.T("Semester")
+                        </label>
+
+                        <select asp-for="SemesterId"
+                                asp-items="semesters"
+                                class="form-select">
+
+                            <option value="0">
+                                @Ui.T("-- Select Semester --")
+                            </option>
+                        </select>
+
+                        <span asp-validation-for="SemesterId"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                    <!-- Lecturer -->
+                    <div class="col-md-6">
+
+                        <label asp-for="LecturerId"
+                               class="form-label">
+                            @Ui.T("Lecturer")
+                        </label>
+
+                        <select asp-for="LecturerId"
+                                asp-items="lecturers"
+                                class="form-select">
+
+                            <option value="0">
+                                @Ui.T("-- Select Lecturer --")
+                            </option>
+                        </select>
+
+                        <span asp-validation-for="LecturerId"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                    <!-- Capacity -->
+                    <div class="col-md-6">
+
+                        <label asp-for="Capacity"
+                               class="form-label">
+                            @Ui.T("Capacity")
+                        </label>
+
+                        <input asp-for="Capacity"
+                               type="number"
+                               min="1"
+                               step="1"
+                               class="form-control" />
+
+                        <span asp-validation-for="Capacity"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-6">
+
+                        <label asp-for="Status"
+                               class="form-label">
+                            @Ui.T("Status")
+                        </label>
+
+                        <input asp-for="Status"
+                               maxlength="24"
+                               class="form-control" />
+
+                        <span asp-validation-for="Status"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Save Changes")
+                    </button>
+
+                    <a asp-controller="CourseSection"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

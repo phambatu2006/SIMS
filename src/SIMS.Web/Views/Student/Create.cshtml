@@ -1,0 +1,221 @@
+﻿@model SIMS.Application.Contracts.Students.CreateStudentRequest
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<link rel="stylesheet" href="~/css/student-management.css" asp-append-version="true" />
+
+<div class="container sims-student-page sims-student-create">
+
+    <!-- ====================================== -->
+    <!-- 1. Page Header -->
+    <!-- ====================================== -->
+
+    <div class="mb-4 sims-student-heading">
+        <h2>@Ui.T("Create Student")</h2>
+
+        <p class="text-muted">
+            @Ui.T("Enter information to register a new student.")
+        </p>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- 2. Create Student Form -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm sims-student-panel">
+
+        <div class="card-header bg-white sims-student-panel-header">
+            <h5 class="mb-0">
+                @Ui.T("Student Information")
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Student"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- General Validation Errors -->
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <!-- ================================= -->
+                <!-- 3. Student Code -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+                    <label asp-for="StudentCode"
+                           class="form-label">
+                        @Ui.T("Student Code")
+                    </label>
+
+                    <input asp-for="StudentCode"
+                           class="form-control"
+                           maxlength="32"
+                           placeholder="@(Ui.T("e.g. SV26009"))" />
+
+                    <span asp-validation-for="StudentCode"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- ================================= -->
+                <!-- 4. Full Name -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+                    <label asp-for="FullName"
+                           class="form-label">
+                        @Ui.T("Full Name")
+                    </label>
+
+                    <input asp-for="FullName"
+                           class="form-control"
+                           maxlength="150"
+                           placeholder="@(Ui.T("Enter full name"))" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- ================================= -->
+                <!-- 5. Email -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+                    <label asp-for="Email"
+                           class="form-label">
+                        @Ui.T("Email")
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           maxlength="255"
+                           placeholder="@(Ui.T("Enter email address"))" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- ================================= -->
+                <!-- 6. Phone -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+                    <label asp-for="Phone"
+                           class="form-label">
+                        @Ui.T("Phone Number")
+                    </label>
+
+                    <input asp-for="Phone"
+                           type="tel"
+                           class="form-control"
+                           maxlength="25"
+                           placeholder="@(Ui.T("Enter phone number (optional)"))" />
+
+                    <span asp-validation-for="Phone"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- ================================= -->
+                <!-- 7. Administrative Class Dropdown -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="ClassId"
+                           class="form-label">
+                        @Ui.T("Administrative Class")
+                    </label>
+
+                    <select asp-for="ClassId"
+                            asp-items="ViewBag.ClassOptions"
+                            class="form-select">
+
+                        <option value="0">
+                            @Ui.T("-- Select administrative class --")
+                        </option>
+
+                    </select>
+
+                    <div class="form-text">
+                        @Ui.T("Select an administrative class from the database.")
+                    </div>
+
+                    <span asp-validation-for="ClassId"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 8. Student Status Dropdown -->
+                <!-- ================================= -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Status"
+                           class="form-label">
+                        @Ui.T("Student Status")
+                    </label>
+
+                    <select asp-for="Status"
+                            class="form-select">
+
+                        <option value="Active">
+                            @Ui.T("Active")
+                        </option>
+
+                        <option value="Inactive">
+                            @Ui.T("Inactive")
+                        </option>
+
+                        <option value="Suspended">
+                            @Ui.T("Suspended")
+                        </option>
+
+                        <option value="Graduated">
+                            @Ui.T("Graduated")
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="Status"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- 9. Form Actions -->
+                <!-- ================================= -->
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary sims-student-primary">
+                        @Ui.T("Create Student")
+                    </button>
+
+                    <a asp-controller="Student"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

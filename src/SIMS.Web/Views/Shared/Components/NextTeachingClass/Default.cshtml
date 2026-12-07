@@ -1,0 +1,24 @@
+@model SIMS.Web.Models.NextTeachingClassViewModel
+<section class="sims-information-card sims-dashboard-panel mb-3" aria-labelledby="overview-next-teaching-class">
+    <div class="sims-dashboard-heading">
+        <h2 id="overview-next-teaching-class">@Ui.T("Next Class")</h2>
+        <a class="btn btn-outline-primary btn-sm" asp-controller="MyTeachingSchedule" asp-action="Index">@Ui.T("My Teaching Schedule")</a>
+    </div>
+    @if (Model.Meeting is { } meeting && Model.StartsAt is { } startsAt)
+    {
+        <div class="sims-dashboard-feature">
+            <strong>@meeting.CourseName</strong>
+            <span>@meeting.SectionCode &middot; @(string.IsNullOrWhiteSpace(meeting.Room) ? Ui.T("Room pending") : $"{Ui.T("Room")} {meeting.Room}")</span>
+            <span>
+                <time datetime="@startsAt.ToString("o")">@startsAt.ToString("ddd, dd MMM, HH:mm", System.Globalization.CultureInfo.CurrentUICulture)</time>
+                &ndash; @meeting.EndTime.ToString("HH:mm") (@Ui.T("Vietnam time"))
+            </span>
+        </div>
+    }
+    else
+    {
+        <p class="sims-dashboard-empty">
+            @(Model.IsLinked ? Ui.T("You have no scheduled classes.") : Ui.T("Your account is not linked to a lecturer record."))
+        </p>
+    }
+</section>

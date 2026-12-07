@@ -1,0 +1,75 @@
+@model SIMS.Web.ViewComponents.StudentOverviewModel
+@{
+    var next = Model.Upcoming.FirstOrDefault();
+}
+<div class="sims-dashboard-panels">
+    <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-classes">
+        <div class="sims-dashboard-heading">
+            <h2 id="overview-classes">@Ui.T("Upcoming classes")</h2>
+            <a class="btn btn-outline-primary btn-sm" asp-controller="MyTimetable" asp-action="Index">@Ui.T("My Timetable")</a>
+        </div>
+        @if (!Model.Timetable.IsLinked)
+        {
+            <p class="sims-dashboard-empty">@Ui.T("Your account is not linked to a student profile yet.")</p>
+        }
+        else if (next is null)
+        {
+            <p class="sims-dashboard-empty">@Ui.T("There are no upcoming classes in your weekly timetable.")</p>
+        }
+        else
+        {
+            <div class="sims-dashboard-feature">
+                <span class="sims-dashboard-label">@Ui.T("Next class")</span>
+                <strong>@next.Class.CourseName</strong>
+                <span>@next.Class.SectionCode · @(string.IsNullOrWhiteSpace(next.Class.Room) ? Ui.T("Room to be announced") : next.Class.Room)</span>
+                <time datetime="@(next.StartsAt.ToString("yyyy-MM-dd'T'HH:mm:ss") + "+07:00")">
+                    @next.StartsAt.ToString("ddd, dd MMM", System.Globalization.CultureInfo.CurrentUICulture) · @next.Class.StartTime.ToString("HH:mm")–@next.Class.EndTime.ToString("HH:mm")
+                </time>
+            </div>
+            @if (Model.Upcoming.Count > 1)
+            {
+                <ul class="sims-dashboard-list">
+                    @foreach (var meeting in Model.Upcoming.Skip(1))
+                    {
+                        <li>
+                            <div><strong>@meeting.Class.CourseName</strong><span>@meeting.Class.SectionCode</span></div>
+                            <span>@meeting.StartsAt.ToString("ddd, dd MMM", System.Globalization.CultureInfo.CurrentUICulture) · @meeting.Class.StartTime.ToString("HH:mm")</span>
+                        </li>
+                    }
+                </ul>
+            }
+            <p class="sims-dashboard-note">@Ui.T("Weekly timetable · Campus time (UTC+7)")</p>
+        }
+    </section>
+    <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-student-summary">
+        <h2 id="overview-student-summary">@Ui.T("My academic summary")</h2>
+        @if (Model.Timetable.IsLinked)
+        {
+            <dl class="sims-dashboard-metrics">
+                <div><dt>@Ui.T("Registered sections")</dt><dd>@Model.Timetable.EnrolledSectionCount</dd></div>
+                <div><dt>@Ui.T("Published grade sheets")</dt><dd>@Model.PublishedSheetCount</dd></div>
+            </dl>
+            @if (Model.LatestGrade is { } grade)
+            {
+                <div class="sims-dashboard-feature">
+                    <span class="sims-dashboard-label">@Ui.T("Latest published grade")</span>
+                    <strong>@grade.ComponentName</strong>
+                    <span>@grade.SectionCode · @(grade.Score?.ToString("0.##") ?? Ui.T("Score not recorded"))</span>
+                </div>
+            }
+            else
+            {
+                <p class="sims-dashboard-empty">@Ui.T("No published grades yet.")</p>
+            }
+            <div class="sims-dashboard-links">
+                <a asp-controller="MyRegistration" asp-action="Index">@Ui.T("Course Registration")</a>
+                <a asp-controller="MyGrades" asp-action="Index">@Ui.T("My Grades")</a>
+            </div>
+        }
+        else
+        {
+            <p class="sims-dashboard-empty">@Ui.T("Link your profile to see your registrations and published grades.")</p>
+            <a asp-controller="MyProfile" asp-action="Index">@Ui.T("My Profile")</a>
+        }
+    </section>
+</div>

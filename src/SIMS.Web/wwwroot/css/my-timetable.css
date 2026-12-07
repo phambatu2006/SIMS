@@ -1,0 +1,468 @@
+/* SIMS Halvo – Step 17.3. Scoped exclusively to My Timetable. */
+.tt-page {
+    color: light-dark(#282723, #f2eeea);
+    max-width: 1660px;
+    margin: 0 auto;
+    padding: 8px 4px 36px;
+}
+
+    .tt-page * {
+        box-sizing: border-box
+    }
+
+.tt-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 0 0 22px
+}
+
+.tt-eyebrow {
+    font-size: 11px;
+    letter-spacing: .095em;
+    font-weight: 800;
+    color: light-dark(#80756b, #c5bfb8);
+    margin: 0 0 8px
+}
+
+.tt-heading h1 {
+    font-size: clamp(26px,2.5vw,35px);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    margin: 0 0 7px;
+    color: light-dark(#282723, #f2eeea)
+}
+
+.tt-description {
+    font-size: 14px;
+    color: light-dark(#6d645d, #c5bfb8);
+    margin: 0;
+    line-height: 1.6
+}
+
+.tt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: light-dark(#fcfaf6, #2d2a27);
+    border: 1px solid light-dark(#ded4c9, #54504b);
+    color: light-dark(#2f766a, #b6e2db);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    padding: 12px 16px;
+    border-radius: 13px;
+    white-space: nowrap
+}
+
+    .tt-link:hover {
+        background: light-dark(#eef4ef, #2d2a27);
+        color: light-dark(#285e56, #b6e2dc)
+    }
+
+.tt-page a:focus-visible, .tt-scroll:focus-visible {
+    outline: 3px solid #4f998c;
+    outline-offset: 3px
+}
+
+.tt-summary {
+    display: grid;
+    grid-template-columns: 2.2fr repeat(3,1fr);
+    gap: 13px;
+    margin-bottom: 18px
+}
+
+.tt-summary-item {
+    background: light-dark(#f9f5ee, #2d2a27);
+    border: 1px solid light-dark(#e6dcd1, #54504b);
+    border-radius: 18px;
+    padding: 17px 19px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0
+}
+
+.tt-summary-label {
+    font-weight: 800;
+    letter-spacing: .055em;
+    font-size: 10px;
+    color: light-dark(#82766c, #c5bfb8)
+}
+
+.tt-summary-item strong {
+    font-size: 19px;
+    line-height: 1.35;
+    color: light-dark(#292722, #f2eeea);
+    overflow-wrap: anywhere
+}
+
+.tt-summary-item small {
+    font-size: 12px;
+    color: light-dark(#85796d, #c5bfb8)
+}
+
+.tt-summary-item .tt-alert-text {
+    color: light-dark(#986443, #e2c7b6)
+}
+
+.tt-summary-item .tt-positive-text {
+    color: light-dark(#3d8274, #b6e2d9)
+}
+
+.tt-notice, .tt-conflict-notice {
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    color: light-dark(#645a51, #c5bfb8);
+    background: light-dark(#faf6ef, #2d2a27);
+    border: 1px solid light-dark(#e4d9cc, #54504b);
+    font-size: 14px;
+    line-height: 1.6
+}
+
+.tt-conflict-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: light-dark(#fff4e9, #2d2a27);
+    border-color: light-dark(#e7d0b7, #95724b);
+    color: light-dark(#76543a, #e2c9b6)
+}
+
+    .tt-conflict-notice strong {
+        color: light-dark(#79482b, #e4c6b4)
+    }
+
+.tt-panel, .tt-list-panel {
+    background: light-dark(#f9f6f1, #2d2a27);
+    border: 1px solid light-dark(#e6dbcf, #54504b);
+    border-radius: 21px;
+    box-shadow: 0 9px 24px rgba(67,47,29,.045);
+    overflow: hidden;
+    margin-top: 16px
+}
+
+.tt-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 21px 24px 17px
+}
+
+    .tt-panel-heading h2 {
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 5px;
+        letter-spacing: -.01em
+    }
+
+    .tt-panel-heading p {
+        font-size: 12px;
+        color: light-dark(#797068, #c5bfb8);
+        margin: 0
+    }
+
+.tt-panel-pill {
+    font-size: 11px;
+    color: light-dark(#6c625a, #c5bfb8);
+    border-radius: 999px;
+    border: 1px solid light-dark(#e1d8cb, #54504b);
+    background: light-dark(#f1e9df, #242220);
+    padding: 7px 12px;
+    font-weight: 750;
+    white-space: nowrap
+}
+
+.tt-scroll {
+    overflow-x: auto;
+    padding: 0 18px 18px;
+    scrollbar-color: light-dark(#cbc1b7, #c5bfb8) transparent
+}
+
+.tt-calendar {
+    --tt-hour-px: 65px;
+    display: grid;
+    grid-template-columns: 66px repeat(7,minmax(170px,1fr));
+    grid-template-rows: 51px calc(var(--tt-hours) * var(--tt-hour-px));
+    min-width: 1260px;
+    border: 1px solid light-dark(#e7ddd2, #54504b);
+    border-radius: 14px;
+    background: light-dark(#fdfbf8, #2d2a27);
+    overflow: hidden
+}
+
+.tt-corner, .tt-day-header {
+    background: light-dark(#f0eae1, #242220);
+    border-bottom: 1px solid light-dark(#ddd3c8, #54504b)
+}
+
+.tt-corner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: light-dark(#8a7e72, #c5bfb8)
+}
+
+.tt-day-header {
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border-left: 1px solid light-dark(#e3d9cd, #54504b)
+}
+
+    .tt-day-header strong {
+        font-size: 12px;
+        letter-spacing: .055em;
+        color: light-dark(#34312b, #f2eeea)
+    }
+
+    .tt-day-header span {
+        font-size: 10px;
+        color: light-dark(#7e7269, #c5bfb8)
+    }
+
+.tt-time-rail {
+    position: relative;
+    grid-column: 1;
+    grid-row: 2;
+    background: light-dark(#fbf8f4, #2d2a27);
+    border-right: 1px solid light-dark(#e3d9cf, #54504b)
+}
+
+.tt-time-label {
+    position: absolute;
+    right: 9px;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: light-dark(#81766b, #c5bfb8);
+    font-variant-numeric: tabular-nums
+}
+
+    .tt-time-label:first-child {
+        transform: translateY(1px)
+    }
+
+    .tt-time-label:last-child {
+        transform: translateY(-100%)
+    }
+
+.tt-day-column {
+    position: relative;
+    grid-row: 2;
+    border-right: 1px solid light-dark(#eee5dc, #54504b);
+    background-image: repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--tt-hour-px) - 1px),light-dark(#e9e0d6, #242220) calc(var(--tt-hour-px) - 1px),light-dark(#e9e0d6, #242220) var(--tt-hour-px))
+}
+
+    .tt-day-column:last-child {
+        border-right: 0
+    }
+
+.tt-event {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 9px;
+    border: 1px solid light-dark(#c5ddd5, #54504b);
+    border-left: 3px solid light-dark(#82bfb0, #4c9483);
+    border-radius: 10px;
+    background: light-dark(#e5f1eb, #2d2a27);
+    box-shadow: 0 3px 8px rgba(34,74,64,.05);
+    overflow: auto;
+    overflow-wrap: anywhere
+}
+
+    .tt-event strong {
+        font-size: 11px;
+        line-height: 1.3;
+        font-weight: 800;
+        color: light-dark(#304c43, #c5bfb8)
+    }
+
+    .tt-event span {
+        font-size: 10px;
+        line-height: 1.25;
+        color: light-dark(#587269, #c5bfb8)
+    }
+
+    .tt-event .tt-event-time {
+        font-size: 10px;
+        font-weight: 800;
+        color: light-dark(#2f7465, #b6e2d9);
+        font-variant-numeric: tabular-nums
+    }
+
+    .tt-event .tt-event-room {
+        color: light-dark(#4d635a, #c5bfb8)
+    }
+
+.tt-event-conflict {
+    border-color: light-dark(#dfbda7, #95684b);
+    border-left-color: light-dark(#bf835d, #95684b);
+    background: light-dark(#f8e9db, #242220)
+}
+
+    .tt-event-conflict strong, .tt-event-conflict .tt-event-time {
+        color: light-dark(#775035, #e2c8b6)
+    }
+
+    .tt-event-conflict .tt-event-warning {
+        font-weight: 800;
+        color: light-dark(#8c5033, #e4c4b4)
+    }
+
+.tt-meeting-list {
+    padding: 0 24px 22px
+}
+
+.tt-meeting-day {
+    margin-top: 8px
+}
+
+    .tt-meeting-day h3 {
+        font-size: 12px;
+        font-weight: 800;
+        color: light-dark(#71675e, #c5bfb8);
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        border-bottom: 1px solid light-dark(#e6dcd0, #54504b);
+        padding: 10px 0
+    }
+
+.tt-meeting-row {
+    display: grid;
+    grid-template-columns: 140px minmax(160px,1fr) 110px auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 4px;
+    border-bottom: 1px solid light-dark(#eee6dc, #54504b)
+}
+
+.tt-meeting-time {
+    font-weight: 800;
+    font-size: 12px;
+    color: light-dark(#34786c, #b6e2db);
+    font-variant-numeric: tabular-nums
+}
+
+.tt-meeting-row strong {
+    display: block;
+    font-size: 13px;
+    color: light-dark(#34312d, #f2eeea)
+}
+
+.tt-meeting-row small {
+    display: block;
+    margin-top: 5px;
+    color: light-dark(#776d64, #c5bfb8);
+    font-size: 11px
+}
+
+.tt-meeting-room {
+    font-size: 12px;
+    color: light-dark(#685f57, #c5bfb8)
+}
+
+.tt-list-warning {
+    font-size: 11px;
+    font-weight: 800;
+    color: light-dark(#895637, #e2c7b6);
+    background: light-dark(#f8e7d8, #242220);
+    padding: 5px 9px;
+    border-radius: 999px
+}
+
+.tt-footnote {
+    margin: 16px 0 0;
+    font-size: 12px;
+    color: light-dark(#7a6e64, #c5bfb8);
+    line-height: 1.6
+}
+
+@media(max-width:1000px) {
+    .tt-summary {
+        grid-template-columns: repeat(2,minmax(0,1fr))
+    }
+}
+
+@media(max-width:640px) {
+    .tt-heading {
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+        .tt-heading .tt-link {
+            width: 100%;
+            justify-content: center
+        }
+
+    .tt-summary {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .tt-summary-item {
+        padding: 13px
+    }
+
+        .tt-summary-item strong {
+            font-size: 15px
+        }
+
+    .tt-panel-heading {
+        padding: 17px
+    }
+
+    .tt-panel-pill {
+        display: none
+    }
+
+    .tt-scroll {
+        padding: 0 10px 12px
+    }
+
+    .tt-meeting-list {
+        padding: 0 14px 18px
+    }
+
+    .tt-meeting-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px
+    }
+
+        .tt-meeting-row > div {
+            grid-column: 1/-1;
+            grid-row: 1
+        }
+
+    .tt-meeting-time {
+        grid-column: 1
+    }
+
+    .tt-meeting-room {
+        text-align: right
+    }
+
+    .tt-list-warning {
+        justify-self: start
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .tt-page *, .tt-page *::before, .tt-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+    }
+}

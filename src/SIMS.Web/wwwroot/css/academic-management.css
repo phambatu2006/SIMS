@@ -1,0 +1,10 @@
+/* Faculty and Lecturer views use the shared Halvo surfaces and controls. */
+.sims-academic-page { --bs-gutter-x: 1.5rem; }
+.sims-academic-page .sims-academic-heading { row-gap: .75rem; }
+.sims-academic-page .sims-academic-heading h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 750;
+}
+.sims-academic-page .sims-academic-table { margin-bottom: 0; }
+.sims-academic-page .sims-academic-table td { vertical-align: middle; }
+.sims-academic-page .sims-academic-panel-footer { gap: .55rem; flex-wrap: wrap; }

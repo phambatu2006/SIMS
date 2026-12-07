@@ -1,0 +1,749 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="domain" name="Tổng thể · Lớp nghiệp vụ">
+    <mxGraphModel dx="2080" dy="1680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2080" pageHeight="1680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="domain-title" value="CLASS DIAGRAM TỔNG THỂ · SIMS" style="100" vertex="1" parent="1">
+          <mxGeometry x="24" y="1863" width="45" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=29;fontStyle=1;align=center;" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-sub" value="Mô hình lớp nghiệp vụ · Thuộc tính theo C# · Bội số theo cấu hình EF Core" style="100" vertex="1" parent="1">
+          <mxGeometry x="70" y="1863" width="31" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=17;align=center;" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-Major-AdministrativeClass" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.5042;exitY=1.0000;exitPerimeter=0;entryX=0.5042;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="Major" target="AdministrativeClass">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="490" />
+              <mxPoint x="220" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Major-AdministrativeClass-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Major-AdministrativeClass">
+          <mxGeometry x="-0.7681" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Major-AdministrativeClass-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Major-AdministrativeClass">
+          <mxGeometry x="0.7681" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeSheet-ApprovalRecord" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.4832;exitY=1.0000;exitPerimeter=0;entryX=0.4832;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="GradeSheet" target="ApprovalRecord">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="800" />
+              <mxPoint x="1190" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeSheet-ApprovalRecord-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeSheet-ApprovalRecord">
+          <mxGeometry x="-0.6667" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeSheet-ApprovalRecord-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeSheet-ApprovalRecord">
+          <mxGeometry x="0.6667" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-ApprovalRecord" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.7456;exitPerimeter=0;entryX=0.0000;entryY=0.5128;entryPerimeter=0;" edge="1" parent="1" source="UserAccount" target="ApprovalRecord">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="1040" />
+              <mxPoint x="1050" y="1040" />
+              <mxPoint x="1050" y="950" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-ApprovalRecord-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-ApprovalRecord">
+          <mxGeometry x="-0.9363" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-ApprovalRecord-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-ApprovalRecord">
+          <mxGeometry x="0.9363" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-AuditLog" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.0000;exitY=0.4825;exitPerimeter=0;entryX=0.5042;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="UserAccount" target="AuditLog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="980" />
+              <mxPoint x="350" y="980" />
+              <mxPoint x="350" y="1120" />
+              <mxPoint x="220" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-AuditLog-a" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-AuditLog">
+          <mxGeometry x="-0.9123" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-AuditLog-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-AuditLog">
+          <mxGeometry x="0.9123" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-ClassSchedule" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.3448;exitPerimeter=0;entryX=0.0000;entryY=0.5128;entryPerimeter=0;" edge="1" parent="1" source="CourseSection" target="ClassSchedule">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="420" />
+              <mxPoint x="1050" y="420" />
+              <mxPoint x="1050" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-ClassSchedule-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-CourseSection-ClassSchedule">
+          <mxGeometry x="-0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-ClassSchedule-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-CourseSection-ClassSchedule">
+          <mxGeometry x="0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Course-CourseSection" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.5042;exitY=1.0000;exitPerimeter=0;entryX=0.3361;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="Course" target="CourseSection">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="290" />
+              <mxPoint x="870" y="340" />
+              <mxPoint x="830" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Course-CourseSection-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Course-CourseSection">
+          <mxGeometry x="-0.7538" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Course-CourseSection-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Course-CourseSection">
+          <mxGeometry x="0.7538" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Semester-CourseSection" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.4832;exitY=1.0000;exitPerimeter=0;entryX=0.6723;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="Semester" target="CourseSection">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="290" />
+              <mxPoint x="1190" y="340" />
+              <mxPoint x="910" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Semester-CourseSection-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Semester-CourseSection">
+          <mxGeometry x="-0.9135" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Semester-CourseSection-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Semester-CourseSection">
+          <mxGeometry x="0.9135" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Lecturer-CourseSection" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.5128;exitPerimeter=0;entryX=0.0000;entryY=0.5172;entryPerimeter=0;" edge="1" parent="1" source="Lecturer" target="CourseSection">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="230" />
+              <mxPoint x="730" y="230" />
+              <mxPoint x="730" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Lecturer-CourseSection-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Lecturer-CourseSection">
+          <mxGeometry x="-0.8958" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Lecturer-CourseSection-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Lecturer-CourseSection">
+          <mxGeometry x="0.8958" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Student-Enrollment" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.5172;exitPerimeter=0;entryX=0.0000;entryY=0.5072;entryPerimeter=0;" edge="1" parent="1" source="Student" target="Enrollment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="690" />
+              <mxPoint x="730" y="690" />
+              <mxPoint x="730" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Student-Enrollment-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Student-Enrollment">
+          <mxGeometry x="-0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Student-Enrollment-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Student-Enrollment">
+          <mxGeometry x="0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-Enrollment" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.5042;exitY=1.0000;exitPerimeter=0;entryX=0.5042;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="CourseSection" target="Enrollment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="560" />
+              <mxPoint x="870" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-Enrollment-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-CourseSection-Enrollment">
+          <mxGeometry x="-0.5152" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-Enrollment-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-CourseSection-Enrollment">
+          <mxGeometry x="0.5152" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeEntry-GradeChangeHistory" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.5128;exitPerimeter=0;entryX=0.0000;entryY=0.5172;entryPerimeter=0;" edge="1" parent="1" source="GradeEntry" target="GradeChangeHistory">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1660" y="680" />
+              <mxPoint x="1700" y="680" />
+              <mxPoint x="1700" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeEntry-GradeChangeHistory-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeEntry-GradeChangeHistory">
+          <mxGeometry x="-0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeEntry-GradeChangeHistory-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeEntry-GradeChangeHistory">
+          <mxGeometry x="0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-GradeChangeHistory" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.4825;exitPerimeter=0;entryX=0.4832;entryY=1.0000;entryPerimeter=0;" edge="1" parent="1" source="UserAccount" target="GradeChangeHistory">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="980" />
+              <mxPoint x="1040" y="980" />
+              <mxPoint x="1040" y="800" />
+              <mxPoint x="1840" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-GradeChangeHistory-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-GradeChangeHistory">
+          <mxGeometry x="-0.9769" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-GradeChangeHistory-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-GradeChangeHistory">
+          <mxGeometry x="0.9769" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Course-GradeComponent" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=0.5042;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="Course" target="GradeComponent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="210" />
+              <mxPoint x="1060" y="210" />
+              <mxPoint x="1060" y="330" />
+              <mxPoint x="1520" y="330" />
+              <mxPoint x="1520" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Course-GradeComponent-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Course-GradeComponent">
+          <mxGeometry x="-0.9531" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Course-GradeComponent-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Course-GradeComponent">
+          <mxGeometry x="0.9531" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeSheet-GradeEntry" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.5172;exitPerimeter=0;entryX=0.0000;entryY=0.5128;entryPerimeter=0;" edge="1" parent="1" source="GradeSheet" target="GradeEntry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1340" y="690" />
+              <mxPoint x="1380" y="690" />
+              <mxPoint x="1380" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeSheet-GradeEntry-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeSheet-GradeEntry">
+          <mxGeometry x="-0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeSheet-GradeEntry-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeSheet-GradeEntry">
+          <mxGeometry x="0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Enrollment-GradeEntry" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.5042;exitY=1.0000;exitPerimeter=0;entryX=0.5042;entryY=1.0000;entryPerimeter=0;" edge="1" parent="1" source="Enrollment" target="GradeEntry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="760" />
+              <mxPoint x="870" y="790" />
+              <mxPoint x="1520" y="790" />
+              <mxPoint x="1520" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Enrollment-GradeEntry-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Enrollment-GradeEntry">
+          <mxGeometry x="-0.9565" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Enrollment-GradeEntry-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Enrollment-GradeEntry">
+          <mxGeometry x="0.9565" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeComponent-GradeEntry" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.5042;exitY=1.0000;exitPerimeter=0;entryX=0.5042;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="GradeComponent" target="GradeEntry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1520" y="520" />
+              <mxPoint x="1520" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeComponent-GradeEntry-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeComponent-GradeEntry">
+          <mxGeometry x="-0.6863" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-GradeComponent-GradeEntry-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-GradeComponent-GradeEntry">
+          <mxGeometry x="0.6863" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-GradeSheet" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.6897;exitPerimeter=0;entryX=0.4832;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="CourseSection" target="GradeSheet">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="480" />
+              <mxPoint x="1060" y="480" />
+              <mxPoint x="1060" y="580" />
+              <mxPoint x="1190" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-GradeSheet-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-CourseSection-GradeSheet">
+          <mxGeometry x="-0.9006" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-CourseSection-GradeSheet-z" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-CourseSection-GradeSheet">
+          <mxGeometry x="0.9006" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Faculty-Lecturer" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.4762;exitPerimeter=0;entryX=0.0000;entryY=0.5128;entryPerimeter=0;" edge="1" parent="1" source="Faculty" target="Lecturer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="190" />
+              <mxPoint x="400" y="190" />
+              <mxPoint x="400" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Faculty-Lecturer-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Faculty-Lecturer">
+          <mxGeometry x="-0.7480" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Faculty-Lecturer-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Faculty-Lecturer">
+          <mxGeometry x="0.7480" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Faculty-Major" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.5042;exitY=1.0000;exitPerimeter=0;entryX=0.5042;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="Faculty" target="Major">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="260" />
+              <mxPoint x="220" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Faculty-Major-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Faculty-Major">
+          <mxGeometry x="-0.7460" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Faculty-Major-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Faculty-Major">
+          <mxGeometry x="0.7460" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-Notification" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.0000;exitY=0.7456;exitPerimeter=0;entryX=0.5042;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="UserAccount" target="Notification">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="1040" />
+              <mxPoint x="360" y="1040" />
+              <mxPoint x="360" y="1350" />
+              <mxPoint x="220" y="1350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-Notification-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-Notification">
+          <mxGeometry x="-0.9402" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-Notification-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-Notification">
+          <mxGeometry x="0.9402" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Semester-RegistrationPeriod" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=0.0000;entryY=0.5128;entryPerimeter=0;" edge="1" parent="1" source="Semester" target="RegistrationPeriod">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1340" y="210" />
+              <mxPoint x="1380" y="210" />
+              <mxPoint x="1380" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Semester-RegistrationPeriod-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Semester-RegistrationPeriod">
+          <mxGeometry x="-0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Semester-RegistrationPeriod-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Semester-RegistrationPeriod">
+          <mxGeometry x="0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Role-RolePermission" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.4902;exitPerimeter=0;entryX=0.0000;entryY=0.4762;entryPerimeter=0;" edge="1" parent="1" source="Role" target="RolePermission">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="1420" />
+              <mxPoint x="730" y="1420" />
+              <mxPoint x="730" y="1410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Role-RolePermission-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Role-RolePermission">
+          <mxGeometry x="-0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Role-RolePermission-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Role-RolePermission">
+          <mxGeometry x="0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Permission-RolePermission" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.0000;exitY=0.4902;exitPerimeter=0;entryX=1.0000;entryY=0.4762;entryPerimeter=0;" edge="1" parent="1" source="Permission" target="RolePermission">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="1420" />
+              <mxPoint x="1010" y="1420" />
+              <mxPoint x="1010" y="1410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Permission-RolePermission-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Permission-RolePermission">
+          <mxGeometry x="-0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Permission-RolePermission-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Permission-RolePermission">
+          <mxGeometry x="0.6701" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-AdministrativeClass-Student" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=1.0000;exitY=0.4902;exitPerimeter=0;entryX=0.0000;entryY=0.5172;entryPerimeter=0;" edge="1" parent="1" source="AdministrativeClass" target="Student">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="650" />
+              <mxPoint x="400" y="650" />
+              <mxPoint x="400" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-AdministrativeClass-Student-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-AdministrativeClass-Student">
+          <mxGeometry x="-0.7480" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-AdministrativeClass-Student-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-AdministrativeClass-Student">
+          <mxGeometry x="0.7480" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Student-UserAccount" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.4832;exitY=1.0000;exitPerimeter=0;entryX=0.4832;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="Student" target="UserAccount">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="800" />
+              <mxPoint x="540" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Student-UserAccount-a" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Student-UserAccount">
+          <mxGeometry x="-0.6667" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Student-UserAccount-z" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Student-UserAccount">
+          <mxGeometry x="0.6667" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Lecturer-UserAccount" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.4832;exitY=1.0000;exitPerimeter=0;entryX=1.0000;entryY=0.2632;entryPerimeter=0;" edge="1" parent="1" source="Lecturer" target="UserAccount">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="330" />
+              <mxPoint x="540" y="590" />
+              <mxPoint x="690" y="590" />
+              <mxPoint x="690" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Lecturer-UserAccount-a" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Lecturer-UserAccount">
+          <mxGeometry x="-0.9600" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Lecturer-UserAccount-z" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Lecturer-UserAccount">
+          <mxGeometry x="0.9600" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-UserRoleAssignment" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.4832;exitY=1.0000;exitPerimeter=0;entryX=0.4832;entryY=0.0000;entryPerimeter=0;" edge="1" parent="1" source="UserAccount" target="UserRoleAssignment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-UserRoleAssignment-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-UserRoleAssignment">
+          <mxGeometry x="-0.3800" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-UserRoleAssignment-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-UserRoleAssignment">
+          <mxGeometry x="0.3800" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Role-UserRoleAssignment" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.4832;exitY=0.0000;exitPerimeter=0;entryX=0.4832;entryY=1.0000;entryPerimeter=0;" edge="1" parent="1" source="Role" target="UserRoleAssignment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="1350" />
+              <mxPoint x="540" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Role-UserRoleAssignment-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Role-UserRoleAssignment">
+          <mxGeometry x="-0.6522" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-Role-UserRoleAssignment-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-Role-UserRoleAssignment">
+          <mxGeometry x="0.6522" y="0" relative="1" as="geometry">
+            <mxPoint x="19" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-UserScopeAssignment" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.3;strokeColor=#5B7187;jumpStyle=arc;jumpSize=6;exitX=0.0000;exitY=0.2632;exitPerimeter=0;entryX=1.0000;entryY=0.5128;entryPerimeter=0;" edge="1" parent="1" source="UserAccount" target="UserScopeAssignment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="930" />
+              <mxPoint x="360" y="930" />
+              <mxPoint x="360" y="950" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-UserScopeAssignment-a" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-UserScopeAssignment">
+          <mxGeometry x="-0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-UserAccount-UserScopeAssignment-z" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=12;fontColor=#20384E;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel-UserAccount-UserScopeAssignment">
+          <mxGeometry x="0.7009" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ClassSchedule" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;b&gt;ClassSchedule&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ ScheduleId: int&lt;/div&gt;&lt;div&gt;+ SectionId: int&lt;/div&gt;&lt;div&gt;+ DayOfWeek: byte&lt;/div&gt;&lt;div&gt;+ StartTime: TimeOnly&lt;/div&gt;&lt;div&gt;+ EndTime: TimeOnly&lt;/div&gt;&lt;div&gt;+ Room: string&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="360" width="238" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="Course" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;b&gt;Course&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ CourseId: int&lt;/div&gt;&lt;div&gt;+ CourseCode: string&lt;/div&gt;&lt;div&gt;+ CourseName: string&lt;/div&gt;&lt;div&gt;+ Credits: int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="750" y="150" width="238" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="CourseSection" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;b&gt;CourseSection&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ SectionId: int&lt;/div&gt;&lt;div&gt;+ SectionCode: string&lt;/div&gt;&lt;div&gt;+ CourseId: int&lt;/div&gt;&lt;div&gt;+ SemesterId: int&lt;/div&gt;&lt;div&gt;+ LecturerId: int&lt;/div&gt;&lt;div&gt;+ Capacity: int&lt;/div&gt;&lt;div&gt;+ Status: string&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="750" y="360" width="238" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="Enrollment" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;b&gt;Enrollment&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ EnrollmentId: long&lt;/div&gt;&lt;div&gt;+ StudentId: int&lt;/div&gt;&lt;div&gt;+ SectionId: int&lt;/div&gt;&lt;div&gt;+ RegisteredAt: DateTime&lt;/div&gt;&lt;div&gt;+ RegistrationStatus: string&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="750" y="600" width="238" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="RegistrationPeriod" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;b&gt;RegistrationPeriod&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ RegistrationPeriodId: int&lt;/div&gt;&lt;div&gt;+ SemesterId: int&lt;/div&gt;&lt;div&gt;+ PeriodName: string&lt;/div&gt;&lt;div&gt;+ StartAt: DateTime&lt;/div&gt;&lt;div&gt;+ EndAt: DateTime&lt;/div&gt;&lt;div&gt;+ Status: string&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="150" width="238" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="Semester" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;b&gt;Semester&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ SemesterId: int&lt;/div&gt;&lt;div&gt;+ SemesterName: string&lt;/div&gt;&lt;div&gt;+ StartDate: DateOnly&lt;/div&gt;&lt;div&gt;+ EndDate: DateOnly&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="150" width="238" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ApprovalRecord" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;ApprovalRecord&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ ApprovalRecordId: long&lt;/div&gt;&lt;div&gt;+ GradeSheetId: int&lt;/div&gt;&lt;div&gt;+ DecidedBy: int&lt;/div&gt;&lt;div&gt;+ Decision: string&lt;/div&gt;&lt;div&gt;+ Reason: string?&lt;/div&gt;&lt;div&gt;+ DecidedAt: DateTime&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="870" width="238" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="GradeChangeHistory" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;GradeChangeHistory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ HistoryId: long&lt;/div&gt;&lt;div&gt;+ GradeEntryId: long&lt;/div&gt;&lt;div&gt;+ ChangedBy: int&lt;/div&gt;&lt;div&gt;+ OldScore: decimal?&lt;/div&gt;&lt;div&gt;+ NewScore: decimal&lt;/div&gt;&lt;div&gt;+ Reason: string&lt;/div&gt;&lt;div&gt;+ ChangedAt: DateTime&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1725" y="600" width="238" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="GradeComponent" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;GradeComponent&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ ComponentId: int&lt;/div&gt;&lt;div&gt;+ CourseId: int&lt;/div&gt;&lt;div&gt;+ ComponentName: string&lt;/div&gt;&lt;div&gt;+ Weight: decimal&lt;/div&gt;&lt;div&gt;+ IsRequired: bool&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="360" width="238" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="GradeEntry" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;GradeEntry&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ GradeEntryId: long&lt;/div&gt;&lt;div&gt;+ GradeSheetId: int&lt;/div&gt;&lt;div&gt;+ EnrollmentId: long&lt;/div&gt;&lt;div&gt;+ ComponentId: int&lt;/div&gt;&lt;div&gt;+ Score: decimal?&lt;/div&gt;&lt;div&gt;+ UpdatedAt: DateTime?&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="600" width="238" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="GradeSheet" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;GradeSheet&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ GradeSheetId: int&lt;/div&gt;&lt;div&gt;+ SectionId: int&lt;/div&gt;&lt;div&gt;+ Status: string&lt;/div&gt;&lt;div&gt;+ SubmittedAt: DateTime?&lt;/div&gt;&lt;div&gt;+ ApprovedAt: DateTime?&lt;/div&gt;&lt;div&gt;+ PublishedAt: DateTime?&lt;/div&gt;&lt;div&gt;+ RowVersion: byte[]&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="600" width="238" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="AdministrativeClass" value="&lt;div style=&quot;color:#234A75;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #5477A9;&quot;&gt;&lt;b&gt;AdministrativeClass&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ ClassId: int&lt;/div&gt;&lt;div&gt;+ ClassName: string&lt;/div&gt;&lt;div&gt;+ MajorId: int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E6F0FF;strokeColor=#5477A9;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="600" width="238" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="Faculty" value="&lt;div style=&quot;color:#234A75;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #5477A9;&quot;&gt;&lt;b&gt;Faculty&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ FacultyId: int&lt;/div&gt;&lt;div&gt;+ FacultyName: string&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E6F0FF;strokeColor=#5477A9;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="150" width="238" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Lecturer" value="&lt;div style=&quot;color:#234A75;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #5477A9;&quot;&gt;&lt;b&gt;Lecturer&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ LecturerId: int&lt;/div&gt;&lt;div&gt;+ LecturerCode: string&lt;/div&gt;&lt;div&gt;+ FullName: string&lt;/div&gt;&lt;div&gt;+ Email: string&lt;/div&gt;&lt;div&gt;+ Status: string&lt;/div&gt;&lt;div&gt;+ FacultyId: int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E6F0FF;strokeColor=#5477A9;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="425" y="150" width="238" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="Major" value="&lt;div style=&quot;color:#234A75;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #5477A9;&quot;&gt;&lt;b&gt;Major&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ MajorId: int&lt;/div&gt;&lt;div&gt;+ MajorName: string&lt;/div&gt;&lt;div&gt;+ FacultyId: int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E6F0FF;strokeColor=#5477A9;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="360" width="238" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="Student" value="&lt;div style=&quot;color:#234A75;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #5477A9;&quot;&gt;&lt;b&gt;Student&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ StudentId: int&lt;/div&gt;&lt;div&gt;+ StudentCode: string&lt;/div&gt;&lt;div&gt;+ FullName: string&lt;/div&gt;&lt;div&gt;+ Email: string&lt;/div&gt;&lt;div&gt;+ Phone: string?&lt;/div&gt;&lt;div&gt;+ Status: string&lt;/div&gt;&lt;div&gt;+ ClassId: int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E6F0FF;strokeColor=#5477A9;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="425" y="600" width="238" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="UserAccount" value="&lt;div style=&quot;color:#234A75;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #5477A9;&quot;&gt;&lt;b&gt;UserAccount&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ UserId: int&lt;/div&gt;&lt;div&gt;+ Username: string&lt;/div&gt;&lt;div&gt;+ PasswordHash: string&lt;/div&gt;&lt;div&gt;+ IsLocked: bool&lt;/div&gt;&lt;div&gt;+ Status: string&lt;/div&gt;&lt;div&gt;+ StudentId: int?&lt;/div&gt;&lt;div&gt;+ LecturerId: int?&lt;/div&gt;&lt;div&gt;+ SecurityStamp: string&lt;/div&gt;&lt;div&gt;+ FailedLoginAttempts: int&lt;/div&gt;&lt;div&gt;+ LockoutEndUtc: DateTime?&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E6F0FF;strokeColor=#5477A9;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="425" y="870" width="238" height="228" as="geometry" />
+        </mxCell>
+        <mxCell id="Notification" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;Notification&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ NotificationId: long&lt;/div&gt;&lt;div&gt;+ UserId: int&lt;/div&gt;&lt;div&gt;+ Title: string&lt;/div&gt;&lt;div&gt;+ Message: string&lt;/div&gt;&lt;div&gt;+ CreatedAt: DateTime&lt;/div&gt;&lt;div&gt;+ IsRead: bool&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1370" width="238" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditLog" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;AuditLog&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ AuditLogId: long&lt;/div&gt;&lt;div&gt;+ UserId: int?&lt;/div&gt;&lt;div&gt;+ Action: string&lt;/div&gt;&lt;div&gt;+ EntityType: string&lt;/div&gt;&lt;div&gt;+ EntityId: string&lt;/div&gt;&lt;div&gt;+ Details: string?&lt;/div&gt;&lt;div&gt;+ CreatedAt: DateTime&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1140" width="238" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="Permission" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;Permission&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ PermissionId: int&lt;/div&gt;&lt;div&gt;+ PermissionCode: string&lt;/div&gt;&lt;div&gt;+ PermissionName: string&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="1370" width="238" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="Role" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;Role&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ RoleId: int&lt;/div&gt;&lt;div&gt;+ RoleName: string&lt;/div&gt;&lt;div&gt;+ Description: string?&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="425" y="1370" width="238" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="RolePermission" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;RolePermission&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ RoleId: int&lt;/div&gt;&lt;div&gt;+ PermissionId: int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1370" width="238" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="UserRoleAssignment" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;UserRoleAssignment&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ AssignmentId: long&lt;/div&gt;&lt;div&gt;+ UserId: int&lt;/div&gt;&lt;div&gt;+ RoleId: int&lt;/div&gt;&lt;div&gt;+ AssignedAt: DateTime&lt;/div&gt;&lt;div&gt;+ Status: string&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="425" y="1140" width="238" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="UserScopeAssignment" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;UserScopeAssignment&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ ScopeAssignmentId: long&lt;/div&gt;&lt;div&gt;+ UserId: int&lt;/div&gt;&lt;div&gt;+ ScopeType: string&lt;/div&gt;&lt;div&gt;+ ScopeReferenceId: string&lt;/div&gt;&lt;div&gt;+ ValidFrom: DateTime&lt;/div&gt;&lt;div&gt;+ ValidTo: DateTime?&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="870" width="238" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="legend0" value="Hồ sơ và cơ cấu học vụ" style="100" vertex="1" parent="1">
+          <mxGeometry x="1540" y="342" width="35" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#E6F0FF;strokeColor=#5477A9;fontSize=15;fontFamily=Arial;" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="Học phần, lịch và ghi danh" style="490" vertex="1" parent="1">
+          <mxGeometry x="1540" y="342" width="35" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#E5F7F0;strokeColor=#398571;fontSize=15;fontFamily=Arial;" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="Điểm và xét duyệt" style="880" vertex="1" parent="1">
+          <mxGeometry x="1540" y="342" width="35" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#F2EBFC;strokeColor=#7F64A8;fontSize=15;fontFamily=Arial;" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" value="Phân quyền, nhật ký và thông báo" style="1270" vertex="1" parent="1">
+          <mxGeometry x="1540" y="342" width="35" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#FFF0DC;strokeColor=#AC803F;fontSize=15;fontFamily=Arial;" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-notes" value="&lt;b&gt;Bội số&lt;/b&gt; · 1 = đúng một · 0..1 = tối đa một · 0..* = từ không đến nhiều.&lt;br&gt;Enrollment liên kết sinh viên với lớp học phần. UserRoleAssignment liên kết tài khoản với vai trò. RolePermission liên kết vai trò với quyền.&lt;br&gt;UserScopeAssignment.ScopeReferenceId lưu mã phạm vi; mô hình EF không khai báo khóa ngoại từ trường này sang Faculty." style="100" vertex="1" parent="1">
+          <mxGeometry x="1586" y="1863" width="76" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=15;align=left;" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="architecture" name="Kiến trúc · Ví dụ Student">
+    <mxGraphModel dx="1690" dy="1130" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1690" pageHeight="1130" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="arch-title" value="CLASS DIAGRAM · LUỒNG QUẢN LÝ SINH VIÊN" style="80" vertex="1" parent="1">
+          <mxGeometry x="22" y="1530" width="44" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=27;fontStyle=1;align=center;" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-sub" value="Ví dụ triển khai qua bốn tầng · Trích các lớp, interface và phương thức liên quan" style="80" vertex="1" parent="1">
+          <mxGeometry x="66" y="1530" width="34" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=17;align=center;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-web" value="" style="100" vertex="1" parent="1">
+          <mxGeometry x="124" y="1490" width="158" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#E6F0FF;opacity=38;strokeColor=#5477A9;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-web-caption" value="SIMS.Web" style="114" vertex="1" parent="1">
+          <mxGeometry x="131" y="250" width="24" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=15;fontStyle=1;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-app" value="" style="100" vertex="1" parent="1">
+          <mxGeometry x="306" y="1490" width="334" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#E5F7F0;opacity=38;strokeColor=#398571;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-app-caption" value="SIMS.Application" style="114" vertex="1" parent="1">
+          <mxGeometry x="313" y="250" width="24" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=15;fontStyle=1;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-infra" value="" style="100" vertex="1" parent="1">
+          <mxGeometry x="664" y="1490" width="201" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#F2EBFC;opacity=38;strokeColor=#7F64A8;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-infra-caption" value="SIMS.Infrastructure" style="114" vertex="1" parent="1">
+          <mxGeometry x="671" y="250" width="24" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=15;fontStyle=1;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-domain" value="" style="100" vertex="1" parent="1">
+          <mxGeometry x="889" y="1490" width="175" height="rounded=1;arcSize=9;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#FFF0DC;opacity=38;strokeColor=#AC803F;" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-domain-caption" value="SIMS.Domain" style="114" vertex="1" parent="1">
+          <mxGeometry x="896" y="250" width="24" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=15;fontStyle=1;" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-StudentController-IStudentService" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=open;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="StudentController" target="IStudentService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-StudentService-IStudentService" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=block;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="StudentService" target="IStudentService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-StudentService-IStudentRepository" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=open;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="StudentService" target="IStudentRepository">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-StudentService-IUnitOfWork" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=open;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="StudentService" target="IUnitOfWork">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-StudentRepository-IStudentRepository" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=block;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="StudentRepository" target="IStudentRepository">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-UnitOfWork-IUnitOfWork" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=block;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="UnitOfWork" target="IUnitOfWork">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-StudentRepository-SIMSDbContext" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=open;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="StudentRepository" target="SIMSDbContext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-UnitOfWork-SIMSDbContext" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=open;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="UnitOfWork" target="SIMSDbContext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-SIMSDbContext-Student" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=7 4;endArrow=open;endFill=0;endSize=10;strokeColor=#4B6580;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="SIMSDbContext" target="Student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="StudentController" value="&lt;div style=&quot;color:#234A75;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #5477A9;&quot;&gt;&lt;b&gt;StudentController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;- _studentService: IStudentService&lt;/div&gt;&lt;div&gt;+ Create(…)&lt;/div&gt;&lt;div&gt;+ Edit(…)&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E6F0FF;strokeColor=#5477A9;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="157" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="IStudentService" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;div style=&quot;font-size:12px&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;/div&gt;&lt;b&gt;IStudentService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ GetByIdAsync(…)&lt;/div&gt;&lt;div&gt;+ CreateAsync(…)&lt;/div&gt;&lt;div&gt;+ UpdateAsync(…)&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="343" width="360" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="StudentService" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;b&gt;StudentService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;- _studentRepository: IStudentRepository&lt;/div&gt;&lt;div&gt;- _unitOfWork: IUnitOfWork&lt;/div&gt;&lt;div&gt;+ CreateAsync(…)&lt;/div&gt;&lt;div&gt;+ UpdateAsync(…)&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="505" width="360" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="IStudentRepository" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;div style=&quot;font-size:12px&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;/div&gt;&lt;b&gt;IStudentRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ GetByIdAsync(…)&lt;/div&gt;&lt;div&gt;+ ClassExistsAsync(…)&lt;/div&gt;&lt;div&gt;+ AddAsync(…)&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="230" y="504" width="300" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="IUnitOfWork" value="&lt;div style=&quot;color:#18614F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #398571;&quot;&gt;&lt;div style=&quot;font-size:12px&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;/div&gt;&lt;b&gt;IUnitOfWork&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ SaveChangesAsync(…)&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#E5F7F0;strokeColor=#398571;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="504" width="300" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="StudentRepository" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;StudentRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;- _context: SIMSDbContext&lt;/div&gt;&lt;div&gt;+ GetByIdAsync(…)&lt;/div&gt;&lt;div&gt;+ AddAsync(…)&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="230" y="702" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="SIMSDbContext" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;SIMSDbContext&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ Students: DbSet&amp;lt;Student&amp;gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="710" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="UnitOfWork" value="&lt;div style=&quot;color:#594082;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #7F64A8;&quot;&gt;&lt;b&gt;UnitOfWork&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;- _context: SIMSDbContext&lt;/div&gt;&lt;div&gt;+ SaveChangesAsync(…)&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#F2EBFC;strokeColor=#7F64A8;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="709" width="300" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="Student" value="&lt;div style=&quot;color:#76541F;text-align:center;font-size:16px;line-height:18px;padding:5px 0 6px;border-bottom:1px solid #AC803F;&quot;&gt;&lt;b&gt;Student&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding-top:6px;text-align:left;font-size:13px;line-height:18px;&quot;&gt;&lt;div&gt;+ StudentId: int&lt;/div&gt;&lt;div&gt;+ StudentCode: string&lt;/div&gt;&lt;div&gt;+ FullName: string&lt;/div&gt;&lt;div&gt;+ ClassId: int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=nowrap;overflow=hidden;fillColor=#FFF0DC;strokeColor=#AC803F;strokeWidth=1.4;fontFamily=Arial;fontColor=#172B3E;align=left;verticalAlign=top;spacingTop=4;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="918" width="360" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-notes" value="Mũi tên nét đứt đầu mở = phụ thuộc. Mũi tên nét đứt đầu tam giác rỗng = hiện thực interface." style="100" vertex="1" parent="1">
+          <mxGeometry x="1075" y="1490" width="37" height="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontColor=#20384E;fontSize=14;align=left;" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

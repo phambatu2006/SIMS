@@ -1,0 +1,16 @@
+﻿SIMS GRADE TEST FINAL REPORT
+============================
+
+
+Group            ExitCode Status
+-----            -------- ------
+GradeMain               0 PASSED
+GradeReadOnly           0 PASSED
+GradeConcurrency        0 PASSED
+
+
+
+
+Failed Test Count: 0
+
+

@@ -1,0 +1,184 @@
+@using SIMS.Application.Authorization
+@using SIMS.Application.Interfaces.Services
+@inject IGradeAuthorizationContextProvider GradeContext
+@{
+    ViewData["Title"] = "Overview";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    bool Can(string permission) => signedIn && User.HasClaim("Permission", permission);
+    var isAdmin = Can("users.manage");
+    var canStudents = Can(StudentPermissions.View);
+    var canLecturers = Can(LecturerPermissions.View);
+    var canFaculties = Can(FacultyPermissions.View);
+    var canCourses = Can(CoursePermissions.View);
+    var canSections = Can(CourseSectionPermissions.View);
+    var canEnrollments = Can(EnrollmentPermissions.View);
+    var canPeriods = Can(RegistrationPeriodPermissions.View);
+    var canCreateGradeSheets = Can(CoursePermissions.Manage);
+    var canGrades = Can(GradePermissions.View);
+    var canReview = Can(GradePermissions.Review);
+    var canPublish = Can(GradePermissions.Publish);
+    var gradeContext = signedIn ? await GradeContext.GetCurrentAsync(Context.RequestAborted) : null;
+    ViewData["GradeAuthorizationContext"] = gradeContext;
+    var portal = new PortalNavigation(gradeContext, canGrades);
+    var roles = gradeContext?.Roles ?? Array.Empty<string>();
+
+    string DisplayRole(string role) => role switch
+    {
+        GradeRolePermissionRules.AcademicApprover => "Academic Approver",
+        GradeRolePermissionRules.AcademicStaff => "Academic Staff",
+        _ => role
+    };
+
+    var focusRole = roles.FirstOrDefault(role => GradeRolePermissionRules.IsValidRole(role));
+    var showStudentOverview = focusRole == GradeRolePermissionRules.Student && portal.Student;
+    var showApproverOverview = focusRole == GradeRolePermissionRules.AcademicApprover && canGrades && canReview
+        && gradeContext?.HasRoleAndPermission(GradeRolePermissionRules.AcademicApprover, GradePermissions.View) == true
+        && gradeContext.HasRoleAndPermission(GradeRolePermissionRules.AcademicApprover, GradePermissions.Review);
+    bool Effective(string permission) => Can(permission) && gradeContext?.HasPermission(permission) == true;
+    var showAdminOverview = focusRole == GradeRolePermissionRules.Admin
+        && (Effective("users.manage") || Effective(StudentPermissions.View)
+            || Effective(LecturerPermissions.View) || Effective(CourseSectionPermissions.View));
+    var showTeachingOverview = focusRole == GradeRolePermissionRules.Lecturer && Effective(GradePermissions.View);
+    var showStaffOverview = focusRole == GradeRolePermissionRules.AcademicStaff
+        && ((Effective(GradePermissions.View) && Effective(GradePermissions.Publish))
+            || Effective(RegistrationPeriodPermissions.View) || Effective(CourseSectionPermissions.View));
+    var hasOverviewPanels = showStudentOverview || showApproverOverview || showAdminOverview
+        || showTeachingOverview || showStaffOverview;
+    var priority = focusRole switch
+    {
+        GradeRolePermissionRules.Admin when isAdmin =>
+            (Title: "Manage accounts and roles", Description: "Review user access and profile links.", Controller: "Account", ActionLabel: "Open Accounts & Roles"),
+        GradeRolePermissionRules.Admin when canStudents =>
+            (Title: "Manage student records", Description: "Find and update student profiles.", Controller: "Student", ActionLabel: "Open Students"),
+        GradeRolePermissionRules.Lecturer when portal.GradeManagement =>
+            (Title: "Work with grade sheets", Description: "Open grade sheets for your assigned sections.", Controller: "Grade", ActionLabel: "Open Grade Management"),
+        GradeRolePermissionRules.Student when portal.Student =>
+            (Title: "View your timetable", Description: "Check your weekly schedule for registered classes.", Controller: "MyTimetable", ActionLabel: "Open My Timetable"),
+        GradeRolePermissionRules.AcademicApprover when portal.GradeManagement && canReview =>
+            (Title: "Review submitted grade sheets", Description: "Open Grade Management and choose a submitted sheet in your assigned faculty.", Controller: "Grade", ActionLabel: "Open Grade Management"),
+        GradeRolePermissionRules.AcademicStaff when portal.GradeManagement && canPublish =>
+            (Title: "Publish approved grade sheets", Description: "Open Grade Management and select an approved sheet to review and publish.", Controller: "Grade", ActionLabel: "Open Grade Management"),
+        _ => (Title: "Find your tools", Description: "Open the modules available to your account from Quick access below.", Controller: "", ActionLabel: "")
+    };
+    var greeting = DateTime.Now.Hour < 12 ? "Good morning" : DateTime.Now.Hour < 18 ? "Good afternoon" : "Good evening";
+}
+<div class="sims-overview-lead @(!signedIn || hasOverviewPanels ? "sims-overview-guest" : null)">
+    <section class="sims-welcome-card">
+        <div class="sims-welcome-content">
+            @if (signedIn)
+            {
+                <h1>@Ui.T(greeting), @(User.Identity?.Name ?? Ui.T("SIMS user"))</h1>
+                <div class="sims-welcome-chips" aria-label="@(Ui.T("Account roles and date"))">
+                    @foreach (var role in roles)
+                    {
+                        <span class="sims-mini-chip"><svg aria-hidden="true"><use href="#s-user" /></svg>@Ui.T(DisplayRole(role))</span>
+                    }
+                    <span class="sims-mini-chip sims-chip-muted"><svg aria-hidden="true"><use href="#s-calendar" /></svg>@DateTime.Now.ToString("ddd, dd MMM yyyy", System.Globalization.CultureInfo.CurrentUICulture)</span>
+                </div>
+            }
+            else
+            {
+                <h1>@Ui.T("Welcome to SIMS")</h1>
+                <p>@Ui.T("Student Information Management System")</p>
+                <a asp-controller="Account" asp-action="Login" class="btn sims-solid-btn">@Ui.T("Sign in")</a>
+            }
+        </div>
+        <div class="sims-hero-mark" aria-hidden="true"><svg aria-hidden="true"><use href="#s-cap" /></svg></div>
+    </section>
+    @if (signedIn && !hasOverviewPanels)
+    {
+        <section class="sims-information-card sims-overview-priority">
+            <span class="sims-eyebrow">@Ui.T("WORKSPACE PRIORITY")</span>
+            <h2>@Ui.T(priority.Title)</h2>
+            <p>@Ui.T(priority.Description)</p>
+            @if (!string.IsNullOrEmpty(priority.Controller))
+            {
+                <a class="btn btn-primary" asp-controller="@priority.Controller" asp-action="Index">@Ui.T(priority.ActionLabel)</a>
+            }
+        </section>
+    }
+</div>
+
+@if (signedIn)
+{
+    if (portal.Lecturer)
+    {
+        @await Component.InvokeAsync("NextTeachingClass")
+    }
+
+    if (showStudentOverview)
+    {
+        @await Component.InvokeAsync("StudentOverview")
+    }
+    else if (showApproverOverview)
+    {
+        @await Component.InvokeAsync("ApproverOverview", new { context = gradeContext })
+    }
+    else if (showAdminOverview)
+    {
+        @await Component.InvokeAsync("AdminOverview", new { context = gradeContext })
+    }
+    else if (showTeachingOverview || showStaffOverview)
+    {
+        @await Component.InvokeAsync("GradeWorkOverview", new { context = gradeContext, role = focusRole })
+    }
+    <div class="sims-section-heading"><h2>@Ui.T("Quick access")</h2></div>
+    <div class="sims-module-grid">
+        @if (canStudents)
+        {
+            <a class="sims-module-card" asp-controller="Student" asp-action="Index"><span class="sims-module-icon icon-bg-teal"><svg aria-hidden="true"><use href="#s-users" /></svg></span><span class="sims-module-title">@Ui.T("Students")</span><span class="sims-module-desc">@Ui.T("Student records and profiles")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canLecturers)
+        {
+            <a class="sims-module-card" asp-controller="Lecturer" asp-action="Index"><span class="sims-module-icon icon-bg-amber"><svg aria-hidden="true"><use href="#s-cap" /></svg></span><span class="sims-module-title">@Ui.T("Lecturers")</span><span class="sims-module-desc">@Ui.T("Faculty teaching profiles")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canFaculties)
+        {
+            <a class="sims-module-card" asp-controller="Faculty" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-building" /></svg></span><span class="sims-module-title">@Ui.T("Faculties")</span><span class="sims-module-desc">@Ui.T("Academic departments")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canCourses)
+        {
+            <a class="sims-module-card" asp-controller="Course" asp-action="Index"><span class="sims-module-icon icon-bg-lavender"><svg aria-hidden="true"><use href="#s-book" /></svg></span><span class="sims-module-title">@Ui.T("Courses")</span><span class="sims-module-desc">@Ui.T("Courses and curricula")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canSections)
+        {
+            <a class="sims-module-card" asp-controller="CourseSection" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-layers" /></svg></span><span class="sims-module-title">@Ui.T("Course Sections")</span><span class="sims-module-desc">@Ui.T("Teaching assignments")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canSections)
+        {
+            <a class="sims-module-card" asp-controller="ClassSchedule" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-calendar" /></svg></span><span class="sims-module-title">@Ui.T("Class Schedules")</span><span class="sims-module-desc">@Ui.T("View weekly schedules for course sections")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canEnrollments)
+        {
+            <a class="sims-module-card" asp-controller="Enrollment" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-check" /></svg></span><span class="sims-module-title">@Ui.T("Enrollments")</span><span class="sims-module-desc">@Ui.T("Student course registration")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canPeriods)
+        {
+            <a class="sims-module-card" asp-controller="RegistrationPeriod" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-calendar" /></svg></span><span class="sims-module-title">@Ui.T("Registration Periods")</span><span class="sims-module-desc">@Ui.T("Academic registration windows")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (isAdmin)
+        {
+            <a class="sims-module-card" asp-controller="Account" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-shield" /></svg></span><span class="sims-module-title">@Ui.T("Accounts & Roles")</span><span class="sims-module-desc">@Ui.T("Access and profile linking")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (canCreateGradeSheets)
+        {
+            <a class="sims-module-card" asp-controller="GradeSheetCreation" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-chart" /></svg></span><span class="sims-module-title">@Ui.T("Create Grade Sheet")</span><span class="sims-module-desc">@Ui.T("Create draft sheets for eligible course sections")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (portal.GradeManagement)
+        {
+            <a class="sims-module-card" asp-controller="Grade" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-chart" /></svg></span><span class="sims-module-title">@Ui.T("Grade Management")</span><span class="sims-module-desc">@Ui.T("Sheets, scores and approvals")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (portal.Student)
+        {
+            <a class="sims-module-card" asp-controller="MyTimetable" asp-action="Index"><span class="sims-module-icon icon-bg-teal"><svg aria-hidden="true"><use href="#s-calendar" /></svg></span><span class="sims-module-title">@Ui.T("My Timetable")</span><span class="sims-module-desc">@Ui.T("Your weekly class schedule")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+            <a class="sims-module-card" asp-controller="MyRegistration" asp-action="Index"><span class="sims-module-icon icon-bg-lavender"><svg aria-hidden="true"><use href="#s-book" /></svg></span><span class="sims-module-title">@Ui.T("Course Registration")</span><span class="sims-module-desc">@Ui.T("Browse and manage your registrations")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+            <a class="sims-module-card" asp-controller="MyGrades" asp-action="Index"><span class="sims-module-icon icon-bg-teal"><svg aria-hidden="true"><use href="#s-chart" /></svg></span><span class="sims-module-title">@Ui.T("My Grades")</span><span class="sims-module-desc">@Ui.T("Official published results")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+            <a class="sims-module-card" asp-controller="MyProfile" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-user" /></svg></span><span class="sims-module-title">@Ui.T("My Profile")</span><span class="sims-module-desc">@Ui.T("Your academic information")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+        @if (portal.Lecturer)
+        {
+            <a class="sims-module-card" asp-controller="MyTeachingSchedule" asp-action="Index"><span class="sims-module-icon"><svg aria-hidden="true"><use href="#s-calendar" /></svg></span><span class="sims-module-title">@Ui.T("My Teaching Schedule")</span><span class="sims-module-desc">@Ui.T("Your assigned classes and teaching times")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+            <a class="sims-module-card" asp-controller="MyLecturerProfile" asp-action="Index"><span class="sims-module-icon icon-bg-amber"><svg aria-hidden="true"><use href="#s-user" /></svg></span><span class="sims-module-title">@Ui.T("My Lecturer Profile")</span><span class="sims-module-desc">@Ui.T("Your teaching information")</span><span class="sims-module-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#s-arrow" /></svg></span></a>
+        }
+    </div>
+}

@@ -1,0 +1,212 @@
+﻿@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.Courses
+
+@model IReadOnlyList<CourseDto>
+
+@{
+    ViewData["Title"] = "Course Management";
+
+    var keyword = ViewBag.Keyword as string
+        ?? string.Empty;
+
+    var canManage = User.HasClaim(
+        "Permission",
+        CoursePermissions.Manage);
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container mt-4 sims-ops-page sims-ops-course">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="sims-ops-title mb-1">@Ui.T("Course Management")</h2>
+            <p class="text-muted mb-0">
+                @Ui.T("Manage academic courses in SIMS.")
+            </p>
+        </div>
+
+        @if (canManage)
+        {
+            <a asp-controller="Course"
+               asp-action="Create"
+               class="btn btn-primary">
+                @Ui.T("Add Course")
+            </a>
+        }
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success
+                            alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+        </div>
+    }
+
+    <!-- Search -->
+    <div class="card shadow-sm mb-4 sims-ops-card">
+        <div class="card-body">
+
+            <form asp-controller="Course"
+                  asp-action="Search"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-9">
+                        <label for="keyword"
+                               class="form-label">
+                            @Ui.T("Search Course")
+                        </label>
+
+                        <input type="text"
+                               id="keyword"
+                               name="keyword"
+                               value="@keyword"
+                               class="form-control"
+                               placeholder="@(Ui.T("Search by course code or name"))" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary flex-fill">
+                                @Ui.T("Search")
+                            </button>
+
+                            <a asp-controller="Course"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                @Ui.T("Reset")
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Course List -->
+    <div class="card shadow-sm sims-ops-card">
+
+        <div class="card-header bg-white
+                    d-flex justify-content-between
+                    align-items-center sims-ops-card-header">
+
+            <h5 class="mb-0">@Ui.T("Course List")</h5>
+
+            <span class="badge bg-secondary">
+                Total: @Model.Count
+            </span>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive sims-ops-table-wrap">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">@Ui.T("Course ID")</th>
+                            <th scope="col">@Ui.T("Course Code")</th>
+                            <th scope="col">@Ui.T("Course Name")</th>
+                            <th scope="col">@Ui.T("Credits")</th>
+                            <th scope="col" class="text-end">
+                                @Ui.T("Actions")
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5"
+                                    class="text-center
+                                                   text-muted py-4">
+                                    @Ui.T("No courses found.")
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var course in Model)
+                            {
+                                <tr>
+                                    <td>@course.CourseId</td>
+
+                                    <td>
+                                        <strong>
+                                            @course.CourseCode
+                                        </strong>
+                                    </td>
+
+                                    <td>@course.CourseName</td>
+
+                                    <td>@course.Credits</td>
+
+                                    <td class="text-end">
+                                        <div class="d-inline-flex
+                                                                    flex-wrap gap-2">
+
+                                            <a asp-controller="Course"
+                                               asp-action="Details"
+                                               asp-route-id="@course.CourseId"
+                                               class="btn btn-sm
+                                                                      btn-outline-info">
+                                                @Ui.T("Details")
+                                            </a>
+
+                                            @if (canManage)
+                                            {
+                                                <a asp-controller="Course"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@course.CourseId"
+                                                   class="btn btn-sm
+                                                                                  btn-outline-primary">
+                                                    @Ui.T("Edit")
+                                                </a>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <div class="card-footer bg-white sims-ops-card-footer">
+            <small class="text-muted">
+                Showing @Model.Count course record(s).
+            </small>
+        </div>
+
+    </div>
+
+</div>

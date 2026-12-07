@@ -1,0 +1,186 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Contracts.RegistrationPeriods
+
+@model UpdateRegistrationPeriodRequest
+
+@{
+    ViewData["Title"] = "Edit Registration Period";
+
+    var semesters =
+        (IEnumerable<SelectListItem>?)ViewBag.Semesters
+        ?? Enumerable.Empty<SelectListItem>();
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold mb-1">
+            @Ui.T("Edit Registration Period")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("Update registration period information before the period is opened.")
+        </p>
+
+    </div>
+
+    <div class="alert alert-warning" role="alert">
+        <strong>@Ui.T("Editing Rules")</strong>
+        <p class="mb-0 mt-2">
+            @Ui.T("Only Planned registration periods can be edited. Start date must be earlier than end date, and registration periods in the same semester must not overlap.")
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <form asp-controller="RegistrationPeriod"
+                  asp-action="Edit"
+                  asp-route-id="@Model.RegistrationPeriodId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="RegistrationPeriodId"
+                       type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- RegistrationPeriod ID -->
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            @Ui.T("Registration Period ID")
+                        </label>
+
+                        <input type="text"
+                               value="@Model.RegistrationPeriodId"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- Semester -->
+                    <div class="col-md-12">
+
+                        <label asp-for="SemesterId"
+                               class="form-label">
+                            @Ui.T("Semester")
+                        </label>
+
+                        <select asp-for="SemesterId"
+                                asp-items="semesters"
+                                class="form-select">
+
+                            <option value="0">
+                                @Ui.T("-- Select Semester --")
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="SemesterId"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <!-- Period Name -->
+                    <div class="col-md-12">
+
+                        <label asp-for="PeriodName"
+                               class="form-label">
+                            @Ui.T("Period Name")
+                        </label>
+
+                        <input asp-for="PeriodName"
+                               class="form-control"
+                               maxlength="100" />
+
+                        <span asp-validation-for="PeriodName"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <!-- StartAt -->
+                    <div class="col-md-6">
+
+                        <label asp-for="StartAt"
+                               class="form-label">
+                            @Ui.T("Start Date & Time")
+                        </label>
+
+                        <input asp-for="StartAt"
+                               type="datetime-local"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}"
+                               class="form-control" />
+
+                        <span asp-validation-for="StartAt"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <!-- EndAt -->
+                    <div class="col-md-6">
+
+                        <label asp-for="EndAt"
+                               class="form-label">
+                            @Ui.T("End Date & Time")
+                        </label>
+
+                        <input asp-for="EndAt"
+                               type="datetime-local"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}"
+                               class="form-control" />
+
+                        <span asp-validation-for="EndAt"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="alert alert-light border">
+
+                    <strong>@Ui.T("Registration Status")</strong>
+
+                    <p class="mb-0 mt-2 text-muted">
+                        @Ui.T("This form does not change the status. Use Change Status to open or close a registration period.")
+                    </p>
+
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Save Changes")
+                    </button>
+
+                    <a asp-controller="RegistrationPeriod"
+                       asp-action="Details"
+                       asp-route-id="@Model.RegistrationPeriodId"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

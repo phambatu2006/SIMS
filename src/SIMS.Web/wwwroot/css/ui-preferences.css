@@ -1,0 +1,114 @@
+:root {
+    color-scheme: light;
+    --sims-accent-fill: light-dark(#40c5b1, #75ddcd);
+    --sims-accent-fill-hover: light-dark(#32b7a3, #9ae9dd);
+    --sims-accent-fill-ink: #073631;
+    --sims-accent-text: light-dark(#0d665b, #8ae2d4);
+}
+
+:root[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --bs-body-bg: #25221f;
+    --bs-body-color: #f2eeea;
+    --bs-emphasis-color: #f8f4ef;
+    --bs-border-color: #54504b;
+    --bs-link-color: var(--sims-accent-text);
+    --bs-link-hover-color: #b7f6e9;
+    --bs-secondary-color: #c5bfb8;
+    --bs-secondary-bg: #383431;
+    --bs-tertiary-bg: #302c29;
+}
+
+.sims-ui-preferences {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+}
+
+.sims-ui-preferences button {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 5px;
+    color: light-dark(#292722, #f2eeea);
+    background: light-dark(#f9f6f1, #3a3430);
+    border: 1px solid light-dark(#d8cdc0, #54504b);
+    border-radius: 10px;
+    font-weight: 750;
+    line-height: 1;
+}
+
+.sims-ui-preferences button:hover {
+    background: light-dark(#f3eee6, #47413c);
+}
+
+.sims-ui-preferences button:focus-visible {
+    outline: 2px solid var(--sims-accent-text);
+    outline-offset: 2px;
+}
+
+.sims-ui-preferences svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 480px) {
+    .sims-topbar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sims-topbar-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin-inline-start: auto;
+    }
+}
+:root[data-bs-theme="dark"] :is(.bg-white, .bg-light) {
+    background-color: #302c29 !important;
+}
+
+:root[data-bs-theme="dark"] .table-light {
+    --bs-table-bg: #383431;
+    --bs-table-color: #f2eeea;
+    --bs-table-striped-bg: #3d3834;
+    --bs-table-striped-color: #f2eeea;
+    --bs-table-hover-bg: #49443e;
+    --bs-table-hover-color: #f8f4ef;
+    --bs-table-border-color: #54504b;
+}
+
+:root[data-bs-theme="dark"] .sims-module-arrow svg {
+    stroke: var(--sims-accent-text);
+}
+
+:root[data-bs-theme="dark"] :is(
+    .sims-dashboard-metrics dd, .sims-dashboard-metrics a,
+    .sims-dashboard-links a:not(.btn), .sims-dashboard-panel > a,
+    .sims-login-back, .ident-mark, .password button
+) {
+    color: var(--sims-accent-text);
+}
+
+:root[data-bs-theme="dark"] .sims-page .btn-outline-primary {
+    --bs-btn-color: var(--sims-accent-text);
+    --bs-btn-border-color: var(--sims-accent-text);
+    --bs-btn-hover-color: var(--sims-accent-fill-ink);
+    --bs-btn-hover-bg: var(--sims-accent-fill-hover);
+    --bs-btn-hover-border-color: var(--sims-accent-fill-hover);
+    --bs-btn-active-color: var(--sims-accent-fill-ink);
+    --bs-btn-active-bg: var(--sims-accent-fill);
+    --bs-btn-active-border-color: var(--sims-accent-fill);
+}
+
+:root[data-bs-theme="dark"] .stage :is(button, input, a):focus-visible {
+    outline-color: var(--sims-accent-text);
+}

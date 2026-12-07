@@ -1,0 +1,29 @@
+@model SIMS.Web.ViewComponents.AdminOverviewModel
+
+<div class="sims-dashboard-panels">
+    @if (Model.Metrics.Count > 0)
+    {
+        <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-academic-totals">
+            <h2 id="overview-academic-totals">@Ui.T("Academic records")</h2>
+            <dl class="sims-dashboard-metrics">
+                @foreach (var metric in Model.Metrics)
+                {
+                    <div>
+                        <dt><a asp-controller="@metric.Controller" asp-action="Index">@Ui.T(metric.Label)</a></dt>
+                        <dd>@metric.Count</dd>
+                    </div>
+                }
+            </dl>
+        </section>
+    }
+    @if (Model.CanManageAccounts)
+    {
+        <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-account-administration">
+            <h2 id="overview-account-administration">@Ui.T("Account administration")</h2>
+            <p class="sims-dashboard-note">@Ui.T("Manage system accounts, role assignments and profile links.")</p>
+            <div class="sims-dashboard-links">
+                <a class="btn btn-outline-primary btn-sm" asp-controller="Account" asp-action="Index">@Ui.T("Accounts & Roles")</a>
+            </div>
+        </section>
+    }
+</div>

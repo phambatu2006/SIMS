@@ -1,0 +1,65 @@
+﻿@using SIMS.Application.Contracts.Grades
+@model IReadOnlyList<GradeSheetCreationCandidate>
+@{
+    ViewData["Title"] = "Create Grade Sheet";
+}
+<div class="container py-4">
+    <h2 class="fw-bold mb-2">@Ui.T("Create Grade Sheet")</h2>
+    <p class="text-muted">@Ui.T("Create a Draft grade sheet for a course section without one. Existing grade sheets and historical entries are never modified.")</p>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success" role="alert">@Ui.T(TempData["SuccessMessage"]?.ToString())</div>
+    }
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <div class="table-responsive card shadow-sm border-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>@Ui.T("Section")</th>
+                    <th>@Ui.T("Course ID")</th>
+                    <th>@Ui.T("Eligible enrollments")</th>
+                    <th>@Ui.T("Components")</th>
+                    <th>@Ui.T("Total weight")</th>
+                    <th>@Ui.T("Action")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var ready = item.ActiveEnrollmentCount > 0 &&
+                    item.ComponentCount > 0 && item.TotalWeight == 100m;
+                    <tr>
+                        <td>@item.SectionCode (#@item.SectionId)</td>
+                        <td>@item.CourseId</td>
+                        <td>@item.ActiveEnrollmentCount</td>
+                        <td>@item.ComponentCount</td>
+                        <td>@item.TotalWeight.ToString("0.##")%</td>
+                        <td>
+                            @if (ready)
+                            {
+                                <form asp-controller="GradeSheetCreation" asp-action="Create" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="sectionId" value="@item.SectionId" />
+                                    <button type="submit" class="btn btn-sm btn-primary">@Ui.T("Create Draft")</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted">@Ui.T("Not ready")</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            @Ui.T("All course sections already have a Grade Sheet.")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <a asp-controller="Grade" asp-action="Index" class="btn btn-outline-secondary mt-3">@Ui.T("Back to Grade Management")</a>
+</div>

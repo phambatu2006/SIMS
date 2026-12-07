@@ -1,0 +1,146 @@
+﻿@model SIMS.Application.Contracts.Lecturers.LecturerDto
+
+@{
+    ViewData["Title"] = "My Lecturer Profile";
+
+    var initial = string.IsNullOrWhiteSpace(Model.FullName)
+        ? "L"
+        : Model.FullName.Substring(0, 1).ToUpper();
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">
+            @Ui.T("My Lecturer Profile")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("View your personal and academic information in SIMS.")
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center
+                        gap-3 mb-4">
+
+                <div class="rounded-circle
+                            bg-primary text-white
+                            d-flex align-items-center
+                            justify-content-center"
+                     style="width:72px;
+                            height:72px;
+                            font-size:28px;
+                            font-weight:700;
+                            flex-shrink:0;">
+
+                    @initial
+
+                </div>
+
+                <div>
+                    <h4 class="fw-bold mb-1">
+                        @Model.FullName
+                    </h4>
+
+                    <span class="text-muted">
+                        @Model.LecturerCode
+                    </span>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h5 class="fw-bold mb-3">
+                @Ui.T("Lecturer Information")
+            </h5>
+
+            <dl class="row g-3">
+
+                <dt class="col-sm-4">
+                    @Ui.T("Lecturer ID")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.LecturerId
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Lecturer Code")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.LecturerCode
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Full Name")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.FullName
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Email")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.Email
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Faculty ID")
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.FacultyId
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Academic Status")
+                </dt>
+                <dd class="col-sm-8">
+
+                    @if (Model.Status == "Active")
+                    {
+                        <span class="badge bg-success">
+                            @Ui.T("Active")
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            @Ui.T(Model.Status)
+                        </span>
+                    }
+
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Ui.T("Login Account")
+                </dt>
+                <dd class="col-sm-8">
+                    @User.Identity?.Name
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer bg-white py-3">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+                @Ui.T("Back to Dashboard")
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-info">
+        @Ui.T("Your lecturer profile is read-only. Contact an administrator if any information needs to be corrected.")
+    </div>
+
+</div>

@@ -1,0 +1,290 @@
+/* Scoped to Student Course Registration; the existing Halvo design system is retained. */
+.reg-page {
+    color: light-dark(#312f2c, #f2eeea);
+    max-width: 1480px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+}
+
+.reg-heading {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between
+}
+
+    .reg-heading h1 {
+        font-weight: 750;
+        font-size: clamp(1.6rem,3vw,2.25rem);
+        margin: 6px 0
+    }
+
+    .reg-heading p, .reg-panel-head p {
+        color: light-dark(#685f57, #c5bfb8);
+        margin: 0
+    }
+
+.reg-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .11em;
+    font-weight: 700;
+    color: light-dark(#81766a, #c5bfb8)
+}
+
+.reg-pill {
+    background: light-dark(#f6f2ed, #2d2a27);
+    border: 1px solid light-dark(#e2d9cf, #54504b);
+    border-radius: 50px;
+    padding: 9px 14px;
+    white-space: nowrap;
+    font-size: .85rem
+}
+
+.reg-panel, .reg-student-card {
+    background: light-dark(#fbf7f2, #2d2a27);
+    border: 1px solid light-dark(rgba(255,255,255,.76), #54504bc2);
+    border-radius: 24px;
+    box-shadow: 0 9px 30px rgba(65,48,28,.065)
+}
+
+.reg-panel {
+    padding: 25px
+}
+
+.reg-student-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px
+}
+
+    .reg-student-card strong {
+        display: block;
+        margin-top: 3px
+    }
+
+.reg-muted {
+    color: light-dark(#706a64, #c5bfb8);
+    font-size: .89rem
+}
+
+.reg-block {
+    display: block;
+    margin-top: 4px
+}
+
+.reg-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px
+}
+
+.reg-panel h2 {
+    font-size: 1.2rem;
+    font-weight: 750;
+    margin: 0 0 5px
+}
+
+.reg-count {
+    background: light-dark(#ece4dc, #242220);
+    border-radius: 50px;
+    padding: 7px 12px;
+    font-size: .82rem;
+    white-space: nowrap
+}
+
+.reg-mobile-label {
+    display: none;
+}
+
+.reg-table-wrap {
+    overflow-x: auto
+}
+
+.reg-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 675px
+}
+
+    .reg-table th {
+        text-align: left;
+        background: light-dark(#ebe4dc, #242220);
+        color: light-dark(#504a44, #c5bfb8);
+        font-size: .8rem;
+        font-weight: 700;
+        padding: 13px 14px
+    }
+
+    .reg-table td {
+        border-bottom: 1px solid light-dark(#e9e0d7, #54504b);
+        padding: 15px 14px;
+        vertical-align: middle
+    }
+
+    .reg-table tr:last-child td {
+        border-bottom: 0
+    }
+
+    .reg-table tbody tr:hover {
+        background: light-dark(rgba(224,218,210,.22), #25221f38)
+    }
+
+.reg-tag {
+    display: inline-block;
+    border-radius: 50px;
+    background: light-dark(#e9e3db, #242220);
+    color: light-dark(#534d47, #c5bfb8);
+    padding: 6px 11px;
+    font-size: .78rem;
+    font-weight: 700
+}
+
+.reg-tag-open {
+    background: light-dark(#dceee6, #242220);
+    color: light-dark(#215f50, #b3e5d9)
+}
+
+.reg-tag-closed {
+    background: light-dark(#f0e3dc, #242220);
+    color: light-dark(#77574b, #c5bfb8)
+}
+
+.reg-button {
+    background: #3c9584;
+    color: white;
+    border: 0;
+    border-radius: 11px;
+    padding: 9px 15px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+    .reg-button:hover {
+        background: #2e786b
+    }
+
+    .reg-button:focus-visible {
+        outline: 3px solid #b57e4e;
+        outline-offset: 3px
+    }
+
+.reg-alert {
+    border-radius: 14px;
+    padding: 14px 18px
+}
+
+.reg-alert-warning {
+    background: light-dark(#fcf0df, #2d2a27);
+    color: light-dark(#684920, #e7d0b1)
+}
+
+.reg-alert-success {
+    background: light-dark(#e0f0e8, #242220);
+    color: light-dark(#1f624f, #b2e6d7)
+}
+
+.reg-note {
+    color: light-dark(#706a64, #c5bfb8);
+    font-size: .83rem;
+    margin: 15px 0 0
+}
+
+.reg-empty {
+    text-align: center;
+    color: light-dark(#706a64, #c5bfb8);
+    padding: 28px !important
+}
+
+@media(max-width:720px) {
+    .reg-heading, .reg-panel-head {
+        align-items: flex-start;
+        flex-wrap: wrap
+    }
+
+    .reg-panel {
+        min-width: 0;
+        padding: 16px
+    }
+
+    .reg-table, .reg-table tbody {
+        display: block;
+        min-width: 0;
+    }
+
+    .reg-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .reg-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+        background: light-dark(#fffaf5, #2d2a27);
+        border: 1px solid light-dark(#e9e0d7, #54504b);
+        border-radius: 14px;
+    }
+
+    .reg-table tbody td {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .reg-table tbody td:first-child, .reg-table tbody td:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .reg-mobile-label {
+        display: block;
+        margin-bottom: 3px;
+        color: light-dark(#685f57, #c5bfb8);
+        font-size: .8rem;
+        font-weight: 700;
+    }
+
+    .reg-table .reg-button {
+        min-height: 44px;
+        width: 100%;
+    }
+
+    .reg-student-card {
+        gap: 10px;
+        flex-wrap: wrap
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .reg-page * {
+        scroll-behavior: auto !important
+    }
+}
+
+/* UI-16.2: muted, clearly secondary cancellation action */
+.reg-button-cancel {
+    background: light-dark(#f5eee8, #2d2a27);
+    color: light-dark(#76584f, #c5bfb8);
+    border: 1px solid light-dark(#d7c4b7, #54504b);
+    white-space: nowrap
+}
+
+    .reg-button-cancel:hover {
+        background: light-dark(#eadbd0, #242220);
+        color: light-dark(#56372e, #c5bfb8)
+    }
+
+    .reg-button-cancel:focus-visible {
+        outline: 3px solid #855d4c;
+        outline-offset: 3px
+    }

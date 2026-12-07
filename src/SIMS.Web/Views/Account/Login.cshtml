@@ -1,0 +1,74 @@
+@model SIMS.Application.Contracts.Authentication.LoginRequest
+
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Login";
+
+    var returnUrl = ViewData["ReturnUrl"] as string;
+    var animate = ViewData.ModelState.IsValid ? "true" : "false";
+}
+
+<main id="stage" class="stage" data-animate="@animate">
+    <canvas id="site" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+        <div class="ident">
+            <span class="ident-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="m2 9 10-5 10 5-10 5-10-5Zm4 3v5c4 3 8 3 12 0v-5m4-3v7" />
+                </svg>
+            </span>
+            SIMS
+        </div>
+        <partial name="_UiPreferences" />
+    </header>
+
+    <div class="suspended" id="suspended">
+        <section class="board" aria-labelledby="login-title">
+            <header class="board-head">
+                <h1 id="login-title">@Ui.T("SIMS Login")</h1>
+                <p>@Ui.T("Student Information Management System")</p>
+            </header>
+
+            <form id="login-form"
+                  asp-controller="Account"
+                  asp-action="Login"
+                  asp-route-returnUrl="@returnUrl"
+                  method="post">
+                @Html.AntiForgeryToken()
+                <h2>@Ui.T("Sign In to Your Account")</h2>
+                <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+                <div class="field">
+                    <label asp-for="Username">@Ui.T("Username")</label>
+                    <input asp-for="Username"
+                           placeholder="@(Ui.T("Enter your username"))"
+                           autocomplete="username"
+                           required />
+                    <span asp-validation-for="Username"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Password">@Ui.T("Password")</label>
+                    <div class="password">
+                        <input asp-for="Password"
+                               type="password"
+                               placeholder="@(Ui.T("Enter your password"))"
+                               autocomplete="current-password"
+                               required />
+                        <button id="toggle" type="button" aria-controls="Password" data-show="@Ui.T("Show")" data-hide="@Ui.T("Hide")" data-show-label="@Ui.T("Show password")" data-hide-label="@Ui.T("Hide password")" aria-label="@(Ui.T("Show password"))" hidden>@Ui.T("Show")</button>
+                    </div>
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <button type="submit" class="signin">@Ui.T("Sign In")</button>
+            </form>
+
+            <footer class="board-footer">@Ui.T("Authorized users only.")</footer>
+        </section>
+    </div>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

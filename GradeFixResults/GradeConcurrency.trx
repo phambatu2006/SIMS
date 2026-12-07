@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e792124c-ff12-4dee-bead-0502e246b76a" name="User@LAPTOP-OG6UGGC5 2026-11-29 12:33:47" runUser="LAPTOP-OG6UGGC5\User" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T12:33:47.8687607+07:00" queuing="2026-11-29T12:33:47.8687613+07:00" start="2026-11-29T12:33:45.0609298+07:00" finish="2026-11-29T12:33:47.8745526+07:00" />
+  <TestSettings name="default" id="7fab9d71-5e92-48c7-a108-d7952945753a">
+    <Deployment runDeploymentRoot="User_LAPTOP-OG6UGGC5_2026-11-29_12_33_47" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="96c08211-b94d-4a22-91e8-49e65870de42" testId="20075940-8be2-e56b-106a-4d5d2017a41e" testName="SIMS.Tests.GradeServiceRealIntegrationTests.RealGradeService_UpdateAndConcurrency" computerName="LAPTOP-OG6UGGC5" duration="00:00:01.7700115" startTime="2026-11-29T12:33:47.7516731+07:00" endTime="2026-11-29T12:33:47.7516850+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="96c08211-b94d-4a22-91e8-49e65870de42" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="SIMS.Tests.GradeServiceRealIntegrationTests.RealGradeService_UpdateAndConcurrency" storage="d:\fpt fall 2026\4902-applied programming and design principles\6. project\tests\sims.tests\bin\debug\net9.0\sims.tests.dll" id="20075940-8be2-e56b-106a-4d5d2017a41e">
+      <Execution id="96c08211-b94d-4a22-91e8-49e65870de42" />
+      <TestMethod codeBase="D:\FPT FALL 2026\4902-Applied Programming and Design Principles\6. Project\tests\SIMS.Tests\bin\Debug\net9.0\SIMS.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="SIMS.Tests.GradeServiceRealIntegrationTests" name="RealGradeService_UpdateAndConcurrency" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="20075940-8be2-e56b-106a-4d5d2017a41e" executionId="96c08211-b94d-4a22-91e8-49e65870de42" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 9.0.22)&#xD;
+[xUnit.net 00:00:00.15]   Discovering: SIMS.Tests&#xD;
+[xUnit.net 00:00:00.30]   Discovered:  SIMS.Tests&#xD;
+[xUnit.net 00:00:00.31]   Starting:    SIMS.Tests&#xD;
+TC01 PASSED: Score and history saved.&#xD;
+TC02 PASSED: Stale snapshot rejected.&#xD;
+TC03 PASSED: One concurrent update accepted.&#xD;
+Final verification: 2 history records.&#xD;
+[xUnit.net 00:00:02.12]   Finished:    SIMS.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

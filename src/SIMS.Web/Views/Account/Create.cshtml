@@ -1,0 +1,191 @@
+﻿@using SIMS.Application.Contracts.Accounts
+
+@model CreateUserAccountRequest
+
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="container mt-4">
+
+    <!-- Page Header -->
+
+    <div class="d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">@Ui.T("Create Account")</h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Create a new system user account.")
+            </p>
+        </div>
+
+        <a asp-controller="Account"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            @Ui.T("Back to Accounts")
+        </a>
+
+    </div>
+
+    <!-- Create Account Form -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white">
+            <h5 class="mb-0">
+                @Ui.T("Account Information")
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-controller="Account"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <!-- Username -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Username"
+                           class="form-label">
+                        @Ui.T("Username")
+                    </label>
+
+                    <input asp-for="Username"
+                           class="form-control"
+                           maxlength="100"
+                           autocomplete="off"
+                           required />
+
+                    <span asp-validation-for="Username"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Password"
+                           class="form-label">
+                        @Ui.T("Password")
+                    </label>
+
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-control"
+                           minlength="8"
+                           maxlength="128"
+                           autocomplete="new-password"
+                           required />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger">
+                    </span>
+
+                    <div class="form-text">
+                        @Ui.T("Password must contain between 8 and 128 characters.")
+                    </div>
+
+                </div>
+
+                <!-- Confirm Password -->
+
+                <div class="mb-3">
+
+                    <label asp-for="ConfirmPassword"
+                           class="form-label">
+                        @Ui.T("Confirm Password")
+                    </label>
+
+                    <input asp-for="ConfirmPassword"
+                           type="password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           required />
+
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Status -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Status"
+                           class="form-label">
+                        @Ui.T("Account Status")
+                    </label>
+
+                    <select asp-for="Status"
+                            class="form-select">
+
+                        <option value="Active">
+                            @Ui.T("Active")
+                        </option>
+
+                        <option value="Inactive">
+                            @Ui.T("Inactive")
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="Status"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Information -->
+
+                <div class="alert alert-light border">
+
+                    <strong>@Ui.T("Account Permissions")</strong>
+
+                    <p class="mb-0 mt-2">
+                        @Ui.T("This step creates an account without an assigned role or linked academic profile. Role assignment will be completed in Account Management.")
+                    </p>
+
+                </div>
+
+                <!-- Form Actions -->
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        @Ui.T("Create Account")
+                    </button>
+
+                    <a asp-controller="Account"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Cancel")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

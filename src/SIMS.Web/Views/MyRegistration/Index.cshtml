@@ -1,0 +1,137 @@
+﻿@model SIMS.Web.Models.MyRegistrationViewModel
+@{
+    ViewData["Title"] = "Course Registration";
+}
+<link rel="stylesheet" href="~/css/my-registration.css" asp-append-version="true" />
+<section class="reg-page">
+    <header class="reg-heading">
+        <div>
+            <span class="reg-eyebrow">@Ui.T("STUDENT WORKSPACE / ACADEMIC")</span>
+            <h1>@Ui.T("Course Registration")</h1>
+            <p>@Ui.T("Browse available sections and manage your own registrations.")</p>
+        </div>
+        <span class="reg-pill">@Ui.T("Student portal")</span>
+    </header>
+
+    @if (!Model.IsLinked)
+    {
+        <div class="reg-alert reg-alert-warning" role="alert">
+            @Ui.T("Your account has no linked Student profile. Please contact the administrator.")
+        </div>
+    }
+    else
+    {
+        <div class="reg-student-card">
+            <div><span class="reg-muted">@Ui.T("Signed in as")</span><strong>@Model.StudentName</strong></div>
+            <span class="reg-pill">@Model.StudentCode</span>
+        </div>
+        @if (TempData["RegistrationSuccess"] is string success)
+        {
+            <div class="reg-alert reg-alert-success" role="status">@Ui.T(success)</div>
+        }
+        @if (TempData["RegistrationError"] is string error)
+        {
+            <div class="reg-alert reg-alert-warning" role="alert">@Ui.Message(error)</div>
+        }
+        <section class="reg-panel" aria-labelledby="availableHeading">
+            <div class="reg-panel-head">
+                <div><h2 id="availableHeading">@Ui.T("Available course sections")</h2><p>@Ui.T("Only sections with an open registration period can be registered.")</p></div>
+                <span class="reg-count">@Model.Sections.Count @Ui.T("section(s)")</span>
+            </div>
+            <div class="reg-table-wrap">
+                <table class="reg-table" role="table">
+                    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">@Ui.T("Course")</th><th role="columnheader" scope="col">@Ui.T("Section")</th><th role="columnheader" scope="col">@Ui.T("Credits")</th><th role="columnheader" scope="col">@Ui.T("Capacity")</th><th role="columnheader" scope="col">@Ui.T("Registration")</th><th role="columnheader" scope="col">@Ui.T("Action")</th></tr></thead>
+                    <tbody role="rowgroup">
+                        @foreach (var courseSection in Model.Sections)
+                        {
+                            <tr role="row">
+                                <td role="cell"><strong>@courseSection.CourseName</strong><span class="reg-muted reg-block">@courseSection.CourseCode</span></td>
+                                <td role="cell"><span class="reg-mobile-label" aria-hidden="true">@Ui.T("Section")</span>@courseSection.SectionCode</td>
+                                <td role="cell"><span class="reg-mobile-label" aria-hidden="true">@Ui.T("Credits")</span>@courseSection.Credits</td>
+                                <td role="cell"><span class="reg-mobile-label" aria-hidden="true">@Ui.T("Capacity")</span>@courseSection.Capacity</td>
+                                <td role="cell"><span class="reg-mobile-label" aria-hidden="true">@Ui.T("Registration")</span>
+                                    @if (courseSection.AlreadyEnrolled)
+                                    {
+                                        <span class="reg-tag">@Ui.T("Already enrolled")</span>
+                                    }
+                                    else if (courseSection.CanRegister)
+                                    {
+
+                                        <span class="reg-tag reg-tag-open">@Ui.T("Open")</span>
+                                    }
+                                    else
+                                    {
+
+                                        <span class="reg-tag reg-tag-closed">@Ui.T("Not available")</span>
+                                    }
+                                </td>
+                                <td role="cell">
+                                    @if (courseSection.CanRegister)
+                                    {
+                                        <form asp-controller="MyRegistration" asp-action="Register" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="sectionId" value="@courseSection.SectionId" />
+                                            <button class="reg-button" type="submit" aria-label="@(Ui.Format("Register for {0}", courseSection.SectionCode))">@Ui.T("Register")</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+
+                                        <span class="reg-muted">—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        @if (Model.Sections.Count == 0)
+                        {
+                            <tr role="row"><td role="cell" colspan="6" class="reg-empty">@Ui.T("No course sections are available at the moment.")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="reg-note">@Ui.T("Registration is rechecked on submission. A section may become full or close before you register.")</p>
+        </section>
+
+        <section class="reg-panel" aria-labelledby="mineHeading">
+            <div class="reg-panel-head"><div><h2 id="mineHeading">@Ui.T("My registrations")</h2><p>@Ui.T("These records belong to your linked student account. You may cancel a Registered section only during an open registration period.")</p></div></div>
+            <div class="reg-table-wrap">
+                <table class="reg-table" role="table">
+                    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">@Ui.T("Course")</th><th role="columnheader" scope="col">@Ui.T("Section")</th><th role="columnheader" scope="col">@Ui.T("Registered at")</th><th role="columnheader" scope="col">@Ui.T("Status")</th><th role="columnheader" scope="col">@Ui.T("Action")</th></tr></thead>
+                    <tbody role="rowgroup">
+                        @foreach (var enrollment in Model.MyEnrollments)
+                        {
+                            <tr role="row">
+                                <td role="cell">@enrollment.CourseName</td>
+                                <td role="cell"><span class="reg-mobile-label" aria-hidden="true">@Ui.T("Section")</span>@enrollment.SectionCode</td>
+                                <td role="cell"><span class="reg-mobile-label" aria-hidden="true">@Ui.T("Registered at")</span>@enrollment.RegisteredAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td role="cell"><span class="reg-mobile-label" aria-hidden="true">@Ui.T("Status")</span><span class="reg-tag">@Ui.T(enrollment.Status)</span></td>
+                                <td role="cell">
+                                    @if (enrollment.CanCancel)
+                                    {
+                                        <form asp-controller="MyRegistration" asp-action="Cancel" method="post"
+                                              data-confirm="@Ui.T("Cancel this course registration?")" onsubmit="return confirm(this.dataset.confirm);">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="enrollmentId" value="@enrollment.EnrollmentId" />
+                                            <button type="submit" class="reg-button reg-button-cancel"
+                                                    aria-label="@(Ui.Format("Cancel registration for {0}", enrollment.SectionCode))">
+                                                @Ui.T("Cancel")
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="reg-muted">—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        @if (Model.MyEnrollments.Count == 0)
+                        {
+                            <tr role="row"><td role="cell" colspan="5" class="reg-empty">@Ui.T("You have not registered for any course sections yet.")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+</section>

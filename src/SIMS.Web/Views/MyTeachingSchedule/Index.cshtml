@@ -1,0 +1,64 @@
+@model SIMS.Web.Models.TeachingScheduleViewModel
+@{
+    ViewData["Title"] = "My Teaching Schedule";
+    var scheduleByDay = Model.Meetings.GroupBy(meeting => (DayOfWeek)meeting.DayOfWeek);
+}
+<link rel="stylesheet" href="~/css/my-timetable.css" asp-append-version="true" />
+<section class="tt-page" aria-labelledby="teaching-schedule-title">
+    <header class="tt-heading">
+        <div>
+            <h1 id="teaching-schedule-title">@Ui.T("My Teaching Schedule")</h1>
+            <p class="tt-description">@Ui.T("Weekly class times for your assigned course sections.")</p>
+        </div>
+    </header>
+
+    @if (Model.Lecturer is null)
+    {
+        <div class="tt-notice" role="status">@Ui.T("Your account is not linked to a lecturer record. Please contact the administrator.")</div>
+    }
+    else
+    {
+        <div class="tt-summary" aria-label="@(Ui.T("Teaching schedule summary"))">
+            <div class="tt-summary-item"><span class="tt-summary-label">@Ui.T("LECTURER")</span><strong>@Model.Lecturer.FullName</strong><small>@Model.Lecturer.LecturerCode</small></div>
+            <div class="tt-summary-item"><span class="tt-summary-label">@Ui.T("ASSIGNED SECTIONS")</span><strong>@Model.AssignedSectionCount</strong></div>
+            <div class="tt-summary-item"><span class="tt-summary-label">@Ui.T("WEEKLY CLASSES")</span><strong>@Model.Meetings.Count</strong></div>
+        </div>
+
+        @if (Model.Meetings.Count == 0)
+        {
+            <div class="tt-notice" role="status">
+                @(Model.AssignedSectionCount == 0
+                    ? Ui.T("You have no assigned course sections.")
+                    : Ui.T("Your assigned sections do not have scheduled meeting times yet."))
+            </div>
+        }
+        else
+        {
+            <section class="tt-list-panel" aria-labelledby="teaching-week-title">
+                <div class="tt-panel-heading">
+                    <div><h2 id="teaching-week-title">@Ui.T("Weekly schedule")</h2><p>@Ui.T("Campus time (Vietnam)")</p></div>
+                </div>
+                <div class="tt-meeting-list">
+                    @foreach (var day in scheduleByDay)
+                    {
+                        <div class="tt-meeting-day">
+                            <h3>@Ui.T(day.Key.ToString())</h3>
+                            @foreach (var meeting in day)
+                            {
+                                <div class="tt-meeting-row">
+                                    <span class="tt-meeting-time">@meeting.StartTime.ToString("HH:mm") &ndash; @meeting.EndTime.ToString("HH:mm")</span>
+                                    <div>
+                                        <strong>@meeting.CourseName</strong>
+                                        <small>@(string.IsNullOrWhiteSpace(meeting.CourseCode) ? meeting.SectionCode : $"{meeting.CourseCode} · {meeting.SectionCode}")</small>
+                                    </div>
+                                    <span class="tt-meeting-room">@(string.IsNullOrWhiteSpace(meeting.Room) ? Ui.T("Room pending") : $"{Ui.T("Room")} {meeting.Room}")</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </section>
+            <p class="tt-footnote">@Ui.T("This schedule repeats weekly. Check official academic notices for holidays and one-off changes.")</p>
+        }
+    }
+</section>

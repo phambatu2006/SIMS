@@ -1,0 +1,42 @@
+@model SIMS.Web.ViewComponents.ApproverOverviewModel
+
+<div class="sims-dashboard-panels">
+    <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-approvals">
+        <div class="sims-dashboard-heading">
+            <h2 id="overview-approvals">@Ui.T("Grade sheets awaiting review")</h2>
+            <a class="btn btn-outline-primary btn-sm" asp-controller="Grade" asp-action="Index">@Ui.T("Grade Management")</a>
+        </div>
+        @if (Model.Sheets.Count == 0)
+        {
+            <p class="sims-dashboard-empty">@Ui.T("No grade sheets awaiting review in your assigned faculties.")</p>
+        }
+        else
+        {
+            <ul class="sims-dashboard-list sims-dashboard-review-list">
+                @foreach (var sheet in Model.Sheets)
+                {
+                    <li>
+                        <div>
+                            <strong>@sheet.SectionCode</strong>
+                            <span>@Ui.T("Sheet") #@sheet.GradeSheetId · @(sheet.SubmittedAt.HasValue ? sheet.SubmittedAt.Value.AddHours(7).ToString("dd MMM yyyy", System.Globalization.CultureInfo.CurrentUICulture) : Ui.T("Submission date not recorded"))</span>
+                        </div>
+                        <span class="sims-dashboard-status">@Ui.T("Submitted")</span>
+                        <a class="btn btn-outline-primary btn-sm" asp-controller="Grade" asp-action="Details"
+                           asp-route-id="@sheet.GradeSheetId" aria-label="@(Ui.Format("Review grade sheet {0}", sheet.GradeSheetId))">@Ui.T("Review")</a>
+                    </li>
+                }
+            </ul>
+            @if (Model.PendingCount > Model.Sheets.Count)
+            {
+                <p class="sims-dashboard-note">@Ui.Format("Showing {0} of {1} pending grade sheets.", Model.Sheets.Count, Model.PendingCount)</p>
+            }
+        }
+    </section>
+    <section class="sims-information-card sims-dashboard-panel" aria-labelledby="overview-review-summary">
+        <h2 id="overview-review-summary">@Ui.T("My review queue")</h2>
+        <dl class="sims-dashboard-metrics">
+            <div><dt>@Ui.T("Awaiting review")</dt><dd>@Model.PendingCount</dd></div>
+        </dl>
+        <p>@Ui.T("Review the submitted scores before approving or returning a grade sheet. The queue covers your assigned faculties.")</p>
+    </section>
+</div>

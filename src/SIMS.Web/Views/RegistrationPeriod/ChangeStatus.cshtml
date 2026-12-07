@@ -1,0 +1,257 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Contracts.RegistrationPeriods
+
+@model UpdateRegistrationPeriodStatusRequest
+
+@{
+    ViewData["Title"] = "Change Registration Period Status";
+
+    var period =
+        ViewBag.RegistrationPeriod as RegistrationPeriodDto;
+
+    var semesters =
+        (IEnumerable<SelectListItem>?)ViewBag.Semesters
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var semesterName = period == null
+        ? Ui.T("Unknown Semester")
+        : semesters.FirstOrDefault(x =>
+            x.Value == period.SemesterId.ToString())
+            ?.Text ?? $"{Ui.T("Semester")} #{period.SemesterId}";
+
+    var currentStatus =
+        period?.Status ?? Model.Status;
+
+    var canOpen = currentStatus == "Planned";
+    var canClose = currentStatus == "Open";
+
+    var canTransition = canOpen || canClose;
+
+    var now = DateTime.UtcNow.AddHours(7);
+
+    var withinTime = period != null
+        && now >= period.StartAt
+        && now <= period.EndAt;
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold mb-1">
+            @Ui.T("Change Registration Period Status")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("Manage the lifecycle of a registration period.")
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <form asp-controller="RegistrationPeriod"
+                  asp-action="ChangeStatus"
+                  asp-route-id="@Model.RegistrationPeriodId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="RegistrationPeriodId"
+                       type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- Registration Period -->
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            @Ui.T("Registration Period")
+                        </label>
+
+                        <input type="text"
+                               value="@(period?.PeriodName ?? $"{Ui.T("Period")} #{Model.RegistrationPeriodId}")"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- Semester -->
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            @Ui.T("Semester")
+                        </label>
+
+                        <input type="text"
+                               value="@semesterName"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- Start Date -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            @Ui.T("Start Date & Time")
+                        </label>
+
+                        <input type="text"
+                               value="@(period?.StartAt.ToString("dd/MM/yyyy HH:mm") ?? "-")"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            @Ui.T("End Date & Time")
+                        </label>
+
+                        <input type="text"
+                               value="@(period?.EndAt.ToString("dd/MM/yyyy HH:mm") ?? "-")"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- Current Status -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            @Ui.T("Current Status")
+                        </label>
+
+                        <input type="text"
+                               value="@currentStatus"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+                    <!-- New Status -->
+                    <div class="col-md-6">
+
+                        <label asp-for="Status"
+                               class="form-label">
+                            @Ui.T("New Status")
+                        </label>
+
+                        <select asp-for="Status"
+                                class="form-select"
+                                disabled="@(!canTransition)">
+
+                            @if (canOpen)
+                            {
+                                <option value="Planned">
+                                    @Ui.T("Planned (No Change)")
+                                </option>
+
+                                <option value="Open">
+                                    @Ui.T("Open")
+                                </option>
+                            }
+                            else if (canClose)
+                            {
+                                <option value="Open">
+                                    @Ui.T("Open (No Change)")
+                                </option>
+
+                                <option value="Closed">
+                                    @Ui.T("Closed")
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="Closed">
+                                    @Ui.T("Closed (Final Status)")
+                                </option>
+                            }
+
+                        </select>
+
+                        <span asp-validation-for="Status"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @if (canOpen)
+                {
+                    @if (!withinTime)
+                    {
+                        <div class="alert alert-warning">
+                            <strong>
+                                @Ui.T("Registration is not within its scheduled time window.")
+                            </strong>
+
+                            <p class="mb-0 mt-2">
+                                @Ui.T("The server will reject a request to open this period until its configured start and end time are valid for the current school time.")
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            @Ui.T("The period is within its scheduled registration window. Opening is subject to the remaining server-side checks.")
+                        </div>
+                    }
+                }
+                else if (canClose)
+                {
+                    <div class="alert alert-warning">
+                        <strong>@Ui.T("Closing Registration")</strong>
+
+                        <p class="mb-0 mt-2">
+                            @Ui.T("Once this period is Closed, the current workflow does not permit reopening it. Students will no longer be able to register through this period.")
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-secondary">
+                        @Ui.T("This registration period is Closed. No further status transitions are allowed by the current workflow.")
+                    </div>
+                }
+
+                <div class="d-flex gap-2 flex-wrap mt-4">
+
+                    @if (canTransition)
+                    {
+                        <button type="submit"
+                                class="btn btn-primary">
+                            @Ui.T("Save Status")
+                        </button>
+                    }
+
+                    <a asp-controller="RegistrationPeriod"
+                       asp-action="Details"
+                       asp-route-id="@Model.RegistrationPeriodId"
+                       class="btn btn-outline-secondary">
+                        @Ui.T("Back to Details")
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

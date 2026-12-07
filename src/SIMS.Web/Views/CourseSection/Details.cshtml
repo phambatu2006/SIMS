@@ -1,0 +1,186 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.CourseSections
+
+@model CourseSectionDto
+
+@{
+    ViewData["Title"] = "Course Section Details";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        CourseSectionPermissions.Manage);
+
+    var courses =
+        (IEnumerable<SelectListItem>?)ViewBag.Courses
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var semesters =
+        (IEnumerable<SelectListItem>?)ViewBag.Semesters
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var lecturers =
+        (IEnumerable<SelectListItem>?)ViewBag.Lecturers
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var courseName = courses
+        .FirstOrDefault(x =>
+            x.Value == Model.CourseId.ToString())
+        ?.Text ?? $"{Ui.T("Course")} #{Model.CourseId}";
+
+    var semesterName = semesters
+        .FirstOrDefault(x =>
+            x.Value == Model.SemesterId.ToString())
+        ?.Text ?? $"{Ui.T("Semester")} #{Model.SemesterId}";
+
+    var lecturerName = lecturers
+        .FirstOrDefault(x =>
+            x.Value == Model.LecturerId.ToString())
+        ?.Text ?? $"{Ui.T("Lecturer")} #{Model.LecturerId}";
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container py-4 sims-ops-page sims-ops-coursesection">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h2 class="sims-ops-title fw-bold">
+            @Ui.T("Course Section Details")
+        </h2>
+
+        <p class="text-muted">
+            @Ui.T("View information about this course section.")
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0 sims-ops-card">
+
+        <div class="card-header bg-white py-3 sims-ops-card-header">
+            <h5 class="mb-0">
+                @Model.SectionCode
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <!-- Section ID -->
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Section ID")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.SectionId
+                    </div>
+                </div>
+
+                <!-- Section Code -->
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Section Code")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.SectionCode
+                    </div>
+                </div>
+
+                <!-- Course -->
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Course")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @courseName
+                    </div>
+                </div>
+
+                <!-- Semester -->
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Semester")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @semesterName
+                    </div>
+                </div>
+
+                <!-- Lecturer -->
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Lecturer")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @lecturerName
+                    </div>
+                </div>
+
+                <!-- Capacity -->
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Capacity")
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.Capacity students
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="col-md-6">
+                    <div class="text-muted small">
+                        @Ui.T("Status")
+                    </div>
+
+                    <div class="mt-1">
+                        @if (string.Equals(
+                                                Model.Status,
+                                                "Open",
+                                                StringComparison.OrdinalIgnoreCase))
+                        {
+                            <span class="badge bg-success">
+                                @Ui.T(Model.Status)
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @Ui.T(Model.Status)
+                            </span>
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex gap-2">
+
+                <a asp-controller="CourseSection"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    @Ui.T("Back to List")
+                </a>
+
+                @if (canManage)
+                {
+                    <a asp-controller="CourseSection"
+                       asp-action="Edit"
+                       asp-route-id="@Model.SectionId"
+                       class="btn btn-primary">
+                        @Ui.T("Edit Course Section")
+                    </a>
+                }
+
+            </div>
+        </div>
+    </div>
+
+</div>

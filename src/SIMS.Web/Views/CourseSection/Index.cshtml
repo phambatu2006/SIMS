@@ -1,0 +1,367 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using SIMS.Application.Authorization
+@using SIMS.Application.Contracts.CourseSections
+
+@model IReadOnlyList<CourseSectionDto>
+
+@{
+    ViewData["Title"] = "Course Section Management";
+
+    var canManage = User.HasClaim(
+        "Permission",
+        CourseSectionPermissions.Manage);
+
+    var courses =
+        (IEnumerable<SelectListItem>?)ViewBag.Courses
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var semesters =
+        (IEnumerable<SelectListItem>?)ViewBag.Semesters
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var lecturers =
+        (IEnumerable<SelectListItem>?)ViewBag.Lecturers
+        ?? Enumerable.Empty<SelectListItem>();
+
+    var courseItems = courses.ToList();
+    var semesterItems = semesters.ToList();
+    var lecturerItems = lecturers.ToList();
+
+    var keyword = ViewBag.Keyword as string ?? "";
+    var status = ViewBag.Status as string ?? "";
+
+    var selectedCourseId =
+        Convert.ToString(ViewBag.CourseId);
+
+    var selectedSemesterId =
+        Convert.ToString(ViewBag.SemesterId);
+
+    var selectedLecturerId =
+        Convert.ToString(ViewBag.LecturerId);
+}
+
+<link rel="stylesheet" href="~/css/academic-operations.css" asp-append-version="true" />
+
+<div class="container py-4 sims-ops-page sims-ops-coursesection">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="sims-ops-title fw-bold mb-1">
+                @Ui.T("Course Section Management")
+            </h2>
+
+            <p class="text-muted mb-0">
+                @Ui.T("Manage course sections, lecturers, semesters and capacities.")
+            </p>
+        </div>
+
+        @if (canManage)
+        {
+            <a asp-controller="CourseSection"
+               asp-action="Create"
+               class="btn btn-primary">
+                @Ui.T("+ Add Course Section")
+            </a>
+        }
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success
+                            alert-dismissible fade show"
+             role="alert">
+
+            @Ui.T(TempData["SuccessMessage"]?.ToString())
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="@(Ui.T("Close"))">
+            </button>
+        </div>
+    }
+
+    <!-- Validation Errors -->
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3">
+    </div>
+
+    <div class="mb-3"><a asp-controller="ClassSchedule" asp-action="Index" class="btn btn-outline-secondary">@Ui.T("View Class Schedules")</a></div>
+
+    <!-- Search and Filter -->
+    <div class="card shadow-sm border-0 mb-4 sims-ops-card">
+
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">
+                @Ui.T("Search & Filter")
+            </h5>
+
+            <form asp-controller="CourseSection"
+                  asp-action="Search"
+                  method="get">
+
+                <div class="row g-3">
+
+                    <!-- Keyword -->
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            @Ui.T("Section Code")
+                        </label>
+
+                        <input type="text"
+                               name="keyword"
+                               value="@keyword"
+                               class="form-control"
+                               placeholder="@(Ui.T("e.g. CS101-01"))" />
+                    </div>
+
+                    <!-- Course -->
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            @Ui.T("Course")
+                        </label>
+
+                        <select name="courseId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Courses")
+                            </option>
+
+                            @foreach (var item in courseItems)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(item.Value == selectedCourseId)">
+                                    @item.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Semester -->
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            @Ui.T("Semester")
+                        </label>
+
+                        <select name="semesterId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Semesters")
+                            </option>
+
+                            @foreach (var item in semesterItems)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(item.Value == selectedSemesterId)">
+                                    @item.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Lecturer -->
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            @Ui.T("Lecturer")
+                        </label>
+
+                        <select name="lecturerId"
+                                class="form-select">
+
+                            <option value="">
+                                @Ui.T("All Lecturers")
+                            </option>
+
+                            @foreach (var item in lecturerItems)
+                            {
+                                <option value="@item.Value"
+                                        selected="@(item.Value == selectedLecturerId)">
+                                    @item.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            @Ui.T("Status")
+                        </label>
+
+                        <input type="text"
+                               name="status"
+                               value="@status"
+                               maxlength="24"
+                               class="form-control"
+                               placeholder="@(Ui.T("e.g. Open"))" />
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-md-4 d-flex
+                                align-items-end gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary flex-fill">
+                            @Ui.T("Search")
+                        </button>
+
+                        <a asp-controller="CourseSection"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            @Ui.T("Reset")
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Section List -->
+    <div class="card shadow-sm border-0 sims-ops-card">
+
+        <div class="card-header bg-white py-3 sims-ops-card-header">
+
+            <div class="d-flex justify-content-between
+                        align-items-center">
+
+                <h5 class="mb-0">
+                    @Ui.T("Course Sections")
+                </h5>
+
+                <span class="badge bg-primary">
+                    @(Model?.Count ?? 0) Sections
+                </span>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive sims-ops-table-wrap">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>@Ui.T("Section Code")</th>
+                            <th>@Ui.T("Course")</th>
+                            <th>@Ui.T("Semester")</th>
+                            <th>@Ui.T("Lecturer")</th>
+                            <th>@Ui.T("Capacity")</th>
+                            <th>@Ui.T("Status")</th>
+                            <th class="text-end">
+                                @Ui.T("Actions")
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model == null || Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="8"
+                                    class="text-center
+                                                   text-muted py-5">
+                                    @Ui.T("No course sections found.")
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model)
+                            {
+                                var courseName = courseItems
+                                .FirstOrDefault(x =>
+                                x.Value ==
+                                item.CourseId.ToString())
+                                ?.Text ?? $"{Ui.T("Course")} #{item.CourseId}";
+
+                                var semesterName = semesterItems
+                                .FirstOrDefault(x =>
+                                x.Value ==
+                                item.SemesterId.ToString())
+                                ?.Text ?? $"{Ui.T("Semester")} #{item.SemesterId}";
+
+                                var lecturerName = lecturerItems
+                                .FirstOrDefault(x =>
+                                x.Value ==
+                                item.LecturerId.ToString())
+                                ?.Text ?? $"{Ui.T("Lecturer")} #{item.LecturerId}";
+
+                                <tr>
+                                    <td>@item.SectionId</td>
+
+                                    <td class="fw-semibold">
+                                        @item.SectionCode
+                                    </td>
+
+                                    <td>@courseName</td>
+
+                                    <td>@semesterName</td>
+
+                                    <td>@lecturerName</td>
+
+                                    <td>@item.Capacity</td>
+
+                                    <td>
+                                        @if (item.Status.Equals(
+                                                                        "Open",
+                                                                        StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="badge bg-success">
+                                                @Ui.T(item.Status)
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @Ui.T(item.Status)
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-2">
+
+                                            <a asp-controller="CourseSection"
+                                               asp-action="Details"
+                                               asp-route-id="@item.SectionId"
+                                               class="btn btn-sm
+                                                                      btn-outline-primary">
+                                                @Ui.T("Details")
+                                            </a>
+
+                                            @if (canManage)
+                                            {
+                                                <a asp-controller="CourseSection"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@item.SectionId"
+                                                   class="btn btn-sm
+                                                                                  btn-outline-secondary">
+                                                    @Ui.T("Edit")
+                                                </a>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

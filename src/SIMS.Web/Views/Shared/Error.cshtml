@@ -1,0 +1,24 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">@Ui.T("Error.")</h1>
+<h2 class="text-danger">@Ui.T("An error occurred while processing your request.")</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@Ui.T("Request ID:")</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>@Ui.T("Development Mode")</h3>
+<p>
+    @Ui.T("Swapping to") <strong>@Ui.T("Development")</strong> @Ui.T("environment will display more detailed information about the error that occurred.")
+</p>
+<p>
+    <strong>@Ui.T("The Development environment shouldn't be enabled for deployed applications.")</strong>
+    @Ui.T("It can result in displaying sensitive information from exceptions to end users. For local debugging, enable the") <strong>@Ui.T("Development")</strong> @Ui.T("environment by setting the") <strong>ASPNETCORE_ENVIRONMENT</strong> @Ui.T("environment variable to") <strong>@Ui.T("Development")</strong>
+    @Ui.T("and restarting the app.")
+</p>
